@@ -1,0 +1,237 @@
+HACKIT(1)                         User Commands                        HACKIT(1)
+
+
+NAME
+    hackit - a console text editor for BASIC source code and text files
+
+
+SYNOPSIS
+    hackit.exe [file]
+    hackit.exe --help | -h | -? | /h | /?
+    hackit.exe --version
+    hackit.exe --changelog
+
+
+DESCRIPTION
+    HACKIT is a keyboard- and mouse-driven Windows console editor with a
+    line-number gutter, horizontal and vertical scrolling, insert and
+    overwrite modes, undo and redo history, linear and rectangular block
+    selections, multiple open buffers, and live Find and Replace prompts.
+
+    If file is supplied, HACKIT opens it at startup.  Without an operand,
+    HACKIT starts with an empty UTF-8 buffer.
+
+
+OPTIONS
+    --help, -h, -?, /h, /?
+        Open this manual in a read-only buffer inside HACKIT.
+
+    --version
+        Print the HACKIT name, tagline, and development build ID without
+        opening the editor interface.
+
+    --changelog
+        Open the installed development changelog in a read-only buffer inside
+        HACKIT.
+
+
+FILE COMMANDS
+    F1
+        Open the installed HACKIT manual in a read-only buffer.  Repeated F1
+        presses reuse that buffer.  The read-only view hides the cursor,
+        pilcrow marks, and indentation marks, and disables editing and manual
+        selection.  Opening hackit-help.txt manually remains writable.
+
+    Ctrl+N
+        Create a new empty buffer without closing the current buffer.
+
+    Ctrl+O
+        Open a file in a new buffer using the status-bar file browser.
+        Entering a missing filename creates only a named empty buffer; the
+        filesystem entry is not created until that buffer is saved.
+
+    Ctrl+Shift+O
+        Open a file in the current buffer.  Unsaved changes require
+        confirmation.
+
+    Ctrl+S
+        Save the current buffer.  An unnamed buffer prompts for a path.
+
+    Ctrl+Shift+S
+        Save every open buffer.  Each unnamed buffer prompts for a path.
+
+    Ctrl+Q
+        Close the current buffer.  Unsaved changes require confirmation.
+        Closing the final buffer exits HACKIT.
+
+    Ctrl+Shift+Q
+        Confirm once before closing all buffers and exiting HACKIT.
+
+
+EDITING COMMANDS
+    Ctrl+Z / Ctrl+Y
+        Undo or redo an edit.
+
+    Ctrl+X / Ctrl+C / Ctrl+V
+        Cut, copy, or paste the current selection.
+
+    Ctrl+A
+        Select the entire buffer.
+
+    Insert
+        Toggle insert and overwrite mode.
+
+    Tab / Shift+Tab
+        Insert spaces to the next tab stop, or indent and dedent multiline
+        linear selections.
+
+    Enter
+        Insert a line break.
+
+    Backspace / Delete
+        Delete text.  Backspace removes spaces to the previous tab stop while
+        the cursor is within indentation.
+
+    Status-bar input fields support cursor editing, Shift+Left/Right
+    selection, Delete, and Ctrl+X/C/V.  Clipboard paste is accepted only when
+    it contains a single line.
+
+    File-browser typing opens and live-filters the completion list.  Up and
+    Down copy the selected entity into the input, Tab accepts it, and Escape
+    closes the list and clears the input.  With empty input, Tab opens the
+    complete unfiltered list.
+
+
+NAVIGATION
+    Ctrl+Tab / Ctrl+Shift+Tab
+        Cycle forward or backward through open buffers.
+
+    Ctrl+B
+        Open a scrollable list above the lower-right buffer indicator and
+        switch to the selected entry.
+
+    Arrow keys
+        Move the cursor.  Hold Shift to extend the current selection.
+
+    Ctrl+Left / Ctrl+Right
+        Move by words, whitespace, and symbol groups.
+
+    Home / End
+        Toggle between a text edge and the physical line edge.
+
+    Ctrl+Home / Ctrl+End
+        Move to the start or end of the buffer.
+
+    PageUp / PageDown
+        Move by one visible page.
+
+    Ctrl+Up / Ctrl+Down
+        Scroll while keeping the cursor aligned with the viewport.
+        The viewport can continue until the final document line reaches the
+        top of the editor.
+
+    Ctrl+G
+        Go to a one-based line number.
+
+    Ctrl+D
+        Find the definition of a preselected word, or the identifier under the
+        cursor, in the current FreeBASIC file and its nested includes.  A word
+        searched from a preselection is also selected at its found definition.
+        Relative includes are checked first.  PATH entries containing FreeBASIC
+        are searched recursively.  Otherwise the file browser asks directly
+        for the compiler and remembers its directory during this session.
+
+
+SELECTION
+    Alt+S
+        Toggle between LIN linear selection and BLK rectangular selection.
+
+    Hold Shift while navigating to create or extend a selection.  BLK
+    selections retain virtual columns beyond the ends of short lines.
+
+    Mouse dragging selects text.  A double click selects a word, a triple
+    click selects a line, and a fourth consecutive click selects all text.
+
+
+FIND AND REPLACE
+    Ctrl+F
+        Open Find-only mode.  Inside the dual Find and Replace interface,
+        return to Find-only mode.
+
+    Ctrl+R
+        Open the dual Find and Replace interface.  Without a preselection,
+        Find receives focus; a valid single-line preselection starts in
+        Replace.
+
+    Tab
+        Switch focus between Find and Replace.  Replace cannot receive focus
+        while a ranged search is empty and has no matches.
+
+    Alt+F
+        Toggle partial-text and whole-word matching.
+
+    Alt+C
+        Toggle case-insensitive and case-sensitive matching.  Case-insensitive
+        matching is the default.  The count label shows UCASE MATCHES or
+        EXACT MATCHES while Find and Replace remain displayed exactly as typed.
+
+    Alt+R
+        Toggle ONE and ALL replacement without a saved range.  With a
+        multiline preselection, cycle through ONE, RNG, and ALL.
+
+    Ctrl+F / Ctrl+Shift+F
+        While Find has focus, go to the next or previous match.
+
+    Ctrl+R / Ctrl+Shift+R
+        While Replace has focus, go to the next or previous match.
+
+    Up / Down
+        Move to the previous or next match.
+
+    Ctrl+Home / Ctrl+End
+        Move to the first or last match.
+
+    Enter / Escape
+        Accept the operation, or leave Find and cancel a live Replace preview.
+
+    A multiline LIN or BLK preselection becomes a saved search range.  ONE
+    replaces the active match, RNG replaces matches fully inside that range,
+    and ALL replaces every document match.  The MATCHES display reports
+    replaceable matches and total matches.
+
+    Replacement text is always displayed and inserted exactly as typed.
+
+    While Find has focus, double-clicking an editor word replaces the previous
+    selection and the complete Find input with that word.
+
+
+MOUSE
+    Click or drag in the editor, drag the vertical scrollbar, or use the
+    wheel.  Edge dragging scrolls the viewport.  BLK dragging may continue
+    through virtual columns beyond short line ends.
+
+
+FILE FORMAT
+    Accepted extensions:
+        .bas  .bi  .txt  .ps1  .ini  .md  .xml
+        .htm  .html  .css  .js  .php
+
+    HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
+    a recognized byte-order mark are treated as ASCII.  Tab characters are
+    expanded to configured tab stops when files are loaded.
+
+
+NOTES
+    HACKIT uses the Windows console and code page 437 by default.  It restores
+    the previous console contents, cursor, input mode, output mode, and code
+    pages when the editor exits normally.
+
+    The final status-bar element marks the active buffer with character 254.
+    Left and right arrows indicate additional open buffers outside the visible
+    portion of the buffer indicator.  Writable status may use up to one third;
+    unused width is released to stable mouse, cursor, and total readouts.
+    Read-only buffers show encoding only and center their row indicator.
+    Buffer navigation grows left from the right edge.
+
+
+HACKIT                             August 2026                         HACKIT(1)
