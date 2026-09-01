@@ -1,0 +1,212 @@
+# HACKIT
+
+**A BASIC coding dude's editor.**
+
+HACKIT is a compact, keyboard- and mouse-driven text editor for the Windows
+console. It is written in FreeBASIC and designed primarily for BASIC source
+code, while also supporting a useful collection of text and web formats.
+
+The editor combines a deliberately traditional console interface with modern
+editing conveniences such as multiple buffers, undo and redo, block
+selections, live Find and Replace, clipboard support, file completion, and
+include-aware definition lookup.
+
+## Highlights
+
+- Multiple open buffers with cycling and a searchable buffer list
+- Linear and rectangular block selections
+- Mouse selection, multi-click selection, wheel scrolling, and scrollbar drag
+- Undo and redo with grouped typing history
+- Live Find and Replace with partial-text and whole-word modes
+- ONE, RNG, and ALL replacement scopes
+- Case-sensitive and case-insensitive matching
+- Interactive file browser with automatic, live-filtered completion
+- Single-line clipboard editing in Find, Replace, and prompt fields
+- Definition lookup through FreeBASIC source files and nested includes
+- UTF-8, UTF-16, and UTF-32 byte-order-mark detection
+- Insert and overwrite modes
+- Configurable console colors and editor symbols
+- Built-in read-only manual and changelog views
+
+## Requirements
+
+HACKIT currently targets **64-bit Windows** and uses the Windows console API.
+
+To build it from source, install:
+
+- [FreeBASIC](https://www.freebasic.net/) with the 64-bit compiler
+- PowerShell
+
+The supplied build script currently expects the compiler at:
+
+```text
+D:\Coding\Tools\FreeBASIC\fbc64.exe
+```
+
+If FreeBASIC is installed elsewhere, change that path in `buildit.ps1`.
+
+## Quick start
+
+### Using a release
+
+Download the Windows x64 release ZIP and keep these files together:
+
+```text
+hackit.exe
+hackit-help.txt
+changelog.md
+```
+
+Start the editor:
+
+```powershell
+.\hackit.exe
+```
+
+Open a file directly:
+
+```powershell
+.\hackit.exe example.bas
+```
+
+### Building from source
+
+Open PowerShell in the project directory and run:
+
+```powershell
+.\buildit.ps1
+```
+
+The resulting files are placed in `build\`:
+
+```text
+build\hackit.exe
+build\hackit-help.txt
+build\changelog.md
+```
+
+The build script generates `snapshotid.bi` before compilation and embeds the
+next available daily build identifier in the executable.
+
+## Command-line options
+
+| Command | Description |
+| --- | --- |
+| `hackit.exe [file]` | Open a file, or start with an empty UTF-8 buffer |
+| `hackit.exe --help` | Open the complete manual inside HACKIT |
+| `hackit.exe --version` | Print the program and build identifier |
+| `hackit.exe --changelog` | Open the installed changelog inside HACKIT |
+
+The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
+
+## Essential controls
+
+| Keys | Action |
+| --- | --- |
+| `F1` | Open the built-in manual |
+| `Ctrl+N` | Create a new buffer |
+| `Ctrl+O` | Open a file in a new buffer |
+| `Ctrl+Shift+O` | Replace the current buffer with another file |
+| `Ctrl+S` | Save the current buffer |
+| `Ctrl+Shift+S` | Save all buffers |
+| `Ctrl+Q` | Close the current buffer |
+| `Ctrl+Shift+Q` | Close all buffers and exit |
+| `Ctrl+Tab` | Cycle through open buffers |
+| `Ctrl+B` | Open the buffer list |
+| `Ctrl+Z` / `Ctrl+Y` | Undo or redo |
+| `Ctrl+X` / `Ctrl+C` / `Ctrl+V` | Cut, copy, or paste |
+| `Ctrl+F` | Open Find |
+| `Ctrl+R` | Open Find and Replace |
+| `Ctrl+G` | Go to a line |
+| `Ctrl+D` | Find a definition |
+| `Alt+S` | Toggle linear and rectangular selection |
+| `Insert` | Toggle insert and overwrite mode |
+
+Hold `Shift` while navigating to create or extend a selection. Mouse dragging
+selects text; double-click selects a word, triple-click selects a line, and a
+fourth consecutive click selects the complete document.
+
+See [`hackit-help.txt`](hackit-help.txt) for the complete reference.
+
+## Find and Replace
+
+Find and Replace runs live while the editor remains visible:
+
+- `Ctrl+F` opens Find-only mode.
+- `Ctrl+R` opens the dual Find and Replace interface.
+- Without a preselection, `Ctrl+R` focuses Find.
+- With a valid single-line preselection, `Ctrl+R` starts in Replace.
+- `Tab` switches between the Find and Replace fields.
+- `Alt+F` toggles partial-text and whole-word matching.
+- `Alt+C` toggles case sensitivity.
+- `Alt+R` changes the replacement scope.
+- `Enter` commits a replacement and `Escape` cancels its live preview.
+
+A multiline linear or block selection can become a saved replacement range.
+While Find has focus, double-clicking a word in the editor replaces the current
+Find input with that word.
+
+## File browser
+
+Typing in a file prompt automatically opens and filters the completion list.
+Use `Up` and `Down` to navigate; the input field follows the selected entity.
+Press `Tab` or `Enter` to accept it, or `Escape` to close the list and clear the
+input.
+
+With an empty input field, `Tab` opens the complete unfiltered list. Opening a
+filename that does not exist creates a named empty buffer, but no filesystem
+entry is created until the buffer is deliberately saved.
+
+## Supported file types
+
+The interactive file browser accepts:
+
+```text
+.bas  .bi   .txt  .ps1  .ini  .md   .xml
+.htm  .html .css  .js   .php
+```
+
+Files without a recognized byte-order mark are treated as ASCII. Tab
+characters are expanded to configured tab stops while loading.
+
+## Project layout
+
+```text
+hackit.bas          Main FreeBASIC source
+hackit-help.txt     Complete in-editor manual
+snapshotid.bi       Build identifier included by the source
+buildit.ps1         Build automation
+archiveit.ps1       Verified milestone snapshot automation
+backup/
+    changelog.md    Development history
+```
+
+Generated executables are placed under `build\`. Dated folders and ZIP files
+under `backup\` are local milestone snapshots rather than source releases.
+
+## Milestone snapshots
+
+To create a verified source snapshot:
+
+```powershell
+.\archiveit.ps1
+```
+
+Snapshots use names such as:
+
+```text
+backup\20260901-2 hackit\
+backup\20260901-2 hackit.zip
+```
+
+The archive script copies the source, manual, build script, and changelog,
+verifies their SHA-256 hashes, and then creates the ZIP archive.
+
+See [`backup/changelog.md`](backup/changelog.md) for the complete development
+history.
+
+## Project status
+
+HACKIT is an actively developed personal project. Its interface and shortcuts
+may continue to evolve as new workflows are tested and refined.
+
