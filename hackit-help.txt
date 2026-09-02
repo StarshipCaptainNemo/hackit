@@ -28,8 +28,9 @@ OPTIONS
         Open this manual in a read-only buffer inside HACKIT.
 
     --version
-        Print the HACKIT name, tagline, and development build ID without
-        opening the editor interface.
+        Print the HACKIT name, tagline, build ID, and short GPL license notice
+        without opening the editor interface.  The notice directs you to
+        --license for the complete license.
 
     --changelog
         Open the installed development changelog in a read-only buffer inside

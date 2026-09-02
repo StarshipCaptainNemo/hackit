@@ -32,6 +32,10 @@ DO
     ARGCOUNT += 1                                           ' COMMAND(0) IS THE APPLICATION ITSELF
     IF UCASE(COMMAND(1)) = "--VERSION" THEN
         PRINT HACKIT & " (BUILD:" & SNAPSHOTID & ")"
+        PRINT "Copyright (C) 2026 StarshipCaptainNemo"
+        PRINT "This program comes with ABSOLUTELY NO WARRANTY."
+        PRINT "This is free software, and you are welcome to redistribute it"
+        PRINT "under certain conditions; launch with --license for details."
         END
     END IF
 LOOP
