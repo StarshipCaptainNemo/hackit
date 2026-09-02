@@ -55,6 +55,7 @@ Download the Windows x64 release ZIP and keep these files together:
 hackit.exe
 hackit-help.txt
 changelog.md
+LICENSE.TXT
 ```
 
 Start the editor:
@@ -83,6 +84,7 @@ The resulting files are placed in `build\`:
 build\hackit.exe
 build\hackit-help.txt
 build\changelog.md
+build\LICENSE.TXT
 ```
 
 The build script generates `snapshotid.bi` before compilation and embeds the
@@ -177,6 +179,7 @@ hackit-help.txt     Complete in-editor manual
 snapshotid.bi       Build identifier included by the source
 buildit.ps1         Build automation
 archiveit.ps1       Verified milestone snapshot automation
+LICENSE.TXT         GNU General Public License version 3
 backup/
     changelog.md    Development history
 ```
@@ -210,3 +213,10 @@ history.
 HACKIT is an actively developed personal project. Its interface and shortcuts
 may continue to evolve as new workflows are tested and refined.
 
+## License
+
+Copyright (C) 2026 StarshipCaptainNemo.
+
+HACKIT is free software licensed under the
+[GNU General Public License version 3 or later](LICENSE.TXT). It is distributed
+without any warranty; see `LICENSE.TXT` for the complete terms.

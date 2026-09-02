@@ -1,4 +1,22 @@
-﻿'##################################################################################################
+﻿' HACKIT - A keyboard- and mouse-driven Windows console text editor
+' Copyright (C) 2026 StarshipCaptainNemo
+'
+' This file is part of HACKIT.
+'
+' HACKIT is free software: you can redistribute it and/or modify it under the terms of the GNU
+' General Public License as published by the Free Software Foundation, either version 3 of the
+' License, or (at your option) any later version.
+'
+' HACKIT is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+' even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+' General Public License for more details.
+'
+' You should have received a copy of the GNU General Public License along with HACKIT. If not,
+' see <https://www.gnu.org/licenses/>.
+'
+' SPDX-License-Identifier: GPL-3.0-or-later
+
+'##################################################################################################
  #DEFINE         HACKIT          "HACKIT - A BASIC CODING DUDE'S EDITOR"
 '##################################################################################################
 
@@ -1151,6 +1169,7 @@ END SUB
 SUB PLACECURSOR(VISIBLE AS INTEGER = -1)
     DIM SCREENROW AS INTEGER = BUFFERROW - BUFFERTOP + 2    ' FIRST IS TITLEBAR, BUFFER IS 0-BASED
     DIM SCREENCOL AS INTEGER = GUTTERCOLS + (BUFFERCOL - BUFFERLEFT) ' INTENDED CURSOR POSITION
+    IF SCREENCOL < GUTTERCOLS THEN SCREENCOL = GUTTERCOLS  ' CLAMP OFF-LEFT CURSOR TO VIEWPORT
     IF SCREENROW < 2 OR SCREENROW >= SCREENROWS THEN
         SETCURSORSHAPE(0)
         EXIT SUB
@@ -6470,6 +6489,13 @@ FUNCTION OPENCHANGELOG() AS BOOLEAN
     RETURN OPENREADONLYDOCUMENT("changelog.md")
 END FUNCTION
 
+'--------------------------------------------------------------------------------------------------
+'                                                                 OPEN READ-ONLY LICENSE BUFFER
+'--------------------------------------------------------------------------------------------------
+FUNCTION OPENLICENSE() AS BOOLEAN
+    RETURN OPENREADONLYDOCUMENT("LICENSE.TXT")
+END FUNCTION
+
 '==================================================================================================
 '                                                                      HANDLE MAIN COMMAND KEYS
 '==================================================================================================
@@ -6690,6 +6716,8 @@ END FUNCTION
 SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
                          BYVAL NAVEXTENDEDKEY AS BOOLEAN)
     
+    DIM SCROLLLOCKNAVIGATION AS INTEGER = IIF(LOCKKEYACTIVE(VK_SCROLL), -1, 0)
+    
     '----------------------------------------------------------------------------------------------
     '                                                                                    INSERT
     '----------------------------------------------------------------------------------------------
@@ -6735,9 +6763,38 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
     END IF
     
     '----------------------------------------------------------------------------------------------
+    '                                                          CTRL + CURSOR LEFT (SCROLL LEFT)
+    '----------------------------------------------------------------------------------------------
+    IF (MULTIKEY(SCCONTROL) <> 0) AND (MULTIKEY(SCLEFT) <> 0) AND (SCROLLLOCKNAVIGATION <> 0) THEN
+        IF BUFFERLEFT > 0 THEN
+            DIM CURSORVISIBLEFORLEFTSCROLL AS BOOLEAN = NOT BUFFERREADONLY AND _
+                BUFFERROW >= BUFFERTOP AND BUFFERROW <= BUFFERTOP + VISIBLEROWS - 1 AND _
+                BUFFERCOL >= BUFFERLEFT AND BUFFERCOL <= BUFFERLEFT + VISIBLECOLS
+            DIM LEFTSCROLLSELECT AS BOOLEAN
+            IF CURSORVISIBLEFORLEFTSCROLL THEN
+                IF MULTIKEY(SCLSHIFT) <> 0 OR MULTIKEY(SCRSHIFT) <> 0 THEN _
+                    LEFTSCROLLSELECT = TRUE
+            END IF
+            IF LEFTSCROLLSELECT THEN STARTSELECTION()
+            BUFFERLEFT -= 1
+            DIM LEFTSCROLLCURSORMOVED AS BOOLEAN
+            IF CURSORVISIBLEFORLEFTSCROLL AND BUFFERCOL > 0 THEN
+                BUFFERCOL -= 1
+                TARGETCOL = BUFFERCOL
+                LEFTSCROLLCURSORMOVED = TRUE
+                IF LEFTSCROLLSELECT THEN UPDATESELECTION()
+            END IF
+            DRAWEDITOR()
+            IF LEFTSCROLLCURSORMOVED THEN DRAWSTATUSBAR()
+        END IF
+        SLEEP 20
+    END IF
+    
+    '----------------------------------------------------------------------------------------------
     '                                                            CTRL + CURSOR LEFT (WORD LEFT)
     '----------------------------------------------------------------------------------------------
-    IF NOT BUFFERREADONLY AND LEN(NAVKEY) = 2 AND MULTIKEY(SCCONTROL) AND MULTIKEY(SCLEFT) THEN
+    IF NOT BUFFERREADONLY AND LEN(NAVKEY) = 2 AND MULTIKEY(SCCONTROL) AND _
+        MULTIKEY(SCLEFT) AND NOT SCROLLLOCKNAVIGATION THEN
         IF MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT) THEN STARTSELECTION()
         IF BUFFERCOL = 0 THEN
             IF BUFFERROW > 0 THEN
@@ -6777,9 +6834,47 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
     END IF
     
     '----------------------------------------------------------------------------------------------
+    '                                                        CTRL + CURSOR RIGHT (SCROLL RIGHT)
+    '----------------------------------------------------------------------------------------------
+    IF (MULTIKEY(SCCONTROL) <> 0) AND (MULTIKEY(SCRIGHT) <> 0) AND (SCROLLLOCKNAVIGATION <> 0) THEN
+        DIM RIGHTSCROLLCOL AS INTEGER
+        FOR ROW AS INTEGER = BUFFERTOP TO BUFFERTOP + VISIBLEROWS - 1
+            IF ROW > UBOUND(BUFFERTEXT) THEN EXIT FOR
+            DIM ROWRIGHTSCROLLCOL AS INTEGER = LEN(BUFFERTEXT(ROW)) - 1
+            IF ROWRIGHTSCROLLCOL > RIGHTSCROLLCOL THEN RIGHTSCROLLCOL = ROWRIGHTSCROLLCOL
+        NEXT ROW
+        IF BUFFERLEFT < RIGHTSCROLLCOL THEN
+            DIM CURSORVISIBLEFORRIGHTSCROLL AS BOOLEAN = NOT BUFFERREADONLY AND _
+                BUFFERROW >= BUFFERTOP AND BUFFERROW <= BUFFERTOP + VISIBLEROWS - 1 AND _
+                BUFFERCOL >= BUFFERLEFT AND BUFFERCOL <= BUFFERLEFT + VISIBLECOLS
+            DIM RIGHTSCROLLSELECT AS BOOLEAN
+            IF CURSORVISIBLEFORRIGHTSCROLL THEN
+                IF MULTIKEY(SCLSHIFT) <> 0 OR MULTIKEY(SCRSHIFT) <> 0 THEN _
+                    RIGHTSCROLLSELECT = TRUE
+            END IF
+            DIM RIGHTSCROLLCURSORCANMOVE AS BOOLEAN = _
+                BUFFERCOL < LEN(BUFFERTEXT(BUFFERROW)) OR _
+                (SELECTMODE = "BLK" AND RIGHTSCROLLSELECT)
+            IF RIGHTSCROLLSELECT AND RIGHTSCROLLCURSORCANMOVE THEN STARTSELECTION()
+            BUFFERLEFT += 1
+            DIM RIGHTSCROLLCURSORMOVED AS BOOLEAN
+            IF CURSORVISIBLEFORRIGHTSCROLL AND RIGHTSCROLLCURSORCANMOVE THEN
+                BUFFERCOL += 1
+                TARGETCOL = BUFFERCOL
+                RIGHTSCROLLCURSORMOVED = TRUE
+                IF RIGHTSCROLLSELECT THEN UPDATESELECTION()
+            END IF
+            DRAWEDITOR()
+            IF RIGHTSCROLLCURSORMOVED THEN DRAWSTATUSBAR()
+        END IF
+        SLEEP 20
+    END IF
+    
+    '----------------------------------------------------------------------------------------------
     '                                                          CTRL + CURSOR RIGHT (WORD RIGHT)
     '----------------------------------------------------------------------------------------------
-    IF NOT BUFFERREADONLY AND LEN(NAVKEY) = 2 AND MULTIKEY(SCCONTROL) AND MULTIKEY(SCRIGHT) THEN
+    IF NOT BUFFERREADONLY AND LEN(NAVKEY) = 2 AND MULTIKEY(SCCONTROL) AND _
+        MULTIKEY(SCRIGHT) AND NOT SCROLLLOCKNAVIGATION THEN
         IF MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT) THEN STARTSELECTION()
         IF BUFFERCOL = LEN(BUFFERTEXT(BUFFERROW)) THEN
             IF BUFFERROW < UBOUND(BUFFERTEXT) THEN
@@ -6879,13 +6974,21 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
                                          (MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT)))
         IF SCROLLSELECTUP THEN STARTSELECTION()
         IF BUFFERTOP > 0 THEN
-            BUFFERROW -= IIF(MOUSEWHLUP, SCROLLWIDTH, 1)
-            BUFFERTOP -= IIF(MOUSEWHLUP, SCROLLWIDTH, 1)
+            DIM SCROLLUPAMOUNT AS INTEGER = IIF(MOUSEWHLUP, SCROLLWIDTH, 1)
+            IF SCROLLLOCKNAVIGATION THEN BUFFERROW -= SCROLLUPAMOUNT
+            BUFFERTOP -= SCROLLUPAMOUNT
         END IF
         IF BUFFERTOP < 0 THEN
             BUFFERTOP = 0
         END IF
-        IF BUFFERROW < 0 THEN BUFFERROW = 0
+        IF SCROLLLOCKNAVIGATION THEN
+            IF BUFFERROW < 0 THEN BUFFERROW = 0
+        ELSE
+            IF BUFFERROW < BUFFERTOP THEN BUFFERROW = BUFFERTOP
+            IF BUFFERROW > BUFFERTOP + VISIBLEROWS - 1 THEN _
+                BUFFERROW = BUFFERTOP + VISIBLEROWS - 1
+            IF BUFFERROW > UBOUND(BUFFERTEXT) THEN BUFFERROW = UBOUND(BUFFERTEXT)
+        END IF
         BUFFERCOL = TARGETCOL
         IF (SELECTMODE <> "BLK" OR NOT SCROLLSELECTUP) AND _
             BUFFERCOL > LEN(BUFFERTEXT(BUFFERROW)) THEN
@@ -6926,14 +7029,22 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
         DIM SCROLLSELECTDOWN AS INTEGER = (MOUSEWHLDOWN = FALSE AND _
                                            (MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT)))
         IF SCROLLSELECTDOWN THEN STARTSELECTION()
-        DIM BOTTOMSCROLLROW AS INTEGER = UBOUND(BUFFERTEXT) - VISIBLEROWS + 1
-        IF BOTTOMSCROLLROW < 0 THEN BOTTOMSCROLLROW = 0
+        DIM BOTTOMSCROLLROW AS INTEGER = MAXIMUMBUFFERTOP()
         IF BUFFERTOP < BOTTOMSCROLLROW THEN
-            BUFFERROW += IIF(MOUSEWHLDOWN, SCROLLWIDTH, 1)
-            BUFFERTOP += IIF(MOUSEWHLDOWN, SCROLLWIDTH, 1)
+            DIM SCROLLDOWNAMOUNT AS INTEGER = IIF(MOUSEWHLDOWN, SCROLLWIDTH, 1)
+            IF SCROLLLOCKNAVIGATION THEN BUFFERROW += SCROLLDOWNAMOUNT
+            BUFFERTOP += SCROLLDOWNAMOUNT
         END IF
         IF BUFFERTOP > BOTTOMSCROLLROW THEN
             BUFFERTOP = BOTTOMSCROLLROW
+        END IF
+        IF SCROLLLOCKNAVIGATION THEN
+            IF BUFFERROW > UBOUND(BUFFERTEXT) THEN BUFFERROW = UBOUND(BUFFERTEXT)
+        ELSE
+            IF BUFFERROW < BUFFERTOP THEN BUFFERROW = BUFFERTOP
+            IF BUFFERROW > BUFFERTOP + VISIBLEROWS - 1 THEN _
+                BUFFERROW = BUFFERTOP + VISIBLEROWS - 1
+            IF BUFFERROW > UBOUND(BUFFERTEXT) THEN BUFFERROW = UBOUND(BUFFERTEXT)
         END IF
         BUFFERCOL = TARGETCOL
         IF (SELECTMODE <> "BLK" OR NOT SCROLLSELECTDOWN) AND _
@@ -7524,6 +7635,8 @@ FOR ARG AS INTEGER = 1 TO ARGCOUNT
         ARGUMENTOPENED = OPENHELP()
     ELSEIF UPPERSTARTUPARGUMENT = "--CHANGELOG" THEN
         ARGUMENTOPENED = OPENCHANGELOG()
+    ELSEIF UPPERSTARTUPARGUMENT = "--LICENSE" THEN
+        ARGUMENTOPENED = OPENLICENSE()
     ELSEIF UPPERSTARTUPARGUMENT = "--VERSION" THEN
         ARGUMENTOPENED = FALSE
     ELSEIF ISVALIDFILETYPE(STARTUPARGUMENT) THEN

@@ -10,6 +10,7 @@ SYNOPSIS
     hackit.exe --help | -h | -? | /h | /?
     hackit.exe --version
     hackit.exe --changelog
+    hackit.exe --license
 
 
 DESCRIPTION
@@ -33,6 +34,10 @@ OPTIONS
     --changelog
         Open the installed development changelog in a read-only buffer inside
         HACKIT.
+
+    --license
+        Open the installed GNU General Public License in a read-only buffer
+        inside HACKIT.
 
 
 FILE COMMANDS
@@ -115,6 +120,8 @@ NAVIGATION
 
     Ctrl+Left / Ctrl+Right
         Move by words, whitespace, and symbol groups.
+        With Scroll Lock active, scroll the viewport horizontally instead.
+        A visible cursor stays at the same screen column while its row permits.
 
     Home / End
         Toggle between a text edge and the physical line edge.
@@ -126,7 +133,9 @@ NAVIGATION
         Move by one visible page.
 
     Ctrl+Up / Ctrl+Down
-        Scroll while keeping the cursor aligned with the viewport.
+        Scroll vertically.  With Scroll Lock off, the cursor keeps its document
+        row until clamped by a viewport edge.  With Scroll Lock on, it keeps
+        its screen row.
         The viewport can continue until the final document line reaches the
         top of the editor.
 
@@ -219,6 +228,17 @@ FILE FORMAT
     HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
     a recognized byte-order mark are treated as ASCII.  Tab characters are
     expanded to configured tab stops when files are loaded.
+
+
+LICENSE
+    Copyright (C) 2026 StarshipCaptainNemo.
+
+    HACKIT is free software: you may redistribute it and modify it under the
+    GNU General Public License, version 3 or (at your option) any later version.
+
+    HACKIT is provided without any warranty, including the implied warranties
+    of merchantability or fitness for a particular purpose.  See LICENSE.TXT
+    beside the executable for the complete license terms.
 
 
 NOTES

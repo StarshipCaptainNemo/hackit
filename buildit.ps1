@@ -1,4 +1,14 @@
-﻿$root = $PSScriptRoot
+﻿<#
+HACKIT build automation
+Copyright (C) 2026 StarshipCaptainNemo
+
+This file is part of HACKIT and is licensed under the GNU General Public License,
+version 3 or (at your option) any later version. See LICENSE.TXT for details.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+#>
+
+$root = $PSScriptRoot
 $today = Get-Date -Format 'yyyyMMdd'
 $highest = 0
 Get-ChildItem "$root\backup" -File -Filter "$today-* hackit.zip" |
@@ -16,6 +26,7 @@ $exitCode = $LASTEXITCODE
 if ($exitCode -eq 0) {
     Copy-Item "$root\hackit-help.txt" "$root\build\hackit-help.txt" -Force
     Copy-Item "$root\backup\changelog.md" "$root\build\changelog.md" -Force
+    Copy-Item "$root\LICENSE.TXT" "$root\build\LICENSE.TXT" -Force
 }
 
 exit $exitCode

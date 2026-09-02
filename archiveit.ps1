@@ -1,8 +1,20 @@
+<#
+HACKIT snapshot automation
+Copyright (C) 2026 StarshipCaptainNemo
+
+This file is part of HACKIT and is licensed under the GNU General Public License,
+version 3 or (at your option) any later version. See LICENSE.TXT for details.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+#>
+
 $root = $PSScriptRoot
 $backupRoot = Join-Path $root 'backup'
 $sources = @(
     [PSCustomObject]@{ Name = 'hackit.bas'; Path = (Join-Path $root 'hackit.bas') }
     [PSCustomObject]@{ Name = 'hackit-help.txt'; Path = (Join-Path $root 'hackit-help.txt') }
+    [PSCustomObject]@{ Name = 'README.md'; Path = (Join-Path $root 'README.md') }
+    [PSCustomObject]@{ Name = 'LICENSE.TXT'; Path = (Join-Path $root 'LICENSE.TXT') }
     [PSCustomObject]@{ Name = 'buildit.ps1'; Path = (Join-Path $root 'buildit.ps1') }
     [PSCustomObject]@{ Name = 'changelog.md'; Path = (Join-Path $backupRoot 'changelog.md') }
 )
