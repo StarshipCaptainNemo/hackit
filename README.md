@@ -23,10 +23,12 @@ include-aware definition lookup.
 - Interactive file browser with automatic, live-filtered completion
 - Single-line clipboard editing in Find, Replace, and prompt fields
 - Definition lookup through FreeBASIC source files and nested includes
+- Cached FreeBASIC syntax highlighting for `.bas` and `.bi` buffers
+- Bracket-pair validation with active-pair and missing-pair colors
 - UTF-8, UTF-16, and UTF-32 byte-order-mark detection
 - Insert and overwrite modes
 - Configurable console colors and editor symbols
-- Built-in read-only manual and changelog views
+- Built-in read-only manual, changelog, and license views
 
 ## Requirements
 
@@ -64,17 +66,21 @@ Start the editor:
 .\hackit.exe
 ```
 
-Open a file directly:
+Open one or more files directly:
 
 ```powershell
-.\hackit.exe example.bas
+.\hackit.exe example.bas windows.bi notes.txt
 ```
+
+The startup files are opened as separate buffers. Use `Ctrl+Tab` to cycle
+through them or `Ctrl+B` to select one from the buffer list.
 
 ### Building from source
 
 Open PowerShell in the project directory and run:
 
 ```powershell
+New-Item -ItemType Directory -Force build | Out-Null
 .\buildit.ps1
 ```
 
@@ -88,16 +94,25 @@ build\LICENSE.TXT
 ```
 
 The build script generates `snapshotid.bi` before compilation and embeds the
-next available daily build identifier in the executable.
+next available daily build identifier in the executable. It invokes:
+
+```text
+D:\Coding\Tools\FreeBASIC\fbc64.exe
+```
+
+Edit the compiler path in `buildit.ps1` when FreeBASIC is installed elsewhere.
+Run the script from the project directory so the source, generated identifier,
+manual, changelog, license, and output directory resolve together.
 
 ## Command-line options
 
 | Command | Description |
 | --- | --- |
-| `hackit.exe [file]` | Open a file, or start with an empty UTF-8 buffer |
+| `hackit.exe [file ...]` | Open one or more files, or start with an empty UTF-8 buffer |
 | `hackit.exe --help` | Open the complete manual inside HACKIT |
 | `hackit.exe --version` | Print the program and build identifier |
 | `hackit.exe --changelog` | Open the installed changelog inside HACKIT |
+| `hackit.exe --license` | Open the installed GPL license inside HACKIT |
 
 The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 
@@ -171,6 +186,12 @@ The interactive file browser accepts:
 Files without a recognized byte-order mark are treated as ASCII. Tab
 characters are expanded to configured tab stops while loading.
 
+Syntax highlighting is enabled only for nonempty, named `.bas` and `.bi`
+buffers. It distinguishes comments, preprocessor commands, types, strings,
+numbers, operators, structural characters, keywords, native identifiers, and
+user identifiers. Type names used after `AS` are learned across the buffer.
+Bracket pairs are checked outside strings and comments.
+
 ## Project layout
 
 ```text
@@ -195,15 +216,27 @@ To create a verified source snapshot:
 .\archiveit.ps1
 ```
 
-Snapshots use names such as:
+Root snapshots use names such as:
 
 ```text
-backup\20260901-2 hackit\
-backup\20260901-2 hackit.zip
+backup\20260903-1 hackit\
+backup\20260903-1 hackit.zip
 ```
 
-The archive script copies the source, manual, build script, and changelog,
-verifies their SHA-256 hashes, and then creates the ZIP archive.
+Each snapshot folder and ZIP contains:
+
+```text
+hackit.bas
+hackit-help.txt
+README.md
+LICENSE.TXT
+buildit.ps1
+changelog.md
+```
+
+The archive script verifies the SHA-256 hash of every copied file before
+creating the ZIP. Source snapshots do not contain the compiled executable;
+runtime files are produced separately under `build\`.
 
 See [`backup/changelog.md`](backup/changelog.md) for the complete development
 history.

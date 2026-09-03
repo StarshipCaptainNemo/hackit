@@ -44,154 +44,169 @@ LOOP
 '                                                                                 CONFIGURATION
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE CP             437                                  ' CODEPAGE FOR THE EDITOR (OR 850)
+#DEFINE CP                      437                         ' CODEPAGE FOR THE EDITOR (OR 850)
 
-#DEFINE TYPINGUNDOPAUSE  0.75                               ' PAUSE IN SEC TO SEPARATE UNDO STEPS
+#DEFINE TYPINGUNDOPAUSE           0.75                      ' PAUSE IN SEC TO SEPARATE UNDO STEPS
 
-#DEFINE GUTTERWIDTH     12                                  ' THE WIDTH OF THE LINE NUMBER GUTTER
-#DEFINE TABWIDTH         4                                  ' THE WIDTH OF ONE TABULATOR IN SPACES
-#DEFINE SCROLLWIDTH      3                                  ' THE WIDTH OF A WHEEL SCROLL IN LINES
-#DEFINE SCROLLSPEEDH    20                                  ' HORIZONTAL MOUSE SCROLL SPEED
-#DEFINE SCROLLSPEEDV    10                                  ' VERTICAL MOUSE SCROLL SPEED
+#DEFINE GUTTERWIDTH              12                         ' THE WIDTH OF THE LINE NUMBER GUTTER
+#DEFINE TABWIDTH                  4                         ' THE WIDTH OF ONE TABULATOR IN SPACES
+#DEFINE SCROLLWIDTH               3                         ' THE WIDTH OF A WHEEL SCROLL IN LINES
+#DEFINE SCROLLSPEEDH             20                         ' HORIZONTAL MOUSE SCROLL SPEED
+#DEFINE SCROLLSPEEDV             10                         ' VERTICAL MOUSE SCROLL SPEED
 #DEFINE VALIDFILEEXTENSIONS ".BAS;.BI;.TXT;.PS1;.INI;.MD;.XML;.HTM;.HTML;.CSS;.JS;.PHP"
 
 '--------------------------------------------------------------------------------------------------
 '                                                                 CP 437 IBM-PC CHARACTER ICONS
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE MLC             CHR(218)                            ' MOUSE LEFT CORNER
-#DEFINE MRC             CHR(191)                            ' MOUSE RIGHT CORNER
-#DEFINE MBU             CHR(22)                             ' MOUSE BUTTON UP       (45 = "-")
-#DEFINE MBD             CHR(220)                            ' MOUSE BUTTON DOWN     (95 = "_")
-#DEFINE MWU             CHR(30)                             ' MOUSE WHEEL UP        (OR 24)
-#DEFINE MWD             CHR(31)                             ' MOUSE WHEEL DOWN      (OR 25)
-#DEFINE SBB             CHR(177)                            ' SCROLLBAR BACKGROUND  (50% GRAY)
-#DEFINE SBK             CHR(219)                            ' SCROLLBAR KNOB
-#DEFINE SMU             CHR(24)                             ' SCROLLMARK UP         (OR 30)
-#DEFINE SMD             CHR(25)                             ' SCROLLMARK DOWN       (OR 31)
-#DEFINE SML             CHR(174)                            ' SCROLLMARK LEFT       (OR 17, 27)
-#DEFINE SMR             CHR(175)                            ' SCROLLMARK RIGHT      (OR 16, 26)
-#DEFINE PCM             CHR(20)                             ' PILCROWMARK           (CP 850 > 244)
-#DEFINE IDM             CHR(179)                            ' INDENT MARK           (OR 250)
-#DEFINE BLA             CHR(17)                             ' BUFFER LEFT ARROW
-#DEFINE BRA             CHR(16)                             ' BUFFER RIGHT ARROW
-#DEFINE BAM             CHR(254)                            ' BUFFER ACTIVE MARK
+#DEFINE MLC                     CHR(218)                    ' MOUSE LEFT CORNER
+#DEFINE MRC                     CHR(191)                    ' MOUSE RIGHT CORNER
+#DEFINE MBU                     CHR(22)                     ' MOUSE BUTTON UP       (45 = "-")
+#DEFINE MBD                     CHR(220)                    ' MOUSE BUTTON DOWN     (95 = "_")
+#DEFINE MWU                     CHR(30)                     ' MOUSE WHEEL UP        (OR 24)
+#DEFINE MWD                     CHR(31)                     ' MOUSE WHEEL DOWN      (OR 25)
+#DEFINE SBB                     CHR(177)                    ' SCROLLBAR BACKGROUND  (50% GRAY)
+#DEFINE SBK                     CHR(219)                    ' SCROLLBAR KNOB
+#DEFINE SAU                     CHR(24)                     ' SCROLLARROW UP        (OR 30)
+#DEFINE SAD                     CHR(25)                     ' SCROLLARROW DOWN      (OR 31)
+#DEFINE SAL                     CHR(174)                    ' SCROLLARROW LEFT      (OR 17, 27)
+#DEFINE SAR                     CHR(175)                    ' SCROLLARROW RIGHT     (OR 16, 26)
+#DEFINE PCM                     CHR(20)                     ' PILCROWMARK           (CP 850 > 244)
+#DEFINE IDM                     CHR(179)                    ' INDENT MARK           (OR 250)
+#DEFINE BLA                     CHR(17)                     ' BUFFER LEFT ARROW
+#DEFINE BRA                     CHR(16)                     ' BUFFER RIGHT ARROW
+#DEFINE BAM                     CHR(254)                    ' BUFFER ACTIVE MARK
 
 '--------------------------------------------------------------------------------------------------
 '                                                                         CONSOLE COLOR PALETTE
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE DOSBLACK         0                                  ' DARK BLACK    / BLACK
-#DEFINE DOSNAVY          1                                  ' DARK BLUE     / NAVY
-#DEFINE DOSGREEN         2                                  ' DARK GREEN    / GREEN
-#DEFINE DOSTEAL          3                                  ' DARK CYAN     / TEAL
-#DEFINE DOSCRIMSON       4                                  ' DARK RED      / CRIMSON
-#DEFINE DOSPURPLE        5                                  ' DARK MAGENTA  / PURPLE
-#DEFINE DOSBROWN         6                                  ' DARK YELLOW   / BROWN
-#DEFINE DOSLIGHTGRAY     7                                  ' DARK WHITE    / LIGHT GRAY
-#DEFINE DOSDARKGRAY      8                                  ' LIGHT BLACK   / DARK GRAY
-#DEFINE DOSBLUE          9                                  ' LIGHT BLUE    / BLUE
-#DEFINE DOSLIME         10                                  ' LIGHT GREEN   / LIME
-#DEFINE DOSCYAN         11                                  ' LIGHT CYAN    / CYAN
-#DEFINE DOSRED          12                                  ' LIGHT RED     / RED
-#DEFINE DOSMAGENTA      13                                  ' LIGHT MAGENTA / MAGENTA
-#DEFINE DOSYELLOW       14                                  ' LIGHT YELLOW  / YELLOW
-#DEFINE DOSWHITE        15                                  ' LIGHT WHITE   / WHITE
+#DEFINE DOSBLACK                0                           ' DARK BLACK    / BLACK
+#DEFINE DOSNAVY                 1                           ' DARK BLUE     / NAVY
+#DEFINE DOSGREEN                2                           ' DARK GREEN    / GREEN
+#DEFINE DOSTEAL                 3                           ' DARK CYAN     / TEAL
+#DEFINE DOSCRIMSON              4                           ' DARK RED      / CRIMSON
+#DEFINE DOSPURPLE               5                           ' DARK MAGENTA  / PURPLE
+#DEFINE DOSBROWN                6                           ' DARK YELLOW   / BROWN
+#DEFINE DOSLIGHTGRAY            7                           ' DARK WHITE    / LIGHT GRAY
+#DEFINE DOSDARKGRAY             8                           ' LIGHT BLACK   / DARK GRAY
+#DEFINE DOSBLUE                 9                           ' LIGHT BLUE    / BLUE
+#DEFINE DOSLIME                10                           ' LIGHT GREEN   / LIME
+#DEFINE DOSCYAN                11                           ' LIGHT CYAN    / CYAN
+#DEFINE DOSRED                 12                           ' LIGHT RED     / RED
+#DEFINE DOSMAGENTA             13                           ' LIGHT MAGENTA / MAGENTA
+#DEFINE DOSYELLOW              14                           ' LIGHT YELLOW  / YELLOW
+#DEFINE DOSWHITE               15                           ' LIGHT WHITE   / WHITE
 
 '--------------------------------------------------------------------------------------------------
 '                                                                                  EDITOR THEME
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE NORMALFG        DOSLIGHTGRAY                        ' DEFAULT EDITOR FOREGROUND
-#DEFINE NORMALBG        DOSBLACK                            ' DEFAULT EDITOR BACKGROUND
-#DEFINE TITLEBARFG      DOSWHITE                            ' TITLEBAR FOREGROUND
-#DEFINE TITLEBARBG      DOSBLUE                             ' TITLEBAR BACKGROUND
-#DEFINE STATUSBARFG     DOSWHITE                            ' STATUSBAR FOREGROUND
-#DEFINE STATUSBARBG     DOSBLUE                             ' STATUSBAR BACKGROUND
-#DEFINE GUTTERFG        DOSLIGHTGRAY                        ' GUTTER FOREGROUND
-#DEFINE GUTTERBG        DOSNAVY                             ' GUTTER BACKGROUND
-#DEFINE SCROLLBARFG     DOSLIGHTGRAY                        ' SCROLLBAR FOREGROUND
-#DEFINE SCROLLBARBG     DOSNAVY                             ' SCROLLBAR BACKGROUND
-#DEFINE SCROLLBOXFG     DOSLIGHTGRAY                        ' SCROLLBOX FOREGROUND
-#DEFINE SCROLLBOXBG     DOSNAVY                             ' SCROLLBOX BACKGROUND
-#DEFINE SCROLLMARKFG    DOSLIME                             ' SCROLLMARK FOREGROUND
-#DEFINE SCROLLMARKBG    DOSBLACK                            ' SCROLLMARK BACKGROUND
-#DEFINE PILCROWMARKFG   DOSRED                              ' PILCROWMARK FOREGROUND
-#DEFINE PILCROWMARKBG   DOSBLACK                            ' PILCROWMARK BACKGROUND
-#DEFINE INDENTMARKFG    DOSDARKGRAY                         ' INDENTMARK FOREGROUND
-#DEFINE INDENTMARKBG    DOSBLACK                            ' INDENTMARK BACKGROUND
-#DEFINE CURRENTLINEFG   DOSWHITE                            ' CURRENT LINE FOREGROUND
-#DEFINE CURRENTLINEBG   DOSDARKGRAY                         ' CURRENT LINE BACKGROUND
-#DEFINE SELECTIONFG     DOSWHITE                            ' SELECTION FOREGROUND
-#DEFINE SELECTIONBG     DOSGREEN                            ' SELECTION BACKGROUND
-#DEFINE PRESELECTIONFG  DOSWHITE                            ' PRESELECTION FOREGROUND
-#DEFINE PRESELECTIONBG  DOSDARKGRAY                         ' PRESELECTION BACKGROUND
-#DEFINE REPSELECTIONFG  DOSWHITE                            ' REPLACEABLE MULTISELECTION FOREGROUND
-#DEFINE REPSELECTIONBG  DOSBROWN                            ' REPLACEABLE MULTISELECTION BACKGROUND
-#DEFINE MULSELECTIONFG  DOSWHITE                            ' SECONDARY MULTISELECTION FOREGROUND
-#DEFINE MULSELECTIONBG  DOSCRIMSON                          ' SECONDARY MULTISELECTION BACKGROUND
-#DEFINE PROMPTINPUTFG   DOSYELLOW                           ' PROMPT INPUT FOREGROUND
-#DEFINE PROMPTINPUTBG   DOSNAVY                             ' PROMPT INPUT BACKGROUND
-#DEFINE PROMPTFIELDFG   DOSYELLOW                           ' PROMPT FIELD FOREGROUND
-#DEFINE PROMPTFIELDBG   DOSNAVY                             ' PROMPT FIELD BACKGROUND
+#DEFINE NORMALFG                DOSLIGHTGRAY                ' DEFAULT EDITOR FOREGROUND
+#DEFINE NORMALBG                DOSBLACK                    ' DEFAULT EDITOR BACKGROUND
+#DEFINE TITLEBARFG              DOSWHITE                    ' TITLEBAR FOREGROUND
+#DEFINE TITLEBARBG              DOSBLUE                     ' TITLEBAR BACKGROUND
+#DEFINE STATUSBARFG             DOSWHITE                    ' STATUSBAR FOREGROUND
+#DEFINE STATUSBARBG             DOSBLUE                     ' STATUSBAR BACKGROUND
+#DEFINE GUTTERFG                DOSLIGHTGRAY                ' GUTTER FOREGROUND
+#DEFINE GUTTERBG                DOSNAVY                     ' GUTTER BACKGROUND
+#DEFINE SCROLLBARFG             DOSLIGHTGRAY                ' SCROLLBAR FOREGROUND
+#DEFINE SCROLLBARBG             DOSNAVY                     ' SCROLLBAR BACKGROUND
+#DEFINE SCROLLBOXFG             DOSLIGHTGRAY                ' SCROLLBOX FOREGROUND
+#DEFINE SCROLLBOXBG             DOSNAVY                     ' SCROLLBOX BACKGROUND
+#DEFINE SCROLLARROWFG           DOSLIME                     ' SCROLLARROW FOREGROUND
+#DEFINE SCROLLARROWBG           DOSBLACK                    ' SCROLLARROW BACKGROUND
+#DEFINE PILCROWMARKFG           DOSRED                      ' PILCROWMARK FOREGROUND
+#DEFINE PILCROWMARKBG           DOSBLACK                    ' PILCROWMARK BACKGROUND
+#DEFINE INDENTMARKFG            DOSDARKGRAY                 ' INDENTMARK FOREGROUND
+#DEFINE INDENTMARKBG            DOSBLACK                    ' INDENTMARK BACKGROUND
+
+#DEFINE PREPROCESSFG            DOSWHITE                    ' PREPROCESSOR COMMAND FOREGROUND
+#DEFINE COMMENTSFG              DOSGREEN                    ' APOSTROPHE COMMENT FOREGROUND
+#DEFINE TYPESFG                 DOSCYAN                     ' TYPE IDENTIFIER FOREGROUND
+#DEFINE STRINGSFG               DOSMAGENTA                  ' QUOTED STRING FOREGROUND
+#DEFINE NUMBERSFG               DOSMAGENTA                  ' NUMERIC LITERAL FOREGROUND
+#DEFINE OPERATORSFG             DOSWHITE                    ' SYMBOLIC OPERATOR FOREGROUND
+#DEFINE STRUCTURALSFG           DOSWHITE                    ' STRUCTURAL CHARACTER FOREGROUND
+#DEFINE BRACKETSFG              DOSYELLOW                   ' NORMAL BRACKET FOREGROUND
+#DEFINE BRACKETHIGHLIGHTFG      DOSLIME                     ' ACTIVE BRACKET PAIR FOREGROUND
+#DEFINE BRACKETPAIRMISSINGFG    DOSRED                      ' UNMATCHED OPENING BRACKET FOREGROUND
+#DEFINE KEYWORDSFG              DOSWHITE                    ' LANGUAGE KEYWORD FOREGROUND
+#DEFINE NATIVEIDENTIFIERSFG     DOSYELLOW                   ' NATIVE IDENTIFIER FOREGROUND
+#DEFINE USERIDENTIFIERSFG       DOSLIGHTGRAY                ' USER IDENTIFIER FOREGROUND
+
+#DEFINE CURRENTLINEFG           DOSWHITE                    ' CURRENT LINE FOREGROUND
+#DEFINE CURRENTLINEBG           DOSDARKGRAY                 ' CURRENT LINE BACKGROUND
+#DEFINE SELECTIONFG             DOSWHITE                    ' SELECTION FOREGROUND
+#DEFINE SELECTIONBG             DOSGREEN                    ' SELECTION BACKGROUND
+#DEFINE PRESELECTIONFG          DOSWHITE                    ' PRESELECTION FOREGROUND
+#DEFINE PRESELECTIONBG          DOSDARKGRAY                 ' PRESELECTION BACKGROUND
+#DEFINE REPSELECTIONFG          DOSWHITE                    ' REPLACEABLE MULTISELECTION FOREGROUND
+#DEFINE REPSELECTIONBG          DOSBROWN                    ' REPLACEABLE MULTISELECTION BACKGROUND
+#DEFINE MULSELECTIONFG          DOSWHITE                    ' SECONDARY MULTISELECTION FOREGROUND
+#DEFINE MULSELECTIONBG          DOSCRIMSON                  ' SECONDARY MULTISELECTION BACKGROUND
+#DEFINE PROMPTINPUTFG           DOSYELLOW                   ' PROMPT INPUT FOREGROUND
+#DEFINE PROMPTINPUTBG           DOSNAVY                     ' PROMPT INPUT BACKGROUND
+#DEFINE PROMPTFIELDFG           DOSYELLOW                   ' PROMPT FIELD FOREGROUND
+#DEFINE PROMPTFIELDBG           DOSNAVY                     ' PROMPT FIELD BACKGROUND
 
 '--------------------------------------------------------------------------------------------------
 '                                                                            KEYBOARD SCANCODES
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE SCESCAPE        &H01                                ' ESCAPE
-#DEFINE SCBACKSPACE     &H0E                                ' BACKSPACE
-#DEFINE SCTAB           &H0F                                ' TAB
-#DEFINE SCQ             &H10                                ' Q               (CTRL+Q QUIT)
-#DEFINE SCR             &H13                                ' R               (CTRL+R REPLACE)
-#DEFINE SCY             &H15                                ' Y               (CTRL+Y REDO)
-#DEFINE SCO             &H18                                ' O               (CTRL+O OPEN)
-#DEFINE SCCONTROL       &H1D                                ' CONTROL L/R
-#DEFINE SCA             &H1E                                ' A               (CTRL+A SELECT ALL)
-#DEFINE SCS             &H1F                                ' S               (CTRL+S SAVE)
-#DEFINE SCD             &H20                                ' D               (CTRL+D DEFINITION)
-#DEFINE SCF             &H21                                ' F               (CTRL+F FIND)
-#DEFINE SCG             &H22                                ' G               (CTRL+G GOTO LINE)
-#DEFINE SCLSHIFT        &H2A                                ' LEFT SHIFT
-#DEFINE SCZ             &H2C                                ' Z               (CTRL+Z UNDO)
-#DEFINE SCX             &H2D                                ' X               (CTRL+X CUT)
-#DEFINE SCC             &H2E                                ' C               (CTRL+C COPY)
-#DEFINE SCV             &H2F                                ' V               (CTRL+V PASTE)
-#DEFINE SCB             &H30                                ' B               (CTRL+B OPEN BUFFERS)
-#DEFINE SCN             &H31                                ' N               (CTRL+N NEW)
-#DEFINE SCRSHIFT        &H36                                ' RIGHT SHIFT
-#DEFINE SCALT           &H38                                ' ALT             (CTRL+ALT ALT-GR)
-#DEFINE SCCAPSLOCK      &H3A                                ' CAPSLOCK
-#DEFINE SCF1            &H3B                                ' F1              (OPEN READ-ONLY HELP)
-#DEFINE SCHOME          &H47                                ' HOME
-#DEFINE SCUP            &H48                                ' UP
-#DEFINE SCPAGEUP        &H49                                ' PAGE UP
-#DEFINE SCLEFT          &H4B                                ' LEFT
-#DEFINE SCRIGHT         &H4D                                ' RIGHT
-#DEFINE SCEND           &H4F                                ' END
-#DEFINE SCDOWN          &H50                                ' DOWN
-#DEFINE SCPAGEDOWN      &H51                                ' PAGE DOWN
-#DEFINE SCINSERT        &H52                                ' INSERT
-#DEFINE SCDELETE        &H53                                ' DELETE
+#DEFINE SCESCAPE                &H01                        ' ESCAPE
+#DEFINE SCBACKSPACE             &H0E                        ' BACKSPACE
+#DEFINE SCTAB                   &H0F                        ' TAB
+#DEFINE SCQ                     &H10                        ' Q               (CTRL+Q QUIT)
+#DEFINE SCR                     &H13                        ' R               (CTRL+R REPLACE)
+#DEFINE SCY                     &H15                        ' Y               (CTRL+Y REDO)
+#DEFINE SCO                     &H18                        ' O               (CTRL+O OPEN)
+#DEFINE SCCONTROL               &H1D                        ' CONTROL L/R
+#DEFINE SCA                     &H1E                        ' A               (CTRL+A SELECT ALL)
+#DEFINE SCS                     &H1F                        ' S               (CTRL+S SAVE)
+#DEFINE SCD                     &H20                        ' D               (CTRL+D DEFINITION)
+#DEFINE SCF                     &H21                        ' F               (CTRL+F FIND)
+#DEFINE SCG                     &H22                        ' G               (CTRL+G GOTO LINE)
+#DEFINE SCLSHIFT                &H2A                        ' LEFT SHIFT
+#DEFINE SCZ                     &H2C                        ' Z               (CTRL+Z UNDO)
+#DEFINE SCX                     &H2D                        ' X               (CTRL+X CUT)
+#DEFINE SCC                     &H2E                        ' C               (CTRL+C COPY)
+#DEFINE SCV                     &H2F                        ' V               (CTRL+V PASTE)
+#DEFINE SCB                     &H30                        ' B               (CTRL+B OPEN BUFFERS)
+#DEFINE SCN                     &H31                        ' N               (CTRL+N NEW)
+#DEFINE SCRSHIFT                &H36                        ' RIGHT SHIFT
+#DEFINE SCALT                   &H38                        ' ALT             (CTRL+ALT ALT-GR)
+#DEFINE SCCAPSLOCK              &H3A                        ' CAPSLOCK
+#DEFINE SCF1                    &H3B                        ' F1              (OPEN READ-ONLY HELP)
+#DEFINE SCHOME                  &H47                        ' HOME
+#DEFINE SCUP                    &H48                        ' UP
+#DEFINE SCPAGEUP                &H49                        ' PAGE UP
+#DEFINE SCLEFT                  &H4B                        ' LEFT
+#DEFINE SCRIGHT                 &H4D                        ' RIGHT
+#DEFINE SCEND                   &H4F                        ' END
+#DEFINE SCDOWN                  &H50                        ' DOWN
+#DEFINE SCPAGEDOWN              &H51                        ' PAGE DOWN
+#DEFINE SCINSERT                &H52                        ' INSERT
+#DEFINE SCDELETE                &H53                        ' DELETE
 
 '--------------------------------------------------------------------------------------------------
 '                                                                                ASCII KEYCODES
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE ASBACKSPACE      8                                  ' BACKSPACE
-#DEFINE ASTAB            9                                  ' TAB
-#DEFINE ASENTER         13                                  ' ENTER
-#DEFINE ASESCAPE        27                                  ' ESCAPE
-#DEFINE ASSPACE         32                                  ' SPACE
+#DEFINE ASBACKSPACE             8                           ' BACKSPACE
+#DEFINE ASTAB                   9                           ' TAB
+#DEFINE ASENTER                13                           ' ENTER
+#DEFINE ASESCAPE               27                           ' ESCAPE
+#DEFINE ASSPACE                32                           ' SPACE
 
 '--------------------------------------------------------------------------------------------------
 '                                                                      ATOMIC LANGUAGE ENTITIES
 '--------------------------------------------------------------------------------------------------
 
-#DEFINE IDENTIFIERCHARS "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
-#DEFINE CHARACTERWORD    1                                  ' LETTER, DIGIT, & UNDERSCORE
-#DEFINE CHARACTERSPACE   2                                  ' WHITESPACE CHARACTERS
-#DEFINE CHARACTERSYMBOL  3                                  ' ALL REMAINING CHARACTERS
+#DEFINE IDENTIFIERCHARS         "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
+#DEFINE CHARACTERWORD           1                           ' LETTER, DIGIT, & UNDERSCORE
+#DEFINE CHARACTERSPACE          2                           ' WHITESPACE CHARACTERS
+#DEFINE CHARACTERSYMBOL         3                           ' ALL REMAINING CHARACTERS
 
 '==================================================================================================
 '                                                              WINDOWS CONSOLE API (SAVE STATE)
@@ -203,7 +218,7 @@ DIM ORIGINALOUTPUTCP AS UINT = GETCONSOLEOUTPUTCP()         ' SAVE THE ORIGINAL 
 SETCONSOLECP(CP)                                            ' TEMP FIX FOR HANG WITH UMLAUT CHARS
 SETCONSOLEOUTPUTCP(CP)                                      ' MATCH OUTPUT TO INPUT CODEPAGE
 
-#DEFINE ENABLE_VIRTUAL_TERMINAL_PROCESSING      &H0004
+#DEFINE ENABLE_VIRTUAL_TERMINAL_PROCESSING &H0004
 DIM SHARED CONSOLEOUTPUTHANDLE AS HANDLE : CONSOLEOUTPUTHANDLE = GETSTDHANDLE(STD_OUTPUT_HANDLE)
 DIM ORIGINALOUTPUTMODE AS DWORD : GETCONSOLEMODE(CONSOLEOUTPUTHANDLE, @ORIGINALOUTPUTMODE)
 DIM OUTPUTMODE AS DWORD = ORIGINALOUTPUTMODE
@@ -239,7 +254,7 @@ CLS                                                         ' IMPORTANT: INIT OU
 
 #DEFINE ENABLE_VIRTUAL_TERMINAL_INPUT           &H0200
 
-DIM SHARED CONSOLEINPUTHANDLE  AS HANDLE : CONSOLEINPUTHANDLE  = GETSTDHANDLE(STD_INPUT_HANDLE)
+DIM SHARED CONSOLEINPUTHANDLE AS HANDLE : CONSOLEINPUTHANDLE  = GETSTDHANDLE(STD_INPUT_HANDLE)
 DIM ORIGINALINPUTMODE AS DWORD : GETCONSOLEMODE(CONSOLEINPUTHANDLE, @ORIGINALINPUTMODE)
 DIM INPUTMODE AS DWORD = ORIGINALINPUTMODE
 INPUTMODE = INPUTMODE OR ENABLE_MOUSE_INPUT                 ' ALLOW MOUSE INPUT
@@ -561,6 +576,52 @@ DIM SHARED FREEBASICCOMPILERLOCATIONATTEMPTED AS BOOLEAN
 DIM SHARED INCLUDECACHEKEYS() AS STRING : REDIM INCLUDECACHEKEYS(0)
 DIM SHARED INCLUDECACHEPATHS() AS STRING : REDIM INCLUDECACHEPATHS(0)
 DIM SHARED INCLUDECACHECOUNT AS INTEGER
+
+'--------------------------------------------------------------------------------------------------
+'                                                                         SYNTAX RELATED STATES
+'--------------------------------------------------------------------------------------------------
+
+TYPE BRACKETPAIRTYPE
+    OPENROW  AS INTEGER
+    OPENCOL  AS INTEGER
+    CLOSEROW AS INTEGER
+    CLOSECOL AS INTEGER
+END TYPE
+
+DIM SHARED BRACKETCACHEVALID AS BOOLEAN
+DIM SHARED BRACKETCACHEBUFFERID AS ULONGINT
+DIM SHARED SYNTAXCACHEENABLED AS BOOLEAN
+DIM SHARED SYNTAXROWREFRESHPENDING AS BOOLEAN
+DIM SHARED SYNTAXROWREFRESHROW AS INTEGER = -1
+DIM SHARED DECLAREDTYPENAMES AS STRING
+DIM SHARED SYNTAXSTYLEROWS() AS STRING : REDIM SYNTAXSTYLEROWS(0)
+DIM SHARED BRACKETPAIRS() AS BRACKETPAIRTYPE : REDIM BRACKETPAIRS(0)
+DIM SHARED BRACKETPAIRCOUNT AS INTEGER
+DIM SHARED ACTIVEBRACKETOPENROW AS INTEGER = -1
+DIM SHARED ACTIVEBRACKETOPENCOL AS INTEGER = -1
+DIM SHARED ACTIVEBRACKETCLOSEROW AS INTEGER = -1
+DIM SHARED ACTIVEBRACKETCLOSECOL AS INTEGER = -1
+DIM SHARED ACTIVEBRACKETCACHEROW AS INTEGER = -2
+DIM SHARED ACTIVEBRACKETCACHECOL AS INTEGER = -2
+
+CONST BUILTINTYPENAMES = _
+    "|ANY|BOOLEAN|BYTE|DOUBLE|DWORD|INTEGER|LONG|LONGINT|SHORT|SINGLE|STRING|" & _
+    "UBYTE|UINTEGER|UINT|ULONG|ULONGINT|USHORT|WSTRING|ZSTRING|"
+CONST NATIVEIDENTIFIERNAMES = _
+    "|ABS|ASC|ATN|CDBL|CHR|CINT|CLNG|CLNGINT|COMMAND|COS|CSHORT|CSIGN|CSNG|" & _
+    "CUBYTE|CUINT|CULNG|CULNGINT|CUSHORT|DATE|DIR|ENVIRON|EOF|EXP|FIX|FORMAT|" & _
+    "HEX|HIWORD|IIF|INKEY|INSTR|INSTRREV|INT|LBOUND|LCASE|LEFT|LEN|LOG|LOWORD|" & _
+    "LTRIM|MID|MULTIKEY|OCT|PEEK|POS|RIGHT|RND|RTRIM|SCREEN|SGN|SIN|" & _
+    "SPACE|SQR|STR|STRING|TAN|TIMER|TRIM|TYPE|UBOUND|UCASE|VAL|VALINT|VALLNG|" & _
+    "VALULNG|WIDTH|"
+CONST PREPROCESSORNAMES = _
+    "|ASSERT|DEFINE|ELSE|ELSEIF|ENDIF|ENDMACRO|ERROR|IF|IFDEF|IFNDEF|INCLUDE|" & _
+    "INCLIB|LANG|LIBPATH|LINE|MACRO|PRAGMA|UNDEF|WARNING|"
+CONST KEYWORDNAMES = _
+    "|ALIAS|AND|ANDALSO|AS|BYREF|BYVAL|CASE|CONST|CONTINUE|DECLARE|DIM|DO|ELSE|" & _
+    "ELSEIF|END|ENUM|EQV|EXIT|EXPORT|EXTERN|FOR|FUNCTION|IF|IMP|IS|LIB|" & _
+    "LOOP|MOD|NEXT|NOT|NULL|OR|ORELSE|PRINT|PRIVATE|PTR|PUBLIC|REDIM|RETURN|SELECT|" & _
+    "SHARED|SHL|SHR|STATIC|STEP|SUB|THEN|TO|TYPE|USING|WEND|WHILE|WITH|XOR|"
 
 '--------------------------------------------------------------------------------------------------
 '                                                                                  MOUSE STATES
@@ -1359,6 +1420,566 @@ FUNCTION SELECTEDFOREGROUND(TEXTFG AS INTEGER, THEMEFG AS INTEGER) AS INTEGER
 END FUNCTION
 
 '--------------------------------------------------------------------------------------------------
+'                                                                    NUMERIC TOKEN END COLUMN
+'--------------------------------------------------------------------------------------------------
+FUNCTION NUMERICTOKENEND(BYVAL ROWPTR AS UBYTE PTR, BYVAL ROWLENGTH AS INTEGER, _
+                         BYVAL STARTCOL AS INTEGER) AS INTEGER
+    DIM COL AS INTEGER = STARTCOL
+    IF ROWPTR[COL] = 43 OR ROWPTR[COL] = 45 THEN COL += 1
+    IF COL >= ROWLENGTH THEN RETURN STARTCOL
+    IF ROWPTR[COL] = 38 AND COL + 1 < ROWLENGTH THEN
+        DIM BASEMARKER AS UBYTE = ROWPTR[COL + 1]
+        IF BASEMARKER >= 97 AND BASEMARKER <= 122 THEN BASEMARKER -= 32
+        DIM DIGITSTART AS INTEGER = COL + 2
+        COL = DIGITSTART
+        DO WHILE COL < ROWLENGTH
+            DIM VALIDBASEDIGIT AS BOOLEAN
+            SELECT CASE BASEMARKER
+                CASE 72
+                    VALIDBASEDIGIT = (ROWPTR[COL] >= 48 AND ROWPTR[COL] <= 57) OR _
+                                     (ROWPTR[COL] >= 65 AND ROWPTR[COL] <= 70) OR _
+                                     (ROWPTR[COL] >= 97 AND ROWPTR[COL] <= 102)
+                CASE 79
+                    VALIDBASEDIGIT = ROWPTR[COL] >= 48 AND ROWPTR[COL] <= 55
+                CASE 66
+                    VALIDBASEDIGIT = ROWPTR[COL] = 48 OR ROWPTR[COL] = 49
+                CASE ELSE
+                    RETURN STARTCOL
+            END SELECT
+            IF NOT VALIDBASEDIGIT THEN EXIT DO
+            COL += 1
+        LOOP
+        IF COL = DIGITSTART THEN RETURN STARTCOL
+        RETURN COL
+    END IF
+    DIM DIGITCOUNT AS INTEGER
+    DO WHILE COL < ROWLENGTH ANDALSO ROWPTR[COL] >= 48 AND ROWPTR[COL] <= 57
+        COL += 1
+        DIGITCOUNT += 1
+    LOOP
+    IF COL < ROWLENGTH ANDALSO ROWPTR[COL] = 46 THEN
+        COL += 1
+        DO WHILE COL < ROWLENGTH ANDALSO ROWPTR[COL] >= 48 AND ROWPTR[COL] <= 57
+            COL += 1
+            DIGITCOUNT += 1
+        LOOP
+    END IF
+    IF DIGITCOUNT = 0 THEN RETURN STARTCOL
+    IF COL < ROWLENGTH ANDALSO (ROWPTR[COL] = 69 OR ROWPTR[COL] = 101) THEN
+        DIM EXPONENTSTART AS INTEGER = COL
+        COL += 1
+        IF COL < ROWLENGTH ANDALSO (ROWPTR[COL] = 43 OR ROWPTR[COL] = 45) THEN COL += 1
+        DIM EXPONENTDIGITSTART AS INTEGER = COL
+        DO WHILE COL < ROWLENGTH ANDALSO ROWPTR[COL] >= 48 AND ROWPTR[COL] <= 57
+            COL += 1
+        LOOP
+        IF COL = EXPONENTDIGITSTART THEN COL = EXPONENTSTART
+    END IF
+    RETURN COL
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                       NAME EXISTS IN TOKEN LIST
+'--------------------------------------------------------------------------------------------------
+FUNCTION TOKENINNAMELIST(BYREF TOKEN AS CONST STRING, _
+                         BYREF NAMELIST AS CONST STRING) AS BOOLEAN
+    RETURN INSTR(NAMELIST, "|" & TOKEN & "|") > 0
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                          SYNTAX HIGHLIGHTING ENABLED FOR BUFFER
+'--------------------------------------------------------------------------------------------------
+FUNCTION SYNTAXHIGHLIGHTINGENABLED() AS BOOLEAN
+    IF FILENAME = "" THEN RETURN FALSE
+    IF UBOUND(BUFFERTEXT) = 0 ANDALSO LEN(BUFFERTEXT(0)) = 0 THEN RETURN FALSE
+    DIM LASTDOT AS INTEGER = INSTRREV(FILENAME, ".")
+    IF LASTDOT = 0 THEN RETURN FALSE
+    DIM EXTENSION AS STRING = UCASE(MID(FILENAME, LASTDOT))
+    RETURN EXTENSION = ".BAS" ORELSE EXTENSION = ".BI"
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                    CLEAR SYNTAX CACHE
+'--------------------------------------------------------------------------------------------------
+SUB CLEARSYNTAXCACHE()
+    REDIM SYNTAXSTYLEROWS(0) : SYNTAXSTYLEROWS(0) = ""
+    REDIM BRACKETPAIRS(0)
+    BRACKETPAIRCOUNT = 0
+    ACTIVEBRACKETOPENROW = -1 : ACTIVEBRACKETOPENCOL = -1
+    ACTIVEBRACKETCLOSEROW = -1 : ACTIVEBRACKETCLOSECOL = -1
+    ACTIVEBRACKETCACHEROW = -2 : ACTIVEBRACKETCACHECOL = -2
+    IF ACTIVEBUFFERINDEX >= 0 ANDALSO ACTIVEBUFFERINDEX < OPENBUFFERCOUNT THEN _
+        BRACKETCACHEBUFFERID = OPENBUFFERS(ACTIVEBUFFERINDEX).BUFFERID
+    SYNTAXCACHEENABLED = FALSE
+    SYNTAXROWREFRESHPENDING = FALSE
+    SYNTAXROWREFRESHROW = -1
+    DECLAREDTYPENAMES = "|"
+    BRACKETCACHEVALID = TRUE
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                               INVALIDATE COMPLETE SYNTAX CACHE
+'--------------------------------------------------------------------------------------------------
+SUB INVALIDATESYNTAXCACHE()
+    BRACKETCACHEVALID = FALSE
+    SYNTAXROWREFRESHPENDING = FALSE
+    SYNTAXROWREFRESHROW = -1
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                LINE STARTS WITH PREPROCESSOR
+'--------------------------------------------------------------------------------------------------
+FUNCTION ISPREPROCESSORROW(BYVAL ROWPTR AS UBYTE PTR, BYVAL ROWLENGTH AS INTEGER) AS BOOLEAN
+    DIM COL AS INTEGER
+    DO WHILE COL < ROWLENGTH ANDALSO (ROWPTR[COL] = 9 OR ROWPTR[COL] = 32)
+        COL += 1
+    LOOP
+    RETURN COL < ROWLENGTH ANDALSO ROWPTR[COL] = 35
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                               IDENTIFIER START CHARACTER
+'--------------------------------------------------------------------------------------------------
+FUNCTION ISIDENTIFIERSTART(BYVAL TEXTBYTE AS UBYTE) AS BOOLEAN
+    SELECT CASE TEXTBYTE
+        CASE 65 TO 90, 95, 97 TO 122
+            RETURN TRUE
+    END SELECT
+    RETURN FALSE
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                     IDENTIFIER CHARACTER
+'--------------------------------------------------------------------------------------------------
+FUNCTION ISIDENTIFIERCHAR(BYVAL TEXTBYTE AS UBYTE) AS BOOLEAN
+    IF TEXTBYTE >= 48 ANDALSO TEXTBYTE <= 57 THEN RETURN TRUE
+    RETURN ISIDENTIFIERSTART(TEXTBYTE)
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                  APPEND UNIQUE DECLARED NAME
+'--------------------------------------------------------------------------------------------------
+SUB APPENDUNIQUENAME(BYREF NAMELIST AS STRING, BYVAL TOKEN AS STRING)
+    IF TOKEN = "" OR TOKENINNAMELIST(TOKEN, NAMELIST) THEN EXIT SUB
+    NAMELIST &= TOKEN & "|"
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                    COLLECT DECLARED TYPES
+'--------------------------------------------------------------------------------------------------
+SUB COLLECTDECLAREDTYPES(BYREF TYPENAMES AS STRING)
+    TYPENAMES = "|"
+    FOR ROW AS INTEGER = 0 TO UBOUND(BUFFERTEXT)
+        DIM CODETEXT AS STRING = BUFFERTEXT(ROW)
+        DIM CODELENGTH AS INTEGER = LEN(CODETEXT)
+        IF CODELENGTH = 0 THEN CONTINUE FOR
+        DIM CODEPTR AS UBYTE PTR = STRPTR(CODETEXT)
+        IF ISPREPROCESSORROW(CODEPTR, CODELENGTH) THEN CONTINUE FOR
+        DIM COL AS INTEGER
+        DO WHILE COL < CODELENGTH
+            IF CODEPTR[COL] = 34 THEN
+                CODEPTR[COL] = 32
+                COL += 1
+                DO WHILE COL < CODELENGTH
+                    IF CODEPTR[COL] = 34 THEN
+                        CODEPTR[COL] = 32
+                        IF COL + 1 < CODELENGTH ANDALSO CODEPTR[COL + 1] = 34 THEN
+                            CODEPTR[COL + 1] = 32
+                            COL += 2
+                            CONTINUE DO
+                        END IF
+                        COL += 1
+                        EXIT DO
+                    END IF
+                    CODEPTR[COL] = 32
+                    COL += 1
+                LOOP
+                CONTINUE DO
+            END IF
+            IF CODEPTR[COL] = 39 THEN
+                FOR COMMENTCOL AS INTEGER = COL TO CODELENGTH - 1
+                    CODEPTR[COMMENTCOL] = 32
+                NEXT COMMENTCOL
+                EXIT DO
+            END IF
+            COL += 1
+        LOOP
+        DIM EXPECTTYPE AS BOOLEAN
+        DIM EXPECTASTYPE AS BOOLEAN
+        DIM PREVIOUSTOKEN AS STRING
+        COL = 0
+        DO WHILE COL < CODELENGTH
+            DIM TOKENSTART AS INTEGER = COL
+            DIM TOKENBYTE AS UBYTE = CODEPTR[COL]
+            IF NOT ((TOKENBYTE >= 65 AND TOKENBYTE <= 90) OR _
+                    (TOKENBYTE >= 97 AND TOKENBYTE <= 122) OR TOKENBYTE = 95) THEN
+                COL += 1
+                CONTINUE DO
+            END IF
+            COL += 1
+            DO WHILE COL < CODELENGTH
+                TOKENBYTE = CODEPTR[COL]
+                IF NOT ((TOKENBYTE >= 48 AND TOKENBYTE <= 57) OR _
+                        (TOKENBYTE >= 65 AND TOKENBYTE <= 90) OR _
+                        (TOKENBYTE >= 97 AND TOKENBYTE <= 122) OR TOKENBYTE = 95) THEN EXIT DO
+                COL += 1
+            LOOP
+            DIM TOKEN AS STRING = UCASE(MID(CODETEXT, TOKENSTART + 1, COL - TOKENSTART))
+            IF EXPECTTYPE THEN
+                APPENDUNIQUENAME(TYPENAMES, TOKEN)
+                EXPECTTYPE = FALSE
+            END IF
+            IF EXPECTASTYPE THEN
+                IF TOKEN <> "CONST" ANDALSO TOKEN <> "SIGNED" ANDALSO TOKEN <> "UNSIGNED" THEN
+                    IF NOT TOKENINNAMELIST(TOKEN, KEYWORDNAMES) THEN APPENDUNIQUENAME(TYPENAMES, TOKEN)
+                    EXPECTASTYPE = FALSE
+                END IF
+            END IF
+            DIM DECLARATIONCONTEXT AS BOOLEAN = _
+                PREVIOUSTOKEN = "" ORELSE PREVIOUSTOKEN = "DECLARE" ORELSE _
+                PREVIOUSTOKEN = "EXPORT" ORELSE PREVIOUSTOKEN = "EXTERN" ORELSE _
+                PREVIOUSTOKEN = "OVERLOAD" ORELSE PREVIOUSTOKEN = "PRIVATE" ORELSE _
+                PREVIOUSTOKEN = "PUBLIC" ORELSE PREVIOUSTOKEN = "STATIC"
+            IF DECLARATIONCONTEXT THEN
+                IF TOKEN = "TYPE" THEN EXPECTTYPE = TRUE
+            END IF
+            IF TOKEN = "AS" THEN EXPECTASTYPE = TRUE
+            PREVIOUSTOKEN = TOKEN
+        LOOP
+    NEXT ROW
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                               ROW CAN CHANGE DECLARED TYPES
+'--------------------------------------------------------------------------------------------------
+FUNCTION ROWDECLARESTYPE(BYREF ROWTEXT AS STRING) AS BOOLEAN
+    DIM ROWLENGTH AS INTEGER = LEN(ROWTEXT)
+    DIM ROWPTR AS UBYTE PTR = STRPTR(ROWTEXT)
+    DIM COL AS INTEGER
+    DO WHILE COL < ROWLENGTH
+        IF ROWPTR[COL] = 34 THEN
+            COL += 1
+            DO WHILE COL < ROWLENGTH
+                IF ROWPTR[COL] = 34 THEN
+                    IF COL + 1 < ROWLENGTH ANDALSO ROWPTR[COL + 1] = 34 THEN
+                        COL += 2
+                        CONTINUE DO
+                    END IF
+                    COL += 1
+                    EXIT DO
+                END IF
+                COL += 1
+            LOOP
+            CONTINUE DO
+        END IF
+        IF ROWPTR[COL] = 39 THEN EXIT DO
+        IF ISIDENTIFIERSTART(ROWPTR[COL]) THEN
+            DIM TOKENSTART AS INTEGER = COL
+            COL += 1
+            DO WHILE COL < ROWLENGTH ANDALSO ISIDENTIFIERCHAR(ROWPTR[COL])
+                COL += 1
+            LOOP
+            DIM TOKEN AS STRING = UCASE(MID(ROWTEXT, TOKENSTART + 1, COL - TOKENSTART))
+            IF TOKEN = "AS" OR TOKEN = "TYPE" THEN RETURN TRUE
+            CONTINUE DO
+        END IF
+        COL += 1
+    LOOP
+    RETURN FALSE
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                  TEXT CONTAINS BRACKET
+'--------------------------------------------------------------------------------------------------
+FUNCTION TEXTCONTAINSBRACKET(BYREF TEXT AS CONST STRING) AS BOOLEAN
+    FOR TEXTINDEX AS INTEGER = 0 TO LEN(TEXT) - 1
+        SELECT CASE TEXT[TEXTINDEX]
+            CASE 40, 41, 91, 93, 123, 125
+                RETURN TRUE
+        END SELECT
+    NEXT TEXTINDEX
+    RETURN FALSE
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                     BUILD SYNTAX STYLE ROW
+'--------------------------------------------------------------------------------------------------
+SUB BUILDSYNTAXSTYLEROW(BYVAL ROW AS INTEGER)
+    DIM ROWLENGTH AS INTEGER = LEN(BUFFERTEXT(ROW))
+    SYNTAXSTYLEROWS(ROW) = STRING(ROWLENGTH, 0)
+    DIM ROWPTR AS UBYTE PTR = STRPTR(BUFFERTEXT(ROW))
+    DIM STYLEPTR AS UBYTE PTR = STRPTR(SYNTAXSTYLEROWS(ROW))
+    DIM PREPROCESSROW AS BOOLEAN = ISPREPROCESSORROW(ROWPTR, ROWLENGTH)
+    DIM COL AS INTEGER
+    DO WHILE COL < ROWLENGTH
+        DIM TEXTBYTE AS UBYTE = ROWPTR[COL]
+        IF TEXTBYTE = 34 THEN
+            DIM STRINGSTART AS INTEGER = COL
+            COL += 1
+            DO WHILE COL < ROWLENGTH
+                IF ROWPTR[COL] = 34 THEN
+                    IF COL + 1 < ROWLENGTH ANDALSO ROWPTR[COL + 1] = 34 THEN
+                        COL += 2
+                        CONTINUE DO
+                    END IF
+                    COL += 1
+                    EXIT DO
+                END IF
+                COL += 1
+            LOOP
+            FOR STYLECOL AS INTEGER = STRINGSTART TO COL - 1
+                STYLEPTR[STYLECOL] = 3
+            NEXT STYLECOL
+            CONTINUE DO
+        END IF
+        IF TEXTBYTE = 39 THEN
+            FOR STYLECOL AS INTEGER = COL TO ROWLENGTH - 1
+                STYLEPTR[STYLECOL] = 5
+            NEXT STYLECOL
+            EXIT DO
+        END IF
+        IF PREPROCESSROW ANDALSO TEXTBYTE = 35 THEN
+            DIM PREPROCESSSTART AS INTEGER = COL
+            COL += 1
+            DIM PREPROCESSNAMESTART AS INTEGER = COL
+            DO WHILE COL < ROWLENGTH ANDALSO ISIDENTIFIERCHAR(ROWPTR[COL])
+                COL += 1
+            LOOP
+            DIM PREPROCESSNAME AS STRING = _
+                UCASE(MID(BUFFERTEXT(ROW), PREPROCESSNAMESTART + 1, _
+                          COL - PREPROCESSNAMESTART))
+            IF TOKENINNAMELIST(PREPROCESSNAME, PREPROCESSORNAMES) THEN
+                FOR STYLECOL AS INTEGER = PREPROCESSSTART TO COL - 1
+                    STYLEPTR[STYLECOL] = 7
+                NEXT STYLECOL
+            END IF
+            CONTINUE DO
+        END IF
+        IF ISIDENTIFIERSTART(TEXTBYTE) THEN
+            DIM TOKENSTART AS INTEGER = COL
+            COL += 1
+            DO WHILE COL < ROWLENGTH ANDALSO ISIDENTIFIERCHAR(ROWPTR[COL])
+                COL += 1
+            LOOP
+            DIM TOKEN AS STRING = UCASE(MID(BUFFERTEXT(ROW), TOKENSTART + 1, COL - TOKENSTART))
+            DIM TOKENSTYLE AS UBYTE
+            DIM PREVIOUSTEXTCOL AS INTEGER = TOKENSTART - 1
+            DO WHILE PREVIOUSTEXTCOL >= 0 ANDALSO _
+                     (ROWPTR[PREVIOUSTEXTCOL] = 9 OR ROWPTR[PREVIOUSTEXTCOL] = 32)
+                PREVIOUSTEXTCOL -= 1
+            LOOP
+            DIM AFTERACCESSOPERATOR AS BOOLEAN = _
+                PREVIOUSTEXTCOL >= 0 ANDALSO ROWPTR[PREVIOUSTEXTCOL] = 46
+            DIM NEXTTEXTCOL AS INTEGER = COL
+            DO WHILE NEXTTEXTCOL < ROWLENGTH ANDALSO _
+                     (ROWPTR[NEXTTEXTCOL] = 9 OR ROWPTR[NEXTTEXTCOL] = 32)
+                NEXTTEXTCOL += 1
+            LOOP
+            DIM HASOPENPAREN AS BOOLEAN = _
+                NEXTTEXTCOL < ROWLENGTH ANDALSO ROWPTR[NEXTTEXTCOL] = 40
+            DIM BUILTINTYPE AS BOOLEAN = _
+                TOKENINNAMELIST(TOKEN, BUILTINTYPENAMES) OR _
+                TOKENINNAMELIST(TOKEN, DECLAREDTYPENAMES)
+            DIM LANGUAGEKEYWORD AS BOOLEAN = TOKENINNAMELIST(TOKEN, KEYWORDNAMES)
+            DIM NATIVEIDENTIFIER AS BOOLEAN = TOKENINNAMELIST(TOKEN, NATIVEIDENTIFIERNAMES)
+            IF TOKEN = "_" THEN
+                TOKENSTYLE = 12
+            ELSEIF AFTERACCESSOPERATOR THEN
+                TOKENSTYLE = 11
+            ELSEIF TOKEN = "TRUE" ORELSE TOKEN = "FALSE" THEN
+                TOKENSTYLE = 4
+            ELSEIF NATIVEIDENTIFIER ANDALSO _
+                   (HASOPENPAREN OR (NOT BUILTINTYPE ANDALSO NOT LANGUAGEKEYWORD)) THEN
+                TOKENSTYLE = 9
+            ELSEIF BUILTINTYPE THEN
+                TOKENSTYLE = 8
+            ELSEIF LANGUAGEKEYWORD THEN
+                TOKENSTYLE = 10
+            ELSE
+                TOKENSTYLE = 11
+            END IF
+            FOR TOKENCOL AS INTEGER = TOKENSTART TO COL - 1
+                STYLEPTR[TOKENCOL] = TOKENSTYLE
+            NEXT TOKENCOL
+            CONTINUE DO
+        END IF
+        DIM NUMBERBOUNDARY AS BOOLEAN = (COL = 0)
+        IF COL > 0 THEN
+            DIM PREVIOUSBYTE AS UBYTE = ROWPTR[COL - 1]
+            NUMBERBOUNDARY = NOT (ISIDENTIFIERCHAR(PREVIOUSBYTE) OR PREVIOUSBYTE = 46)
+        END IF
+        DIM NUMERICSTART AS BOOLEAN
+        SELECT CASE TEXTBYTE
+            CASE 38, 43, 45, 46, 48 TO 57
+                NUMERICSTART = TRUE
+        END SELECT
+        IF NUMBERBOUNDARY ANDALSO NUMERICSTART THEN
+            DIM NUMBEREND AS INTEGER = NUMERICTOKENEND(ROWPTR, ROWLENGTH, COL)
+            IF NUMBEREND > COL THEN
+                FOR STYLECOL AS INTEGER = COL TO NUMBEREND - 1
+                    STYLEPTR[STYLECOL] = 4
+                NEXT STYLECOL
+                COL = NUMBEREND
+                CONTINUE DO
+            END IF
+        END IF
+        SELECT CASE TEXTBYTE
+            CASE 40, 41, 91, 93, 123, 125
+                STYLEPTR[COL] = 2
+            CASE 44, 58, 59
+                STYLEPTR[COL] = 12
+            CASE 38, 42, 43, 45, 46, 47, 60, 61, 62, 64, 92, 94
+                STYLEPTR[COL] = 6
+        END SELECT
+        COL += 1
+    LOOP
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                    BUILD BRACKET PAIR CACHE
+'--------------------------------------------------------------------------------------------------
+SUB BUILDBRACKETPAIRCACHE()
+    DIM STACKROWS() AS INTEGER : REDIM STACKROWS(63)
+    DIM STACKCOLS() AS INTEGER : REDIM STACKCOLS(63)
+    DIM STACKCLOSERS() AS UBYTE : REDIM STACKCLOSERS(63)
+    DIM STACKCOUNT AS INTEGER
+    DIM PAIRCAPACITY AS INTEGER = 64
+    REDIM BRACKETPAIRS(PAIRCAPACITY - 1)
+    BRACKETPAIRCOUNT = 0
+    FOR ROW AS INTEGER = 0 TO UBOUND(BUFFERTEXT)
+        DIM ROWLENGTH AS INTEGER = LEN(BUFFERTEXT(ROW))
+        DIM ROWPTR AS UBYTE PTR = STRPTR(BUFFERTEXT(ROW))
+        DIM STYLEPTR AS UBYTE PTR = STRPTR(SYNTAXSTYLEROWS(ROW))
+        FOR COL AS INTEGER = 0 TO ROWLENGTH - 1
+            IF STYLEPTR[COL] = 1 THEN STYLEPTR[COL] = 2
+        NEXT COL
+        FOR COL AS INTEGER = 0 TO ROWLENGTH - 1
+            IF STYLEPTR[COL] <> 2 THEN CONTINUE FOR
+            DIM TEXTBYTE AS UBYTE = ROWPTR[COL]
+            DIM EXPECTEDCLOSER AS UBYTE
+            SELECT CASE TEXTBYTE
+                CASE 40 : EXPECTEDCLOSER = 41
+                CASE 91 : EXPECTEDCLOSER = 93
+                CASE 123: EXPECTEDCLOSER = 125
+            END SELECT
+            IF EXPECTEDCLOSER > 0 THEN
+                IF STACKCOUNT > UBOUND(STACKROWS) THEN
+                    REDIM PRESERVE STACKROWS(UBOUND(STACKROWS) * 2 + 1)
+                    REDIM PRESERVE STACKCOLS(UBOUND(STACKCOLS) * 2 + 1)
+                    REDIM PRESERVE STACKCLOSERS(UBOUND(STACKCLOSERS) * 2 + 1)
+                END IF
+                STACKROWS(STACKCOUNT) = ROW
+                STACKCOLS(STACKCOUNT) = COL
+                STACKCLOSERS(STACKCOUNT) = EXPECTEDCLOSER
+                STACKCOUNT += 1
+            ELSEIF STACKCOUNT > 0 ANDALSO STACKCLOSERS(STACKCOUNT - 1) = TEXTBYTE THEN
+                IF BRACKETPAIRCOUNT >= PAIRCAPACITY THEN
+                    PAIRCAPACITY *= 2
+                    REDIM PRESERVE BRACKETPAIRS(PAIRCAPACITY - 1)
+                END IF
+                WITH BRACKETPAIRS(BRACKETPAIRCOUNT)
+                    .OPENROW = STACKROWS(STACKCOUNT - 1)
+                    .OPENCOL = STACKCOLS(STACKCOUNT - 1)
+                    .CLOSEROW = ROW
+                    .CLOSECOL = COL
+                END WITH
+                BRACKETPAIRCOUNT += 1
+                STACKCOUNT -= 1
+            END IF
+        NEXT COL
+    NEXT ROW
+    FOR STACKINDEX AS INTEGER = 0 TO STACKCOUNT - 1
+        DIM UNMATCHEDSTYLEPTR AS UBYTE PTR = _
+            STRPTR(SYNTAXSTYLEROWS(STACKROWS(STACKINDEX)))
+        UNMATCHEDSTYLEPTR[STACKCOLS(STACKINDEX)] = 1
+    NEXT STACKINDEX
+    IF BRACKETPAIRCOUNT = 0 THEN REDIM BRACKETPAIRS(0) _
+                            ELSE REDIM PRESERVE BRACKETPAIRS(BRACKETPAIRCOUNT - 1)
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                          BUILD SYNTAX CACHE
+'--------------------------------------------------------------------------------------------------
+SUB BUILDSYNTAXCACHE()
+    COLLECTDECLAREDTYPES(DECLAREDTYPENAMES)
+    REDIM SYNTAXSTYLEROWS(UBOUND(BUFFERTEXT))
+    FOR ROW AS INTEGER = 0 TO UBOUND(BUFFERTEXT)
+        BUILDSYNTAXSTYLEROW(ROW)
+    NEXT ROW
+    BUILDBRACKETPAIRCACHE()
+    IF ACTIVEBUFFERINDEX >= 0 AND ACTIVEBUFFERINDEX < OPENBUFFERCOUNT THEN _
+        BRACKETCACHEBUFFERID = OPENBUFFERS(ACTIVEBUFFERINDEX).BUFFERID
+    ACTIVEBRACKETCACHEROW = -2
+    ACTIVEBRACKETCACHECOL = -2
+    SYNTAXCACHEENABLED = TRUE
+    SYNTAXROWREFRESHPENDING = FALSE
+    SYNTAXROWREFRESHROW = -1
+    BRACKETCACHEVALID = TRUE
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                               UPDATE ACTIVE BRACKET HIGHLIGHT
+'--------------------------------------------------------------------------------------------------
+SUB UPDATEACTIVEBRACKETPAIR()
+    IF BUFFERROW = ACTIVEBRACKETCACHEROW AND BUFFERCOL = ACTIVEBRACKETCACHECOL THEN EXIT SUB
+    ACTIVEBRACKETCACHEROW = BUFFERROW
+    ACTIVEBRACKETCACHECOL = BUFFERCOL
+    ACTIVEBRACKETOPENROW = -1
+    ACTIVEBRACKETOPENCOL = -1
+    ACTIVEBRACKETCLOSEROW = -1
+    ACTIVEBRACKETCLOSECOL = -1
+    IF BUFFERROW < 0 OR BUFFERROW > UBOUND(BUFFERTEXT) OR BUFFERCOL <= 0 THEN EXIT SUB
+    DIM BRACKETCOL AS INTEGER = BUFFERCOL - 1
+    IF BRACKETCOL >= LEN(BUFFERTEXT(BUFFERROW)) THEN EXIT SUB
+    DIM BRACKETBYTE AS UBYTE = BUFFERTEXT(BUFFERROW)[BRACKETCOL]
+    IF BRACKETBYTE <> 40 AND BRACKETBYTE <> 41 AND _
+       BRACKETBYTE <> 91 AND BRACKETBYTE <> 93 AND _
+       BRACKETBYTE <> 123 AND BRACKETBYTE <> 125 THEN EXIT SUB
+    FOR PAIRINDEX AS INTEGER = 0 TO BRACKETPAIRCOUNT - 1
+        IF (BRACKETPAIRS(PAIRINDEX).OPENROW = BUFFERROW AND _
+            BRACKETPAIRS(PAIRINDEX).OPENCOL = BRACKETCOL) OR _
+           (BRACKETPAIRS(PAIRINDEX).CLOSEROW = BUFFERROW AND _
+            BRACKETPAIRS(PAIRINDEX).CLOSECOL = BRACKETCOL) THEN
+            ACTIVEBRACKETOPENROW = BRACKETPAIRS(PAIRINDEX).OPENROW
+            ACTIVEBRACKETOPENCOL = BRACKETPAIRS(PAIRINDEX).OPENCOL
+            ACTIVEBRACKETCLOSEROW = BRACKETPAIRS(PAIRINDEX).CLOSEROW
+            ACTIVEBRACKETCLOSECOL = BRACKETPAIRS(PAIRINDEX).CLOSECOL
+            EXIT FOR
+        END IF
+    NEXT PAIRINDEX
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                  SYNTAX DISPLAY FOREGROUND
+'--------------------------------------------------------------------------------------------------
+FUNCTION SYNTAXFOREGROUND(BYVAL ROW AS INTEGER, BYVAL COL AS INTEGER, _
+                          BYVAL TEXTFG AS INTEGER, BYVAL TEXTBG AS INTEGER) AS INTEGER
+    DIM RESULTFG AS INTEGER = TEXTFG
+    IF (ROW = ACTIVEBRACKETOPENROW AND COL = ACTIVEBRACKETOPENCOL) OR _
+       (ROW = ACTIVEBRACKETCLOSEROW AND COL = ACTIVEBRACKETCLOSECOL) THEN
+        RESULTFG = BRACKETHIGHLIGHTFG
+    ELSEIF ROW >= 0 ANDALSO ROW <= UBOUND(SYNTAXSTYLEROWS) THEN
+        IF COL >= 0 ANDALSO COL < LEN(SYNTAXSTYLEROWS(ROW)) THEN
+            DIM SYNTAXSTYLE AS INTEGER = SYNTAXSTYLEROWS(ROW)[COL]
+            IF SYNTAXSTYLE = 1 THEN RESULTFG = BRACKETPAIRMISSINGFG
+            IF SYNTAXSTYLE = 2 THEN RESULTFG = BRACKETSFG
+            IF SYNTAXSTYLE = 3 THEN RESULTFG = STRINGSFG
+            IF SYNTAXSTYLE = 4 THEN RESULTFG = NUMBERSFG
+            IF SYNTAXSTYLE = 5 THEN RESULTFG = COMMENTSFG
+            IF SYNTAXSTYLE = 6 THEN RESULTFG = OPERATORSFG
+            IF SYNTAXSTYLE = 7 THEN RESULTFG = PREPROCESSFG
+            IF SYNTAXSTYLE = 8 THEN RESULTFG = TYPESFG
+            IF SYNTAXSTYLE = 9 THEN RESULTFG = NATIVEIDENTIFIERSFG
+            IF SYNTAXSTYLE = 10 THEN RESULTFG = KEYWORDSFG
+            IF SYNTAXSTYLE = 11 THEN RESULTFG = USERIDENTIFIERSFG
+            IF SYNTAXSTYLE = 12 THEN RESULTFG = STRUCTURALSFG
+        END IF
+    END IF
+    IF RESULTFG = TEXTBG THEN RETURN TEXTFG
+    RETURN RESULTFG
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
 '                                                                LINE CONTINUES WITH UNDERSCORE
 '--------------------------------------------------------------------------------------------------
 FUNCTION LINECONTINUES(ROWTEXT AS STRING) AS BOOLEAN
@@ -1442,7 +2063,8 @@ END FUNCTION
 '--------------------------------------------------------------------------------------------------
 '                                                                 PRINT DISPLAY TEXT WITH MARKS
 '--------------------------------------------------------------------------------------------------
-SUB PRINTDISPLAYTEXT(DISPLAYTEXT AS STRING, ROWTEXT AS STRING, STARTCOL AS INTEGER, _
+SUB PRINTDISPLAYTEXT(BYVAL ROW AS INTEGER, DISPLAYTEXT AS STRING, ROWTEXT AS STRING, _
+                     STARTCOL AS INTEGER, _
                      TEXTFG AS INTEGER, TEXTBG AS INTEGER, _
                      MARKFG AS INTEGER, MARKBG AS INTEGER)
     DIM DISPLAYINDEX AS INTEGER
@@ -1452,6 +2074,7 @@ SUB PRINTDISPLAYTEXT(DISPLAYTEXT AS STRING, ROWTEXT AS STRING, STARTCOL AS INTEG
         ISINDENTMARK = MID(DISPLAYTEXT, DISPLAYINDEX + 1, 1) = IDM AND _
                        ABSOLUTECOL >= 0 AND ABSOLUTECOL < LEN(ROWTEXT) AND _
                        MID(ROWTEXT, ABSOLUTECOL + 1, 1) = " "
+        DIM DISPLAYFG AS INTEGER = SYNTAXFOREGROUND(ROW, ABSOLUTECOL, TEXTFG, TEXTBG)
         DIM RUNEND AS INTEGER = DISPLAYINDEX + 1
         DO WHILE RUNEND < LEN(DISPLAYTEXT)
             DIM RUNABSOLUTECOL AS INTEGER = STARTCOL + RUNEND
@@ -1460,9 +2083,11 @@ SUB PRINTDISPLAYTEXT(DISPLAYTEXT AS STRING, ROWTEXT AS STRING, STARTCOL AS INTEG
                               RUNABSOLUTECOL >= 0 AND RUNABSOLUTECOL < LEN(ROWTEXT) AND _
                               MID(ROWTEXT, RUNABSOLUTECOL + 1, 1) = " "
             IF RUNISINDENTMARK <> ISINDENTMARK THEN EXIT DO
+            IF NOT ISINDENTMARK AND _
+                SYNTAXFOREGROUND(ROW, RUNABSOLUTECOL, TEXTFG, TEXTBG) <> DISPLAYFG THEN EXIT DO
             RUNEND += 1
         LOOP
-        IF ISINDENTMARK THEN COLOR MARKFG, MARKBG ELSE COLOR TEXTFG, TEXTBG
+        IF ISINDENTMARK THEN COLOR MARKFG, MARKBG ELSE COLOR DISPLAYFG, TEXTBG
         PRINT MID(DISPLAYTEXT, DISPLAYINDEX + 1, RUNEND - DISPLAYINDEX);
         DISPLAYINDEX = RUNEND
     LOOP
@@ -1555,7 +2180,7 @@ SUB DRAWMULTISELECTIONEDITORROW(BYVAL ROW AS INTEGER, BYVAL VISIBLEPART AS STRIN
             RUNFG = ROWFG
             RUNBG = ROWBG
         END IF
-        PRINTDISPLAYTEXT(MID(VISIBLEPART, VISIBLEINDEX + 1, RUNEND - VISIBLEINDEX), _
+        PRINTDISPLAYTEXT(ROW, MID(VISIBLEPART, VISIBLEINDEX + 1, RUNEND - VISIBLEINDEX), _
                          BUFFERTEXT(ROW), BUFFERLEFT + VISIBLEINDEX, RUNFG, RUNBG, _
                          INDENTMARKFG, RUNBG)
         VISIBLEINDEX = RUNEND
@@ -1598,12 +2223,12 @@ SUB DRAWSELECTEDEDITORROW(BYVAL ROW AS INTEGER, BYVAL VISIBLEPART AS STRING, _
     DIM SELECTPARTL AS STRING = LEFT(VISIBLEPART, SELECTSTART)
     DIM SELECTPARTM AS STRING = MID(VISIBLEPART, SELECTSTART + 1, SELECTWIDTH)
     DIM SELECTPARTR AS STRING = MID(VISIBLEPART, SELECTSTART + SELECTWIDTH + 1)
-    PRINTDISPLAYTEXT(SELECTPARTL, BUFFERTEXT(ROW), BUFFERLEFT, _
+    PRINTDISPLAYTEXT(ROW, SELECTPARTL, BUFFERTEXT(ROW), BUFFERLEFT, _
                      ROWFG, HEADBG, INDENTMARKFG, INDENTMARKBG)
-    PRINTDISPLAYTEXT(SELECTPARTM, BUFFERTEXT(ROW), BUFFERLEFT + SELECTSTART, _
+    PRINTDISPLAYTEXT(ROW, SELECTPARTM, BUFFERTEXT(ROW), BUFFERLEFT + SELECTSTART, _
                      SELECTEDFOREGROUND(ROWFG, SELECTIONFG), SELECTIONBG, _
                      INDENTMARKFG, SELECTIONBG)
-    PRINTDISPLAYTEXT(SELECTPARTR, BUFFERTEXT(ROW), BUFFERLEFT + SELECTSTART + SELECTWIDTH, _
+    PRINTDISPLAYTEXT(ROW, SELECTPARTR, BUFFERTEXT(ROW), BUFFERLEFT + SELECTSTART + SELECTWIDTH, _
                      ROWFG, TAILBG, INDENTMARKFG, INDENTMARKBG)
 END SUB
 
@@ -1672,7 +2297,7 @@ SUB DRAWEDITORROWTAIL(BYVAL ROW AS INTEGER, BYVAL VISIBLEPART AS STRING, _
         DIM OVERFLOWFILL AS INTEGER = VISIBLECOLS - LEN(VISIBLEPART)
         IF OVERFLOWFILL > 0 THEN PRINT SPACE(OVERFLOWFILL);
     END IF
-    COLOR SCROLLMARKFG, TAILBG
+    COLOR SCROLLARROWFG, TAILBG
     PRINT RIGHTMARK;
     COLOR GUTTERFG, GUTTERBG
 END SUB
@@ -1701,9 +2326,9 @@ SUB DRAWEDITORROWBODY(BYVAL ROW AS INTEGER, BYVAL LINES AS INTEGER, _
                (LEN(BUFFERTEXT(ROW)) = 0 AND BUFFERLEFT = 0) THEN PILCROWMARK = PCM _
                                                              ELSE PILCROWMARK = " "
         END IF
-        IF BUFFERLEFT > 0                                THEN LEFTMARK    = SML _
+        IF BUFFERLEFT > 0                                THEN LEFTMARK    = SAL _
                                                          ELSE LEFTMARK    = " "
-        IF LEN(RIGHTPART) > VISIBLECOLS                  THEN RIGHTMARK   = SMR _
+        IF LEN(RIGHTPART) > VISIBLECOLS                  THEN RIGHTMARK   = SAR _
                                                          ELSE RIGHTMARK   = " "
     ELSE
         PILCROWMARK = " "
@@ -1748,7 +2373,7 @@ SUB DRAWEDITORROWBODY(BYVAL ROW AS INTEGER, BYVAL LINES AS INTEGER, _
         TAILBG = IIF(ROW < FINDRANGEBOTTOM, PRESELECTIONBG, ROWBG)
     END IF
     SETCURSORTOSTART(ROW)
-    COLOR SCROLLMARKFG, HEADBG
+    COLOR SCROLLARROWFG, HEADBG
     PRINT LEFTMARK;
     DIM DRAWMULTISELECTIONS AS INTEGER = _
         ((SELECTMODE = "MUL") AND (MULTISELECTIONCOUNT > 0))
@@ -1759,18 +2384,59 @@ SUB DRAWEDITORROWBODY(BYVAL ROW AS INTEGER, BYVAL LINES AS INTEGER, _
     ELSEIF SELROW THEN
         DRAWSELECTEDEDITORROW(ROW, VISIBLEPART, ROWFG, HEADBG, TAILBG)
     ELSE
-        PRINTDISPLAYTEXT(VISIBLEPART, BUFFERTEXT(ROW), BUFFERLEFT, _
+        PRINTDISPLAYTEXT(ROW, VISIBLEPART, BUFFERTEXT(ROW), BUFFERLEFT, _
                          ROWFG, ROWBG, ROWINDENTMARKFG, ROWINDENTMARKBG)
     END IF
     DRAWEDITORROWTAIL(ROW, VISIBLEPART, PILCROWMARK, RIGHTMARK, ROWFG, TAILBG, SELROW)
 END SUB
 
 '--------------------------------------------------------------------------------------------------
+'                                                                         UPDATE SYNTAX CACHE
+'--------------------------------------------------------------------------------------------------
+SUB UPDATESYNTAXCACHE()
+    DIM CURRENTBUFFERID AS ULONGINT
+    IF ACTIVEBUFFERINDEX >= 0 AND ACTIVEBUFFERINDEX < OPENBUFFERCOUNT THEN _
+        CURRENTBUFFERID = OPENBUFFERS(ACTIVEBUFFERINDEX).BUFFERID
+    DIM HIGHLIGHTSYNTAX AS BOOLEAN = SYNTAXHIGHLIGHTINGENABLED()
+    DIM SYNTAXCACHESTALE AS BOOLEAN = NOT BRACKETCACHEVALID
+    IF BRACKETCACHEBUFFERID <> CURRENTBUFFERID THEN SYNTAXCACHESTALE = TRUE
+    IF HIGHLIGHTSYNTAX THEN
+        IF NOT SYNTAXCACHEENABLED THEN SYNTAXCACHESTALE = TRUE
+        IF SYNTAXCACHESTALE THEN
+            DIM CANREFRESHSYNTAXROW AS BOOLEAN = _
+                SYNTAXROWREFRESHPENDING ANDALSO TYPINGTRANSACTIONOPEN ANDALSO _
+                SYNTAXCACHEENABLED ANDALSO _
+                BRACKETCACHEBUFFERID = CURRENTBUFFERID ANDALSO _
+                UBOUND(SYNTAXSTYLEROWS) = UBOUND(BUFFERTEXT) ANDALSO _
+                SYNTAXROWREFRESHROW >= 0 ANDALSO _
+                SYNTAXROWREFRESHROW <= UBOUND(BUFFERTEXT)
+            IF CANREFRESHSYNTAXROW THEN
+                BUILDSYNTAXSTYLEROW(SYNTAXROWREFRESHROW)
+                BUILDBRACKETPAIRCACHE()
+                BRACKETCACHEVALID = TRUE
+                SYNTAXROWREFRESHPENDING = FALSE
+                SYNTAXROWREFRESHROW = -1
+                ACTIVEBRACKETOPENROW = -1 : ACTIVEBRACKETOPENCOL = -1
+                ACTIVEBRACKETCLOSEROW = -1 : ACTIVEBRACKETCLOSECOL = -1
+                ACTIVEBRACKETCACHEROW = -2 : ACTIVEBRACKETCACHECOL = -2
+            ELSE
+                BUILDSYNTAXCACHE()
+            END IF
+        END IF
+        UPDATEACTIVEBRACKETPAIR()
+    ELSE
+        IF SYNTAXCACHEENABLED THEN SYNTAXCACHESTALE = TRUE
+        IF SYNTAXCACHESTALE THEN CLEARSYNTAXCACHE()
+    END IF
+END SUB
+
+'--------------------------------------------------------------------------------------------------
 '                                                                                   DRAW EDITOR
 '--------------------------------------------------------------------------------------------------
 SUB DRAWEDITOR()
+    UPDATESYNTAXCACHE()
     DIM LINES AS INTEGER = UBOUND(BUFFERTEXT)
-    DIM HASSELECT AS INTEGER = 0
+    DIM HASSELECT AS INTEGER = 0                            ' ONLY SET WHEN A SELECTION IS VISIBLE
     IF FINDRANGEACTIVE THEN
         HASSELECT = 1
     ELSEIF SELECTMODE = "MUL" AND MULTISELECTIONCOUNT > 0 THEN
@@ -1951,6 +2617,38 @@ SUB DRAWSTATUSBAR()
 END SUB
 
 '--------------------------------------------------------------------------------------------------
+'                                                                       REDRAW TYPING ROW
+'--------------------------------------------------------------------------------------------------
+SUB REDRAWTYPINGROW()
+    DIM OLDOPENROW AS INTEGER = ACTIVEBRACKETOPENROW
+    DIM OLDCLOSEROW AS INTEGER = ACTIVEBRACKETCLOSEROW
+    DRAWTITLEBAR()
+    UPDATESYNTAXCACHE()
+    DIM REDRAWROWS(4) AS INTEGER
+    REDRAWROWS(0) = BUFFERROW
+    REDRAWROWS(1) = OLDOPENROW
+    REDRAWROWS(2) = OLDCLOSEROW
+    REDRAWROWS(3) = ACTIVEBRACKETOPENROW
+    REDRAWROWS(4) = ACTIVEBRACKETCLOSEROW
+    DIM FIRSTVISIBLEMATCH AS INTEGER
+    FOR REDRAWINDEX AS INTEGER = 0 TO UBOUND(REDRAWROWS)
+        DIM REDRAWROW AS INTEGER = REDRAWROWS(REDRAWINDEX)
+        IF REDRAWROW < BUFFERTOP OR REDRAWROW >= BUFFERTOP + VISIBLEROWS THEN CONTINUE FOR
+        DIM ALREADYDRAWN AS BOOLEAN
+        ALREADYDRAWN = FALSE
+        FOR PREVIOUSINDEX AS INTEGER = 0 TO REDRAWINDEX - 1
+            IF REDRAWROWS(PREVIOUSINDEX) = REDRAWROW THEN
+                ALREADYDRAWN = TRUE
+                EXIT FOR
+            END IF
+        NEXT PREVIOUSINDEX
+        IF NOT ALREADYDRAWN THEN _
+            DRAWEDITORROWBODY(REDRAWROW, UBOUND(BUFFERTEXT), 0, FIRSTVISIBLEMATCH)
+    NEXT REDRAWINDEX
+    DRAWSTATUSBAR()
+END SUB
+
+'--------------------------------------------------------------------------------------------------
 '                                                                                    REDRAW ALL
 '--------------------------------------------------------------------------------------------------
 SUB REDRAWALL()
@@ -2088,13 +2786,13 @@ SUB DRAWSCROLLBOX(BOXROW       AS INTEGER, _
             DISPLAYTEXT = ITEMS(ITEM)                       ' GET THE ITEM
         DISPLAYTEXT = LEFT(DISPLAYTEXT, TEXTWIDTH)          ' TRUNCATE IT TO TEXTWIDTH IF LONGER
         DISPLAYTEXT &= SPACE(TEXTWIDTH - LEN(DISPLAYTEXT))  ' PADD IT WITH SPACES IF SHORTER
-        DIM SCROLLMARK AS STRING = " "                      ' IF NOT SCROLLED DON'T DISPLAY MARK
+        DIM SCROLLARROW AS STRING = " "                      ' IF NOT SCROLLED DON'T DISPLAY MARK
         IF VIEWITEM = 0 AND _                               ' ON THE FIRST LINE OF THE BOX
             FIRSTVISIBLE > LBOUND(ITEMS) THEN _             ' IF SCROLLED DOWN
-            SCROLLMARK = SMU                                ' DISPLAY ARROW UP AS SCROLL MARK
+            SCROLLARROW = SAU                                ' DISPLAY ARROW UP AS SCROLL MARK
         IF VIEWITEM = BOXHEIGHT - 1 AND _                   ' ON THE LAST LINE OF THE BOX
             FIRSTVISIBLE + BOXHEIGHT - 1 < UBOUND(ITEMS) THEN _ ' IF SCROLLED UP
-            SCROLLMARK = SMD                                ' DISPLAY ARROW DOWN AS SCROLL MARK
+            SCROLLARROW = SAD                                ' DISPLAY ARROW DOWN AS SCROLL MARK
         LOCATE BOXROW + VIEWITEM, BOXCOL, 0                 ' POSITION CURSOR AND HIDE IT
         DIM AS INTEGER ITEMFG, ITEMBG
         IF ITEM = SELECTEDITEM AND _                        ' IF ITEM IS SELECTED
@@ -2109,12 +2807,12 @@ SUB DRAWSCROLLBOX(BOXROW       AS INTEGER, _
         CHARTOOEMBUFFA(STRPTR(DISPLAYTEXT), _
                        STRPTR(OUTPUTTEXT), _
                        LEN(DISPLAYTEXT))                    ' CONVERTS ANSI UMLAUTS INTO ASCII
-        COLOR SCROLLMARKFG, ITEMBG                          ' USE SCROLLMARK FOREGROUND
-        PRINT SCROLLMARK;
+        COLOR SCROLLARROWFG, ITEMBG                          ' USE SCROLLARROW FOREGROUND
+        PRINT SCROLLARROW;
         COLOR ITEMFG, ITEMBG                                ' USE COLOR DEPENDING ON SELECTION
         PRINT OUTPUTTEXT;
-        COLOR SCROLLMARKFG, ITEMBG                          ' USE SCROLLMARK FOREGROUND
-        PRINT SCROLLMARK;
+        COLOR SCROLLARROWFG, ITEMBG                          ' USE SCROLLARROW FOREGROUND
+        PRINT SCROLLARROW;
     NEXT VIEWITEM
     COLOR NORMALFG, NORMALBG
 END SUB
@@ -3164,6 +3862,7 @@ FUNCTION COMMITBUFFEREDIT(BYVAL KIND AS STRING) AS BOOLEAN
     FILECHANGED = (EDITHISTORYPOSITION <> SAVEDHISTORYPOSITION)
     EDITHISTORYDIRTY = TRUE
     BUFFERTEXTDIRTY = TRUE
+    INVALIDATESYNTAXCACHE()
     RETURN TRUE
 END FUNCTION
 
@@ -3240,6 +3939,29 @@ SUB RECORDTYPINGEDIT(BYVAL INSERTEDTEXT AS STRING, _
     FILECHANGED = (EDITHISTORYPOSITION <> SAVEDHISTORYPOSITION)
     EDITHISTORYDIRTY = TRUE
     BUFFERTEXTDIRTY = TRUE
+    BRACKETCACHEVALID = FALSE
+    SYNTAXROWREFRESHPENDING = FALSE
+    SYNTAXROWREFRESHROW = -1
+    DIM CURRENTBUFFERID AS ULONGINT
+    IF ACTIVEBUFFERINDEX >= 0 ANDALSO ACTIVEBUFFERINDEX < OPENBUFFERCOUNT THEN _
+        CURRENTBUFFERID = OPENBUFFERS(ACTIVEBUFFERINDEX).BUFFERID
+    DIM BRACKETCHANGED AS BOOLEAN = _
+        TEXTCONTAINSBRACKET(INSERTEDTEXT) ORELSE TEXTCONTAINSBRACKET(REMOVEDTEXT)
+    IF SYNTAXCACHEENABLED ANDALSO BRACKETCACHEBUFFERID = CURRENTBUFFERID ANDALSO _
+       UBOUND(SYNTAXSTYLEROWS) = UBOUND(BUFFERTEXT) ANDALSO _
+       BEFORECURSORROW >= 0 ANDALSO BEFORECURSORROW <= UBOUND(BUFFERTEXT) THEN
+        IF BRACKETCHANGED = FALSE THEN
+            DIM CURRENTROWTEXT AS STRING = BUFFERTEXT(BEFORECURSORROW)
+            DIM PREVIOUSROWTEXT AS STRING = _
+                LEFT(CURRENTROWTEXT, BEFORECURSORCOL) & REMOVEDTEXT & _
+                MID(CURRENTROWTEXT, BEFORECURSORCOL + LEN(INSERTEDTEXT) + 1)
+            IF ROWDECLARESTYPE(PREVIOUSROWTEXT) = FALSE ANDALSO _
+               ROWDECLARESTYPE(CURRENTROWTEXT) = FALSE THEN
+                SYNTAXROWREFRESHPENDING = TRUE
+                SYNTAXROWREFRESHROW = BEFORECURSORROW
+            END IF
+        END IF
+    END IF
 END SUB
 
 '--------------------------------------------------------------------------------------------------
@@ -3336,6 +4058,7 @@ SUB UNDOEDIT()
     FILECHANGED = (EDITHISTORYPOSITION <> SAVEDHISTORYPOSITION)
     EDITHISTORYDIRTY = TRUE
     BUFFERTEXTDIRTY = TRUE
+    INVALIDATESYNTAXCACHE()
     REDRAWALL()
 END SUB
 
@@ -3397,6 +4120,7 @@ SUB REDOEDIT()
     FILECHANGED = (EDITHISTORYPOSITION <> SAVEDHISTORYPOSITION)
     EDITHISTORYDIRTY = TRUE
     BUFFERTEXTDIRTY = TRUE
+    INVALIDATESYNTAXCACHE()
     REDRAWALL()
 END SUB
 
@@ -3595,6 +4319,9 @@ SUB CUTSELECTIONTOCLIPBOARD()
         DIM CUTCURSORCOL AS INTEGER = SELECTLEFT
         IF SELECTMODE = "BLK" THEN CUTCURSORROW = BUFFERROW
         DIM CUTROWCOUNT AS INTEGER = SELECTBOTTOM - SELECTTOP + 1
+        DIM ORIGINALCUTBUFFERTOP AS INTEGER = BUFFERTOP
+        DIM PRESERVECUTVIEWPORT AS BOOLEAN = CUTROWCOUNT < VISIBLEROWS AND _
+            SELECTTOP >= BUFFERTOP AND SELECTBOTTOM <= BUFFERTOP + VISIBLEROWS - 1
         DIM CUTAFTERCOUNT AS INTEGER = 1
         IF SELECTMODE = "BLK" THEN CUTAFTERCOUNT = CUTROWCOUNT
         BEGINBUFFEREDIT(SELECTTOP, CUTROWCOUNT, CUTAFTERCOUNT)
@@ -3604,7 +4331,11 @@ SUB CUTSELECTIONTOCLIPBOARD()
             BUFFERCOL = CUTCURSORCOL
             IF BUFFERCOL > LEN(BUFFERTEXT(BUFFERROW)) THEN _
                 BUFFERCOL = LEN(BUFFERTEXT(BUFFERROW))
-            BUFFERTOP = BUFFERROW - (VISIBLEROWS \ 2)
+            IF PRESERVECUTVIEWPORT THEN
+                BUFFERTOP = ORIGINALCUTBUFFERTOP
+            ELSE
+                BUFFERTOP = BUFFERROW - (VISIBLEROWS \ 2)
+            END IF
             TARGETCOL = BUFFERCOL
             CLAMPBUFFERVIEWPORT()
             COMMITBUFFEREDIT("CUT")
@@ -4275,6 +5006,7 @@ SUB RESTOREFINDSOURCE(ORIGINALTEXT() AS STRING, ORIGINALRANGELEFTS() AS INTEGER,
         FINDRANGELEFT = FINDRANGELEFTS(FINDRANGETOP)
         FINDRANGERIGHT = FINDRANGERIGHTS(FINDRANGEBOTTOM)
     END IF
+    INVALIDATESYNTAXCACHE()
 END SUB
 
 '--------------------------------------------------------------------------------------------------
@@ -4346,7 +5078,7 @@ SUB CAPTUREFINDRANGE(ORIGINALRANGELEFTS() AS INTEGER, ORIGINALRANGERIGHTS() AS I
 END SUB
 
 '--------------------------------------------------------------------------------------------------
-'                                                               UPDATE FIND REPLACEMENT PREVIEW
+'                                                        UPDATE FIND REPLACEMENT PREVIEW
 '--------------------------------------------------------------------------------------------------
 SUB UPDATEFINDREPLACEMENTPREVIEW(ORIGINALTEXT() AS STRING, _
                                  ORIGINALMATCHES() AS MULTISELECTIONTYPE, _
@@ -4383,6 +5115,7 @@ SUB UPDATEFINDREPLACEMENTPREVIEW(ORIGINALTEXT() AS STRING, _
             EXIT FOR
         END IF
     NEXT ROW
+    INVALIDATESYNTAXCACHE()
     IF BUFFERTOP <> OLDREPLACETOP THEN REDRAWFINDGUTTER = TRUE
     REDRAWFIND = TRUE
 END SUB
@@ -5602,6 +6335,7 @@ SUB RESETBUFFERWORKINGSTATE()
     EDITHISTORYLOADED = TRUE : EDITHISTORYDIRTY = TRUE
     SERIALIZEDEDITHISTORY = "" : SERIALIZEDEDITHISTORYCAPACITY = 0
     BUFFERTEXTDIRTY = TRUE
+    INVALIDATESYNTAXCACHE()
     REDIM EDITBEFOREBUFFER(0) : EDITBEFOREBUFFER(0) = ""
     EDITBEFORESTARTROW = 0 : EDITBEFORELINECOUNT = 0 : EDITAFTERLINECOUNT = 0
     EDITBEFORECURSORROW = 0 : EDITBEFORECURSORCOL = 0 : EDITBEFORETARGETCOL = 0
@@ -7012,6 +7746,8 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
         IF MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT) THEN STARTSELECTION()
         IF BUFFERROW < UBOUND(BUFFERTEXT) THEN
             BUFFERROW += 1
+        ELSEIF BUFFERTOP < MAXIMUMBUFFERTOP() THEN
+            BUFFERTOP += 1
         END IF
         IF BUFFERROW > BUFFERTOP + VISIBLEROWS - 1 THEN
             BUFFERTOP = BUFFERROW - VISIBLEROWS + 1
@@ -7067,13 +7803,17 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
     '----------------------------------------------------------------------------------------------
     IF NAVEXTENDEDKEY AND ASC(RIGHT(NAVKEY, 1)) = SCPAGEDOWN THEN
         IF MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT) THEN STARTSELECTION()
-        IF BUFFERROW < UBOUND(BUFFERTEXT) - VISIBLEROWS + 1 THEN
-            BUFFERROW += VISIBLEROWS - 1
-        ELSE
-            BUFFERROW = UBOUND(BUFFERTEXT)
-        END IF
-        IF BUFFERROW > BUFFERTOP + VISIBLEROWS - 1 THEN
-            BUFFERTOP = BUFFERROW - VISIBLEROWS + 1
+        DIM PAGEDOWNAMOUNT AS INTEGER = VISIBLEROWS - 1
+        IF PAGEDOWNAMOUNT < 1 THEN PAGEDOWNAMOUNT = 1
+        IF BUFFERROW < UBOUND(BUFFERTEXT) THEN
+            BUFFERROW += PAGEDOWNAMOUNT
+            IF BUFFERROW > UBOUND(BUFFERTEXT) THEN BUFFERROW = UBOUND(BUFFERTEXT)
+            IF BUFFERROW > BUFFERTOP + VISIBLEROWS - 1 THEN
+                BUFFERTOP = BUFFERROW - VISIBLEROWS + 1
+            END IF
+        ELSEIF BUFFERTOP < MAXIMUMBUFFERTOP() THEN
+            BUFFERTOP += PAGEDOWNAMOUNT
+            IF BUFFERTOP > MAXIMUMBUFFERTOP() THEN BUFFERTOP = MAXIMUMBUFFERTOP()
         END IF
         BUFFERCOL = TARGETCOL
         IF (SELECTMODE <> "BLK" OR _
@@ -7090,10 +7830,14 @@ SUB HANDLENAVIGATIONKEYS(BYVAL NAVKEY AS STRING, BYVAL NAVTEXTKEY AS BOOLEAN, _
     '----------------------------------------------------------------------------------------------
     IF LEN(NAVKEY) = 2 AND MULTIKEY(SCCONTROL) AND MULTIKEY(SCEND) THEN
         IF MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT) THEN STARTSELECTION()
-        BUFFERROW = UBOUND(BUFFERTEXT)
+        IF BUFFERROW = UBOUND(BUFFERTEXT) THEN
+            BUFFERTOP = MAXIMUMBUFFERTOP()
+        ELSE
+            BUFFERROW = UBOUND(BUFFERTEXT)
+            REVEALCURSORVERTICALLY()
+        END IF
         BUFFERCOL = LEN(BUFFERTEXT(BUFFERROW))
         TARGETCOL = BUFFERCOL
-        REVEALCURSORVERTICALLY()
         REVEALCURSORHORIZONTALLY()
         FINISHCURSORSELECTIONMOVE()
     END IF
@@ -7388,7 +8132,12 @@ SUB HANDLEEDITKEYS(BYVAL EDITKEY AS STRING, BYVAL EDITTEXTKEY AS BOOLEAN, _
             RECORDTYPINGEDIT(EDITKEY, TYPINGREMOVEDTEXT, TYPINGROW, TYPINGCOL, _
                              TYPINGTARGETCOL, TYPINGTOP, TYPINGLEFT)
         END IF
-        REDRAWALL()
+        IF NOT NORMALKEYSELECTION ANDALSO BUFFERTOP = TYPINGTOP ANDALSO _
+           BUFFERLEFT = TYPINGLEFT THEN
+            REDRAWTYPINGROW()
+        ELSE
+            REDRAWALL()
+        END IF
     END IF
     
 END SUB
@@ -7413,35 +8162,41 @@ SUB HANDLEMOUSEINPUT(BYREF HSCROLLTIME AS DOUBLE, BYREF HSCROLLDIRECTION AS INTE
     IF MOUSELEFT THEN
         IF MOUSEDRAGGING = FALSE THEN
             IF SCROLLMOUSEACTIVE THEN
-                DIM SCROLLTOTALLINES AS INTEGER = MAXIMUMBUFFERTOP()
-                DIM SCROLLRANGE      AS INTEGER = SCROLLTOTALLINES - VISIBLEROWS
-                DIM SCROLLMARKHEIGHT AS INTEGER = 0
+                DIM SCROLLRANGE      AS INTEGER = MAXIMUMBUFFERTOP()
+                DIM SCROLLTOTALLINES AS INTEGER = SCROLLRANGE - VISIBLEROWS
+                DIM SCROLLKNOBHEIGHT AS INTEGER = 0
                 IF SCROLLRANGE > 0 THEN
-                    SCROLLMARKHEIGHT = (VISIBLEROWS * VISIBLEROWS) \ SCROLLTOTALLINES
-                    IF SCROLLMARKHEIGHT < 1 THEN SCROLLMARKHEIGHT = 1
+                    SCROLLKNOBHEIGHT = (VISIBLEROWS * VISIBLEROWS) \ SCROLLTOTALLINES
+                    IF SCROLLKNOBHEIGHT < 1 THEN SCROLLKNOBHEIGHT = 1
                 END IF
-                DIM SCROLLTRACKRANGE AS INTEGER = VISIBLEROWS - SCROLLMARKHEIGHT
-                DIM SCROLLMARKROW    AS INTEGER = 0
+                DIM SCROLLTRACKRANGE AS INTEGER = VISIBLEROWS - SCROLLKNOBHEIGHT
+                DIM SCROLLKNOBROW    AS INTEGER = 0
                 IF SCROLLRANGE > 0 THEN
-                    SCROLLMARKROW = (BUFFERTOP * SCROLLTRACKRANGE) \ SCROLLRANGE
+                    SCROLLKNOBROW = (BUFFERTOP * SCROLLTRACKRANGE) \ SCROLLRANGE
                 END IF
                 DIM MOUSESCROLLROW AS INTEGER = MOUSEY - 1
                 IF NOT SCROLLDRAGGING THEN
-                    IF MOUSESCROLLROW >= SCROLLMARKROW AND _
-                        MOUSESCROLLROW < SCROLLMARKROW + SCROLLMARKHEIGHT THEN
-                        SCROLLGRABROW = MOUSESCROLLROW - SCROLLMARKROW
+                    IF MOUSESCROLLROW >= SCROLLKNOBROW AND _
+                        MOUSESCROLLROW < SCROLLKNOBROW + SCROLLKNOBHEIGHT THEN
+                        SCROLLGRABROW = MOUSESCROLLROW - SCROLLKNOBROW
                     ELSE
-                        SCROLLGRABROW = SCROLLMARKHEIGHT \ 2
+                        SCROLLGRABROW = SCROLLKNOBHEIGHT \ 2
                     END IF
                     SCROLLDRAGGING = TRUE
                 END IF
-                DIM NEWSCROLLMARKROW AS INTEGER = MOUSESCROLLROW - SCROLLGRABROW
-                IF NEWSCROLLMARKROW < 0 THEN NEWSCROLLMARKROW = 0
-                IF NEWSCROLLMARKROW > SCROLLTRACKRANGE THEN _
-                    NEWSCROLLMARKROW = SCROLLTRACKRANGE
+                DIM NEWSCROLLKNOBROW AS INTEGER = MOUSESCROLLROW - SCROLLGRABROW
+                IF MOUSESCROLLROW >= VISIBLEROWS - 1 THEN
+                    NEWSCROLLKNOBROW = SCROLLTRACKRANGE
+                ELSE
+                    IF NEWSCROLLKNOBROW < 0 THEN NEWSCROLLKNOBROW = 0
+                    IF NEWSCROLLKNOBROW > SCROLLTRACKRANGE THEN _
+                        NEWSCROLLKNOBROW = SCROLLTRACKRANGE
+                END IF
                 DIM NEWBUFFERTOP AS INTEGER = 0
-                IF SCROLLTRACKRANGE > 0 THEN
-                    NEWBUFFERTOP = (NEWSCROLLMARKROW * SCROLLRANGE + SCROLLTRACKRANGE \ 2) \ _
+                IF NEWSCROLLKNOBROW = SCROLLTRACKRANGE THEN
+                    NEWBUFFERTOP = SCROLLRANGE
+                ELSEIF SCROLLTRACKRANGE > 0 THEN
+                    NEWBUFFERTOP = (NEWSCROLLKNOBROW * SCROLLRANGE + SCROLLTRACKRANGE \ 2) \ _
                                     SCROLLTRACKRANGE
                 END IF
                 IF NEWBUFFERTOP <> BUFFERTOP THEN
@@ -7729,6 +8484,13 @@ DO
         ENDTYPINGTRANSACTION()                              ' BREAK OFF UNDO CHUNK WITH MOUSE BTNS
     ELSEIF MOUSEWHLMOVED THEN
         ENDTYPINGTRANSACTION()                              ' BREAK OFF UNDO CHUNK WITH MOUSE WHL
+    END IF
+
+    IF TEXTKEY AND ASC(KEY) = ASESCAPE THEN
+        CLEARSELECTION()
+        REDRAWALL()
+        KEY = ""
+        TEXTKEY = FALSE
     END IF
     
     IF HANDLEMAINCOMMANDKEYS() THEN EXIT DO

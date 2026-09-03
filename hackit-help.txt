@@ -118,6 +118,11 @@ NAVIGATION
 
     Arrow keys
         Move the cursor.  Hold Shift to extend the current selection.
+        At the final document row, Down continues scrolling the viewport until
+        that row reaches the top while the cursor remains clamped to it.
+
+    Escape
+        Cancel the current linear, block, or multiple selection.
 
     Ctrl+Left / Ctrl+Right
         Move by words, whitespace, and symbol groups.
@@ -129,9 +134,13 @@ NAVIGATION
 
     Ctrl+Home / Ctrl+End
         Move to the start or end of the buffer.
+        Press Ctrl+End at the final row to move the viewport to its final
+        position while keeping the cursor on that row.
 
     PageUp / PageDown
         Move by one visible page.
+        At the final row, PageDown continues moving the viewport by pages while
+        the cursor remains clamped to that row.
 
     Ctrl+Up / Ctrl+Down
         Scroll vertically.  With Scroll Lock off, the cursor keeps its document
@@ -229,6 +238,64 @@ FILE FORMAT
     HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
     a recognized byte-order mark are treated as ASCII.  Tab characters are
     expanded to configured tab stops when files are loaded.
+
+
+SYNTAX HIGHLIGHTING
+    FreeBASIC syntax colors are applied only to named .BAS and .BI buffers.
+    Other file types and empty buffers retain their normal colors.
+
+    Comments
+        An apostrophe and all remaining text on its line are green.
+				
+    Preprocessor commands
+        Recognized directives such as #DEFINE, #IFDEF, #IFNDEF, and #INCLUDE
+        are white when # is the first non-whitespace character.  The remaining
+        line uses normal string, number, comment, identifier, and symbol colors.
+
+    Bracket pairs
+        Brackets (), [], and {} are yellow and checked outside quoted strings
+        and apostrophe comments.  An opening bracket without a valid
+        closing counterpart is red.  When the cursor is immediately after
+        either bracket in a matched pair, both brackets are lime.
+
+    Types
+        Built-in FreeBASIC types and identifiers declared with TYPE are cyan.
+        Names used as types after AS are learned across the complete buffer, so
+        included types such as DWORD, UINT, COORD, and CHAR_INFO are recognized.
+				
+    Strings
+        Text enclosed by double quotes is magenta.  Existing line, selection,
+        Find, and range background colors remain visible.
+
+    Numbers
+        Decimal integers and floating-point values are magenta, including
+        signed values, leading-point decimals, and exponent notation.
+        Hexadecimal &H, octal &O, and binary &B literals are also magenta;
+        their prefixes are case-insensitive.  TRUE and FALSE use the same
+        number color because FreeBASIC represents them as integer values.
+
+    Operators
+        Symbolic operators using +, -, *, /, \, ^, =, <, >, &, @, or . are
+        white.  Operator characters belonging to numeric literals retain the
+        number color.
+
+    Structural characters
+        Line-continuation underscores and the separators comma, colon, and
+        semicolon are white.
+
+    Keywords
+        Remaining recognized FreeBASIC keywords, including word operators such
+        as AND, OR, NOT, MOD, SHL, SHR, and PRINT, are white.  TYPE followed by an
+        opening parenthesis is recognized as a native identifier instead.
+
+    Native identifiers
+        Recognized FreeBASIC identifiers such as SIN, CHR, COMMAND, HIWORD,
+        and LOWORD are yellow, with or without parentheses.
+
+    User identifiers
+        Other identifiers, including user declarations and names supplied by
+        included libraries, are light gray.  Member identifiers following the
+        access operator use the same user-identifier color.
 
 
 LICENSE
