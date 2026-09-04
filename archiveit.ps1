@@ -13,10 +13,11 @@ $backupRoot = Join-Path $root 'backup'
 $sources = @(
     [PSCustomObject]@{ Name = 'hackit.bas'; Path = (Join-Path $root 'hackit.bas') }
     [PSCustomObject]@{ Name = 'hackit-help.txt'; Path = (Join-Path $root 'hackit-help.txt') }
+    [PSCustomObject]@{ Name = 'hackit-identifier-cache.txt'; Path = (Join-Path $root 'hackit-identifier-cache.txt') }
     [PSCustomObject]@{ Name = 'README.md'; Path = (Join-Path $root 'README.md') }
     [PSCustomObject]@{ Name = 'LICENSE.TXT'; Path = (Join-Path $root 'LICENSE.TXT') }
     [PSCustomObject]@{ Name = 'buildit.ps1'; Path = (Join-Path $root 'buildit.ps1') }
-    [PSCustomObject]@{ Name = 'changelog.md'; Path = (Join-Path $backupRoot 'changelog.md') }
+    [PSCustomObject]@{ Name = 'changelog.md'; Path = (Join-Path $root 'changelog.md') }
 )
 $today = Get-Date -Format 'yyyyMMdd'
 $highest = 0

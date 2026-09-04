@@ -2,7 +2,7 @@ HACKIT(1)                         User Commands                        HACKIT(1)
 
 
 NAME
-    hackit - a console text editor for BASIC source code and text files
+    HACKIT - A BASIC CODING DUDE'S EDITOR
 
 
 SYNOPSIS
@@ -14,10 +14,11 @@ SYNOPSIS
 
 
 DESCRIPTION
-    HACKIT is a keyboard- and mouse-driven Windows console editor with a
-    line-number gutter, horizontal and vertical scrolling, insert and
-    overwrite modes, undo and redo history, linear and rectangular block
-    selections, multiple open buffers, and live Find and Replace prompts.
+    HACKIT - A BASIC CODING DUDE'S EDITOR is a keyboard- and mouse-driven
+    Windows console editor with a line-number gutter, horizontal and vertical
+    scrolling, insert and overwrite modes, undo and redo history, linear and
+    rectangular block selections, multiple open buffers, and live Find and
+    Replace prompts.
 
     If file is supplied, HACKIT opens it at startup.  Without an operand,
     HACKIT starts with an empty UTF-8 buffer.
@@ -87,9 +88,21 @@ EDITING COMMANDS
     Insert
         Toggle insert and overwrite mode.
 
+    Ctrl+I
+        Toggle identifier completion for the active buffer.  It is off by
+        default.  When status-bar space permits, [ICOMP: ON] or [ICOMP:OFF]
+        shows the current state.  A matching persistent cache section is
+        loaded only when included declarations are needed.
+
+    Ctrl+Shift+I
+        Rebuild only the active buffer's section of
+        hackit-identifier-cache.txt from its direct and nested includes.
+        Escape cancels rebuilding and retains the previous persistent cache.
+
     Tab / Shift+Tab
         Insert spaces to the next tab stop, or indent and dedent multiline
-        linear selections.
+        linear selections.  After editing a valid local declaration, Tab also
+        commits its current identifier without crawling include files.
 
     Enter
         Insert a line break.
@@ -106,6 +119,13 @@ EDITING COMMANDS
     Down copy the selected entity into the input, Tab accepts it, and Escape
     closes the list and clears the input.  With empty input, Tab opens the
     complete unfiltered list.
+
+    With identifier completion enabled, typing at least three identifier
+    characters opens matches from the language dictionary, declarations, and
+    the persistent include cache.  Typing . after a variable with a known
+    user-defined type immediately lists only members of that type.  Up and Down
+    select a match, Tab completes it, and Backspace refilters the list.  An
+    exact identifier match is preferred before longer prefix matches.
 
 
 NAVIGATION

@@ -25,7 +25,11 @@ Set-Content "$root\snapshotid.bi" "#DEFINE SNAPSHOTID `"$id`"" -Encoding ascii
 $exitCode = $LASTEXITCODE
 if ($exitCode -eq 0) {
     Copy-Item "$root\hackit-help.txt" "$root\build\hackit-help.txt" -Force
-    Copy-Item "$root\backup\changelog.md" "$root\build\changelog.md" -Force
+    if (-not (Test-Path -LiteralPath "$root\build\hackit-identifier-cache.txt" -PathType Leaf)) {
+        Copy-Item "$root\hackit-identifier-cache.txt" "$root\build\hackit-identifier-cache.txt"
+    }
+    Copy-Item "$root\changelog.md" "$root\build\changelog.md" -Force
+    Copy-Item "$root\README.md" "$root\build\README.md" -Force
     Copy-Item "$root\LICENSE.TXT" "$root\build\LICENSE.TXT" -Force
 }
 

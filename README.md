@@ -1,6 +1,4 @@
-# HACKIT
-
-**A BASIC coding dude's editor.**
+# HACKIT - A BASIC CODING DUDE'S EDITOR
 
 HACKIT is a compact, keyboard- and mouse-driven text editor for the Windows
 console. It is written in FreeBASIC and designed primarily for BASIC source
@@ -56,7 +54,9 @@ Download the Windows x64 release ZIP and keep these files together:
 ```text
 hackit.exe
 hackit-help.txt
+hackit-identifier-cache.txt
 changelog.md
+README.md
 LICENSE.TXT
 ```
 
@@ -89,7 +89,9 @@ The resulting files are placed in `build\`:
 ```text
 build\hackit.exe
 build\hackit-help.txt
+build\hackit-identifier-cache.txt
 build\changelog.md
+build\README.md
 build\LICENSE.TXT
 ```
 
@@ -103,6 +105,11 @@ D:\Coding\Tools\FreeBASIC\fbc64.exe
 Edit the compiler path in `buildit.ps1` when FreeBASIC is installed elsewhere.
 Run the script from the project directory so the source, generated identifier,
 manual, changelog, license, and output directory resolve together.
+
+If you modify HACKIT and distribute your own builds, add your username as a
+tag in the generated build ID so those executables remain distinguishable from
+the original builds. For example, change the `$id` assignment in `buildit.ps1`
+to produce an ID such as `20260904-1-yourname`.
 
 ## Command-line options
 
@@ -189,20 +196,33 @@ characters are expanded to configured tab stops while loading.
 Syntax highlighting is enabled only for nonempty, named `.bas` and `.bi`
 buffers. It distinguishes comments, preprocessor commands, types, strings,
 numbers, operators, structural characters, keywords, native identifiers, and
-user identifiers. Type names used after `AS` are learned across the buffer.
-Bracket pairs are checked outside strings and comments.
+user identifiers. Bracket pairs are checked outside strings and comments.
+
+Identifier completion is toggled per buffer with `Ctrl+I`. Built-in and
+declared identifiers are matched after three characters, while typing `.` after
+a variable with a known user-defined type lists that type's members immediately.
+Exact matches are preferred before longer prefix matches. Included declarations
+are loaded lazily from the matching section of `hackit-identifier-cache.txt`
+beside the executable. Cache sections are scoped to the active buffer's direct
+includes and reused across buffer switches without exposing unrelated names.
+Use `Ctrl+Shift+I` to rebuild only the active include section; Escape cancels
+rebuilding and retains the previous cache. Ordinary typing and editing never
+crawl include files.
 
 ## Project layout
 
 ```text
 hackit.bas          Main FreeBASIC source
 hackit-help.txt     Complete in-editor manual
+hackit-identifier-cache.txt
+                    Persistent included-identifier cache
 snapshotid.bi       Build identifier included by the source
 buildit.ps1         Build automation
 archiveit.ps1       Verified milestone snapshot automation
 LICENSE.TXT         GNU General Public License version 3
+changelog.md        Development history
 backup/
-    changelog.md    Development history
+    YYYYMMDD-*      Local milestone snapshots
 ```
 
 Generated executables are placed under `build\`. Dated folders and ZIP files
@@ -228,6 +248,7 @@ Each snapshot folder and ZIP contains:
 ```text
 hackit.bas
 hackit-help.txt
+hackit-identifier-cache.txt
 README.md
 LICENSE.TXT
 buildit.ps1
@@ -238,8 +259,7 @@ The archive script verifies the SHA-256 hash of every copied file before
 creating the ZIP. Source snapshots do not contain the compiled executable;
 runtime files are produced separately under `build\`.
 
-See [`backup/changelog.md`](backup/changelog.md) for the complete development
-history.
+See [`changelog.md`](changelog.md) for the complete development history.
 
 ## Project status
 
