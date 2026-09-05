@@ -103,9 +103,22 @@ EDITING COMMANDS
         Insert spaces to the next tab stop, or indent and dedent multiline
         linear selections.  After editing a valid local declaration, Tab also
         commits its current identifier without crawling include files.
+        In Insert mode, Space or Tab shifts a multiline block selection right
+        while keeping it selected.  Backspace shifts it left.  Shift+Tab
+        dedents every row spanned by a multiline linear or block selection.
+        Other typed characters are inserted to the left of every selected row,
+        allowing the same text to be entered repeatedly across consecutive rows.
+
+    With ICOMP enabled, pressing Space immediately after FOR, IF, WITH, TYPE,
+    UNION, ENUM, DO, WHILE, SELECT, SUB, FUNCTION, PROPERTY, CONSTRUCTOR,
+    DESTRUCTOR, OPERATOR, SCOPE, NAMESPACE, or EXTERN inserts the matching
+    closing statement before the next nonblank line at the same or a lower
+    indentation level.  The cursor remains after the typed Space.
 
     Enter
-        Insert a line break.
+        Insert a line break.  After an opening block statement, the next line
+        is indented one level further unless it is already indented that far.
+        Ordinary line-continuation rows retain their inherited indentation.
 
     Backspace / Delete
         Delete text.  Backspace removes spaces to the previous tab stop while
@@ -123,9 +136,11 @@ EDITING COMMANDS
     With identifier completion enabled, typing at least three identifier
     characters opens matches from the language dictionary, declarations, and
     the persistent include cache.  Typing . after a variable with a known
-    user-defined type immediately lists only members of that type.  Up and Down
-    select a match, Tab completes it, and Backspace refilters the list.  An
-    exact identifier match is preferred before longer prefix matches.
+    user-defined type immediately lists only members of that type.  Inside
+    WITH Variable ... END WITH, a leading . uses the innermost active WITH
+    variable, including correctly nested WITH blocks.  Up and Down select a
+    match, Tab completes it, and Backspace refilters the list.  An exact
+    identifier match is preferred before longer prefix matches.
 
 
 NAVIGATION
@@ -187,6 +202,8 @@ SELECTION
 
     Hold Shift while navigating to create or extend a selection.  BLK
     selections retain virtual columns beyond the ends of short lines.
+    Starting a BLK selection with Shift+Up or Shift+Down automatically creates
+    a one-column-wide block so its vertical selection intent remains visible.
 
     Mouse dragging selects text.  A double click selects a word, a triple
     click selects a line, and a fourth consecutive click selects all text.

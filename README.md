@@ -12,7 +12,7 @@ include-aware definition lookup.
 ## Highlights
 
 - Multiple open buffers with cycling and a searchable buffer list
-- Linear and rectangular block selections
+- Linear selections and rectangular block editing across multiple rows
 - Mouse selection, multi-click selection, wheel scrolling, and scrollbar drag
 - Undo and redo with grouped typing history
 - Live Find and Replace with partial-text and whole-word modes
@@ -23,6 +23,8 @@ include-aware definition lookup.
 - Definition lookup through FreeBASIC source files and nested includes
 - Cached FreeBASIC syntax highlighting for `.bas` and `.bi` buffers
 - Bracket-pair validation with active-pair and missing-pair colors
+- Identifier and member completion, including nested `WITH` contexts
+- Automatic closing statements and indentation for block openers
 - UTF-8, UTF-16, and UTF-32 byte-order-mark detection
 - Insert and overwrite modes
 - Configurable console colors and editor symbols
@@ -143,6 +145,7 @@ The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 | `Ctrl+R` | Open Find and Replace |
 | `Ctrl+G` | Go to a line |
 | `Ctrl+D` | Find a definition |
+| `Ctrl+I` | Toggle identifier completion for the active buffer |
 | `Alt+S` | Toggle linear and rectangular selection |
 | `Insert` | Toggle insert and overwrite mode |
 
@@ -151,6 +154,21 @@ selects text; double-click selects a word, triple-click selects a line, and a
 fourth consecutive click selects the complete document.
 
 See [`hackit-help.txt`](hackit-help.txt) for the complete reference.
+
+## Editing assistance
+
+With identifier completion enabled, pressing Space immediately after a
+supported block opener inserts its matching closing statement before the next
+nonblank line at the same or a lower indentation level. Pressing Enter after
+an opening statement indents the next line one level further when needed.
+Ordinary line continuations retain their inherited indentation.
+
+In Insert mode, Space or Tab shifts a multiline rectangular selection right
+without clearing it. Backspace shifts it left, while Shift+Tab dedents every
+row spanned by a multiline linear or rectangular selection. Other typed
+characters are inserted at the left edge of every selected row. Starting a
+rectangular selection with Shift+Up or Shift+Down creates a visible
+one-column-wide block.
 
 ## Find and Replace
 
@@ -201,13 +219,14 @@ user identifiers. Bracket pairs are checked outside strings and comments.
 Identifier completion is toggled per buffer with `Ctrl+I`. Built-in and
 declared identifiers are matched after three characters, while typing `.` after
 a variable with a known user-defined type lists that type's members immediately.
-Exact matches are preferred before longer prefix matches. Included declarations
-are loaded lazily from the matching section of `hackit-identifier-cache.txt`
-beside the executable. Cache sections are scoped to the active buffer's direct
-includes and reused across buffer switches without exposing unrelated names.
-Use `Ctrl+Shift+I` to rebuild only the active include section; Escape cancels
-rebuilding and retains the previous cache. Ordinary typing and editing never
-crawl include files.
+Inside `WITH Variable ... END WITH`, a leading `.` uses the innermost active
+`WITH` variable, including correctly nested blocks. Exact matches are preferred
+before longer prefix matches. Included declarations are loaded lazily from the
+matching section of `hackit-identifier-cache.txt` beside the executable. Cache
+sections are scoped to the active buffer's direct includes and reused across
+buffer switches without exposing unrelated names. Use `Ctrl+Shift+I` to rebuild
+only the active include section; Escape cancels rebuilding and retains the
+previous cache. Ordinary typing and editing never crawl include files.
 
 ## Project layout
 
