@@ -7,7 +7,10 @@ code, while also supporting a useful collection of text and web formats.
 The editor combines a deliberately traditional console interface with modern
 editing conveniences such as multiple buffers, undo and redo, block
 selections, live Find and Replace, clipboard support, file completion, and
-include-aware definition lookup.
+include-aware definition lookup and identifier completion. Source files can be
+compiled and executed directly from the editor, while compiler errors are
+retained in a reusable log and provide navigable links to reported source
+lines.
 
 ## Highlights
 
@@ -25,6 +28,8 @@ include-aware definition lookup.
 - Bracket-pair validation with active-pair and missing-pair colors
 - Identifier and member completion, including nested `WITH` contexts
 - Automatic closing statements and indentation for block openers
+- Integrated compile-and-run command with navigable compiler diagnostics
+- Reusable read-only Log Page for the latest compiler output
 - UTF-8, UTF-16, and UTF-32 byte-order-mark detection
 - Insert and overwrite modes
 - Configurable console colors and editor symbols
@@ -130,11 +135,13 @@ The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 | Keys | Action |
 | --- | --- |
 | `F1` | Open the built-in manual |
+| `F10` | Open the compiler Log Page |
 | `Ctrl+N` | Create a new buffer |
 | `Ctrl+O` | Open a file in a new buffer |
 | `Ctrl+Shift+O` | Replace the current buffer with another file |
 | `Ctrl+S` | Save the current buffer |
 | `Ctrl+Shift+S` | Save all buffers |
+| `Ctrl+E` | Open the Execute Command prompt |
 | `Ctrl+Q` | Close the current buffer |
 | `Ctrl+Shift+Q` | Close all buffers and exit |
 | `Ctrl+Tab` | Cycle through open buffers |
@@ -169,6 +176,27 @@ row spanned by a multiline linear or rectangular selection. Other typed
 characters are inserted at the left edge of every selected row. Starting a
 rectangular selection with Shift+Up or Shift+Down creates a visible
 one-column-wide block.
+
+## Run and compiler output
+
+`Ctrl+E` opens the **EXECUTE COMMAND** prompt. The case-insensitive `RUN`
+command saves the active buffer, asking for a filename when necessary, then
+compiles it with FreeBASIC beside the source file. HACKIT runs the temporary
+executable, restores its console state afterward, and deletes the executable.
+If no compiler is available through `PATH` or a remembered location, HACKIT
+asks for the compiler executable.
+
+Compiler output is captured without replacing the editor display. Multiline
+failure output appears in a scrollbox with up to 15 visible rows. Use `Up`,
+`Down`, `PageUp`, `PageDown`, `Home`, and `End` to navigate. `Left` and `Right`
+move the initially right-aligned scrollbox to the corresponding screen edge.
+`Enter` on a diagnostic with a valid line number selects that source line
+without closing the scrollbox; `Escape` closes it.
+
+The latest compiler output is also retained in one read-only **Log Page**.
+Press `F10` to open it; repeated presses reuse the existing buffer. The
+built-in manual and changelog similarly use read-only buffers titled **HELP**
+and **CHANGELOG**.
 
 ## Find and Replace
 

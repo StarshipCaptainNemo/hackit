@@ -34,8 +34,8 @@ OPTIONS
         --license for the complete license.
 
     --changelog
-        Open the installed development changelog in a read-only buffer inside
-        HACKIT.
+        Open the installed project changelog in a read-only buffer titled
+        CHANGELOG inside HACKIT.
 
     --license
         Open the installed GNU General Public License in a read-only buffer
@@ -44,10 +44,15 @@ OPTIONS
 
 FILE COMMANDS
     F1
-        Open the installed HACKIT manual in a read-only buffer.  Repeated F1
-        presses reuse that buffer.  The read-only view hides the cursor,
-        pilcrow marks, and indentation marks, and disables editing and manual
-        selection.  Opening hackit-help.txt manually remains writable.
+        Open the installed HACKIT manual in a read-only buffer titled HELP.
+        Repeated F1 presses reuse that buffer.  The read-only view hides the
+        cursor, pilcrow marks, and indentation marks, and disables editing and
+        manual selection.  Opening hackit-help.txt manually remains writable.
+
+    F10 - Log Page
+        Open the latest compiler output in a read-only buffer.  Compilation
+        creates or refreshes one shared Log Page; repeated F10 presses switch
+        to that existing buffer instead of opening duplicate buffers.
 
     Ctrl+N
         Create a new empty buffer without closing the current buffer.
@@ -66,6 +71,21 @@ FILE COMMANDS
 
     Ctrl+Shift+S
         Save every open buffer.  Each unnamed buffer prompts for a path.
+
+    Ctrl+E
+        Open the EXECUTE COMMAND prompt.  RUN saves the active buffer, asking
+        for a filename when necessary, compiles it with FreeBASIC into an .exe
+        beside the source file, runs it, and deletes the generated executable
+        after it returns.  If the compiler is not available through PATH or a
+        remembered location, HACKIT asks for the compiler executable.  Compiler
+        output is captured silently and retained in the F10 Log Page.
+
+        Multiline failure output opens in an initially right-aligned scrollbox
+        with up to 15 visible rows.  Navigate it with Up, Down, PageUp,
+        PageDown, Home, and End.  Left and Right move it to the corresponding
+        screen edge.  Enter on a parseable diagnostic selects its source line
+        without closing the scrollbox; Escape closes it.  A single diagnostic
+        selects its source line and remains in the status bar until Enter.
 
     Ctrl+Q
         Close the current buffer.  Unsaved changes require confirmation.
@@ -149,7 +169,8 @@ NAVIGATION
 
     Ctrl+B
         Open a scrollable list above the lower-right buffer indicator and
-        switch to the selected entry.
+        switch to the selected entry.  HELP, CHANGELOG, and LOG PAGE appear
+        without filesystem paths.
 
     Arrow keys
         Move the cursor.  Hold Shift to extend the current selection.
@@ -322,8 +343,8 @@ SYNTAX HIGHLIGHTING
 
     Keywords
         Remaining recognized FreeBASIC keywords, including word operators such
-        as AND, OR, NOT, MOD, SHL, SHR, and PRINT, are white.  TYPE followed by an
-        opening parenthesis is recognized as a native identifier instead.
+        as AND, OR, NOT, MOD, SHL, SHR, and PRINT, are white.  TYPE followed by
+        an opening parenthesis is recognized as a native identifier instead.
 
     Native identifiers
         Recognized FreeBASIC identifiers such as SIN, CHR, COMMAND, HIWORD,
@@ -359,4 +380,4 @@ NOTES
     Buffer navigation grows left from the right edge.
 
 
-HACKIT                             August 2026                         HACKIT(1)
+HACKIT                            September 2026                       HACKIT(1)
