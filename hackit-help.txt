@@ -117,7 +117,9 @@ EDITING COMMANDS
     Ctrl+Shift+I
         Rebuild only the active buffer's section of
         hackit-identifier-cache.txt from its direct and nested includes.
-        Escape cancels rebuilding and retains the previous persistent cache.
+        This local file is not part of the repository.  Use this command after
+        defining a new include; it creates the file when needed.  Escape
+        cancels rebuilding and retains the previous persistent cache.
 
     Tab / Shift+Tab
         Insert spaces to the next tab stop, or indent and dedent multiline

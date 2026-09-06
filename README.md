@@ -61,11 +61,13 @@ Download the Windows x64 release ZIP and keep these files together:
 ```text
 hackit.exe
 hackit-help.txt
-hackit-identifier-cache.txt
 changelog.md
 README.md
 LICENSE.TXT
 ```
+
+The local identifier cache is created beside the executable after you use
+`Ctrl+Shift+I` for a buffer with includes.
 
 Start the editor:
 
@@ -96,14 +98,27 @@ The resulting files are placed in `build\`:
 ```text
 build\hackit.exe
 build\hackit-help.txt
-build\hackit-identifier-cache.txt
 build\changelog.md
 build\README.md
 build\LICENSE.TXT
 ```
 
 The build script generates `snapshotid.bi` before compilation and embeds the
-next available daily build identifier in the executable. It invokes:
+next available daily build identifier in the executable. When no legacy build
+index is available, it reuses an author suffix from the existing build or the
+latest author-tagged build archive. If neither contains one, it asks for an
+identifiable author name and creates an ID such as
+`20260906-1-authorname`.
+
+When the existing build is exactly one daily index ahead of the latest source
+checkpoint, repeated runs rebuild it in place with the same build ID. After a
+matching source checkpoint exists, the next run packages that build as
+`build\archive\hackit-<build-id>-windows-x64.zip`, removes its loose runtime
+files, and advances to the next build ID. Without a source checkpoint, each
+run retains the previous behavior of archiving the existing build and creating
+a new ID.
+
+The script invokes:
 
 ```text
 D:\Coding\Tools\FreeBASIC\fbc64.exe
@@ -113,10 +128,9 @@ Edit the compiler path in `buildit.ps1` when FreeBASIC is installed elsewhere.
 Run the script from the project directory so the source, generated identifier,
 manual, changelog, license, and output directory resolve together.
 
-If you modify HACKIT and distribute your own builds, add your username as a
-tag in the generated build ID so those executables remain distinguishable from
-the original builds. For example, change the `$id` assignment in `buildit.ps1`
-to produce an ID such as `20260904-1-yourname`.
+The author suffix keeps independently produced executables distinguishable
+from original HACKIT builds. Changes to the source code must also be annotated
+with an identifiable author name so modifications remain attributable.
 
 ## Command-line options
 
@@ -252,59 +266,26 @@ Inside `WITH Variable ... END WITH`, a leading `.` uses the innermost active
 before longer prefix matches. Included declarations are loaded lazily from the
 matching section of `hackit-identifier-cache.txt` beside the executable. Cache
 sections are scoped to the active buffer's direct includes and reused across
-buffer switches without exposing unrelated names. Use `Ctrl+Shift+I` to rebuild
-only the active include section; Escape cancels rebuilding and retains the
-previous cache. Ordinary typing and editing never crawl include files.
+buffer switches without exposing unrelated names. This generated local cache is
+not part of the repository. After defining a new include, use `Ctrl+Shift+I` to
+build or update the active include section; this also creates the cache file
+when it does not exist. Escape cancels rebuilding and retains the previous
+cache. Ordinary typing and editing never crawl include files.
 
 ## Project layout
 
 ```text
 hackit.bas          Main FreeBASIC source
 hackit-help.txt     Complete in-editor manual
-hackit-identifier-cache.txt
-                    Persistent included-identifier cache
 snapshotid.bi       Build identifier included by the source
 buildit.ps1         Build automation
-archiveit.ps1       Verified milestone snapshot automation
 LICENSE.TXT         GNU General Public License version 3
 changelog.md        Development history
-backup/
-    YYYYMMDD-*      Local milestone snapshots
 ```
 
-Generated executables are placed under `build\`. Dated folders and ZIP files
-under `backup\` are local milestone snapshots rather than source releases.
-
-## Milestone snapshots
-
-To create a verified source snapshot:
-
-```powershell
-.\archiveit.ps1
-```
-
-Root snapshots use names such as:
-
-```text
-backup\20260903-1 hackit\
-backup\20260903-1 hackit.zip
-```
-
-Each snapshot folder and ZIP contains:
-
-```text
-hackit.bas
-hackit-help.txt
-hackit-identifier-cache.txt
-README.md
-LICENSE.TXT
-buildit.ps1
-changelog.md
-```
-
-The archive script verifies the SHA-256 hash of every copied file before
-creating the ZIP. Source snapshots do not contain the compiled executable;
-runtime files are produced separately under `build\`.
+Generated executables and their accompanying runtime files are placed under
+`build\`. The untracked `hackit-identifier-cache.txt` is generated beside the
+executable when `Ctrl+Shift+I` first builds an include-cache section.
 
 See [`changelog.md`](changelog.md) for the complete development history.
 
