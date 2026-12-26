@@ -89,7 +89,7 @@ FILE COMMANDS
         intended for applications that do not require interactive console input
         or dynamic console display.  Alt+F5 executes LOGX, which is LOG with the
         compiler option -exx (extended runtime checks).  Ctrl+F5 executes BUILD:
-        it compiles with -exx and -showincludes without running, moves the
+        it compiles with -showincludes (without -exx) and without running, moves the
         executable to an output folder beside the source file (created when
         missing), and appends the include tree to the log.  Every run clears
         the log first.

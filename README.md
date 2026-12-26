@@ -229,7 +229,7 @@ compiler executable.
 | `RUN` | `F5` | Compile, run, delete the executable |
 | `LOG` | `Shift+F5` | Like RUN, with the program's console output shown live in the log |
 | `LOGX` | `Alt+F5` | Like LOG, compiled with `-exx` (extended runtime checks) |
-| `BUILD` | `Ctrl+F5` | Compile with `-exx -showincludes`, keep the executable in an `output` folder beside the source, and append the include tree |
+| `BUILD` | `Ctrl+F5` | Compile with `-showincludes` (no `-exx`), keep the executable in an `output` folder beside the source, and append the include tree |
 | `CLS` | | Clear the Execution Log |
 
 LOG and LOGX are intended for applications that do not need interactive console

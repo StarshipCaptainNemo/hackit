@@ -12460,7 +12460,7 @@ FUNCTION COMPILEANDRUNINNER(BYVAL RUNTIMELOGGING AS BOOLEAN = FALSE, _
                                    QUOTECOMMANDARGUMENT(SOURCEFILENAME) & " -x " & _
                                    QUOTECOMMANDARGUMENT(EXECUTABLENAME) & _
                                    IIF(EXTRACHECKS, " -exx", "") & _
-                                   IIF(BUILDONLY, " -showincludes", "")                             ' -EXX FOR LOGX/BUILD, INCLUDE TREE FOR BUILD
+                                   IIF(BUILDONLY, " -showincludes", "")                             ' -EXX FOR LOGX, INCLUDE TREE FOR BUILD
     APPENDLOGTEXT("EXECUTING COMMAND: " & COMPILECOMMAND, TRUE)                                     ' SHOW FLAGS BEHIND THE COMPILE TIME
     REFRESHLOGPAGE()
     DIM COMPILERESULTSTART AS INTEGER = LEN(LASTLOGOUTPUT)                                          ' TO DETECT WARNINGS OF THIS COMPILE
@@ -12592,7 +12592,7 @@ SUB EXECUTEPREDEFINEDCOMMAND()
             COMPILEANDRUNACTIVEBUFFER(TRUE, TRUE)
             OPENCOMPILERLOG(TRUE)
         CASE "BUILD"
-            COMPILEANDRUNACTIVEBUFFER(FALSE, TRUE, TRUE)
+            COMPILEANDRUNACTIVEBUFFER(FALSE, FALSE, TRUE)                                           ' BUILD WITHOUT -EXX
         CASE "CLS"
             LASTLOGOUTPUT = ""                                                                      ' EXECUTE CLS CLEARS THE LOG
             REFRESHLOGPAGE()
@@ -12919,7 +12919,7 @@ FUNCTION HANDLEMAINCOMMANDKEYS() AS BOOLEAN
     IF MULTIKEY(SCF5) AND MULTIKEY(SCCONTROL) AND NOT MULTIKEY(SCALT) AND _
         NOT (MULTIKEY(SCLSHIFT) OR MULTIKEY(SCRSHIFT)) THEN
         IF NOT RUNCOMMANDHANDLED THEN
-            COMPILEANDRUNACTIVEBUFFER(FALSE, TRUE, TRUE)
+            COMPILEANDRUNACTIVEBUFFER(FALSE, FALSE, TRUE)                                           ' CTRL+F5 BUILD WITHOUT -EXX
             RUNCOMMANDHANDLED = TRUE
         END IF
     END IF
