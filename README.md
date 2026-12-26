@@ -12,6 +12,8 @@ compiled and executed directly from the editor, while compiler errors are
 retained in a reusable log and provide navigable links to reported source
 lines.
 
+![HACKIT editor screenshot](demo_screenshot.png)
+
 ## Highlights
 
 - Multiple open buffers with cycling and a searchable buffer list
