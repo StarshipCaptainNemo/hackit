@@ -167,12 +167,17 @@ The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 | `Ctrl+G` | Go to a line |
 | `Ctrl+D` | Find a definition |
 | `Ctrl+I` | Toggle identifier completion for the active buffer |
-| `Alt+S` | Toggle linear and rectangular selection |
+| `Ctrl+Shift+I` | Rebuild the active buffer's identifier cache |
+| `Shift+Alt` | Prime or toggle rectangular selection while Shift is held |
+| `F5` / `Shift+F5` | Execute RUN or LOG |
 | `Insert` | Toggle insert and overwrite mode |
 
 Hold `Shift` while navigating to create or extend a selection. Mouse dragging
 selects text; double-click selects a word, triple-click selects a line, and a
-fourth consecutive click selects the complete document.
+fourth consecutive click selects the complete document. While `Shift` remains
+held, press `Alt` to prime or toggle rectangular BLK mode. Releasing `Shift`
+without extending a newly primed selection cancels it and restores LIN mode.
+`Alt+S` is unassigned.
 
 See [`hackit-help.txt`](hackit-help.txt) for the complete reference.
 
@@ -184,12 +189,24 @@ nonblank line at the same or a lower indentation level. Pressing Enter after
 an opening statement indents the next line one level further when needed.
 Ordinary line continuations retain their inherited indentation.
 
-In Insert mode, Space or Tab shifts a multiline rectangular selection right
-without clearing it. Backspace shifts it left, while Shift+Tab dedents every
-row spanned by a multiline linear or rectangular selection. Other typed
-characters are inserted at the left edge of every selected row. Starting a
-rectangular selection with Shift+Up or Shift+Down creates a visible
-one-column-wide block.
+Starting a rectangular selection with `Shift+Up` or `Shift+Down` creates a
+visible one-column-wide block. In Insert mode, Space or Tab shifts a multiline
+rectangular selection right without clearing it, and Backspace shifts it left.
+`Shift+Tab` dedents every row spanned by a multiline linear or rectangular
+selection. Other typed characters are inserted at the left edge of every
+selected row.
+
+Outside leading indentation, `Alt+Left` and `Alt+Right` move an active BLK
+selection by one column. `Tab` and `Shift+Tab` move it to the next or previous
+tab stop. Crossed columns rotate to the opposite side of the block, preserving
+row lengths and surrounding content. Inside leading indentation, the existing
+indent and dedent behavior remains active.
+
+Pasting a copied BLK selection preserves its rectangle and pads short target
+rows when necessary. Clipboard tab characters are expanded to spaces at the
+correct tab stops before linear or block insertion. After a BLK paste, the
+cursor remains at the rectangle's upper-right edge so another block can be
+pasted directly beside it.
 
 ## Run and compiler output
 
@@ -199,6 +216,9 @@ compiles it with FreeBASIC beside the source file. HACKIT runs the temporary
 executable, restores its console state afterward, and deletes the executable.
 If no compiler is available through `PATH` or a remembered location, HACKIT
 asks for the compiler executable.
+
+`F5` executes RUN directly. `Shift+F5` executes LOG, which captures combined
+console output and opens the Execution Log after the process has finished.
 
 Compiler output is captured without replacing the editor display. Multiline
 failure output appears in a scrollbox with up to 15 visible rows. Use `Up`,
@@ -247,7 +267,7 @@ The interactive file browser accepts:
 
 ```text
 .bas  .bi   .txt  .ps1  .ini  .md   .xml
-.htm  .html .css  .js   .php
+.htm  .html .css  .js   .php  .asset
 ```
 
 Files without a recognized byte-order mark are treated as ASCII. Tab
@@ -257,6 +277,9 @@ Syntax highlighting is enabled only for nonempty, named `.bas` and `.bi`
 buffers. It distinguishes comments, preprocessor commands, types, strings,
 numbers, operators, structural characters, keywords, native identifiers, and
 user identifiers. Bracket pairs are checked outside strings and comments.
+Completed `TYPE`, `ENUM`, and `UNION` declarations from recursively included
+`.bas` and `.bi` files are recognized even when identifier completion is off;
+cyclic include graphs are handled without repeatedly collecting the same type.
 
 Identifier completion is toggled per buffer with `Ctrl+I`. Built-in and
 declared identifiers are matched after three characters, while typing `.` after
