@@ -1,4 +1,4 @@
-﻿<#
+<#
 HACKIT build automation
 Copyright (C) 2026 StarshipCaptainNemo
 
@@ -27,8 +27,12 @@ if (-not (Test-Path -LiteralPath $buildRoot -PathType Container)) {
 
 $escapedToday = [regex]::Escape($today)
 $legacyHighest = 0
+$sourceArchiveExists = $false
 if (Test-Path -LiteralPath $legacyArchiveRoot -PathType Container) {
-    Get-ChildItem -LiteralPath $legacyArchiveRoot -File -Filter "$today-* hackit.zip" |
+    $sourceArchives = @(Get-ChildItem -LiteralPath $legacyArchiveRoot `
+        -File -Filter '* hackit.zip')
+    $sourceArchiveExists = ($sourceArchives.Count -gt 0)
+    $sourceArchives |
         ForEach-Object {
             if ($_.Name -match "^$escapedToday-(\d+) hackit\.zip$") {
                 $legacyHighest = [Math]::Max($legacyHighest, [int]$Matches[1])
@@ -49,13 +53,26 @@ if ($oldBuildItems.Count -gt 0) {
         throw 'Could not read the snapshot ID from the existing build.'
     }
     $oldBuildId = $Matches[1]
-    if ($oldBuildId -match '^[0-9]{8}-[0-9]+-([A-Za-z0-9][A-Za-z0-9._-]*)$') {
-        $existingAuthorName = $Matches[1]
+    if ($oldBuildId -notmatch '^(([0-9]{8})-[0-9]+)(?:-([A-Za-z0-9][A-Za-z0-9._-]*))?$') {
+        throw "Existing build has an invalid snapshot ID: $oldBuildId"
     }
-    if ($oldBuildId -match "^$escapedToday-(\d+)(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?$" -and
-        $legacyHighest -gt 0 -and [int]$Matches[1] -eq $legacyHighest + 1) {
-        $rebuildExistingBuild = $true
-        Write-Host "Rebuilding current build ${oldBuildId} without archiving it."
+    $oldBuildCoreId = $Matches[1]
+    $oldBuildDate = $Matches[2]
+    if ($Matches[3]) {
+        $existingAuthorName = $Matches[3]
+    }
+    $matchingSourceArchive = Join-Path $legacyArchiveRoot "$oldBuildCoreId hackit.zip"
+    if (-not (Test-Path -LiteralPath $matchingSourceArchive -PathType Leaf)) {
+        if ($oldBuildDate -eq $today) {
+            $rebuildExistingBuild = $true
+            Write-Host "Rebuilding current build ${oldBuildId}; its source is not archived yet."
+        }
+        else {
+            foreach ($oldBuildItem in $oldBuildItems) {
+                Remove-Item -LiteralPath $oldBuildItem.FullName -Recurse -Force
+            }
+            Write-Host "Replacing previous-day build ${oldBuildId} without archiving it."
+        }
     }
     else {
         if (-not (Test-Path -LiteralPath $buildArchiveRoot -PathType Container)) {
@@ -139,7 +156,7 @@ if ($rebuildExistingBuild) {
 elseif ($existingAuthorName -ne '') {
     $id = "$today-$nextIndex-$existingAuthorName"
 }
-elseif ($legacyHighest -gt 0) {
+elseif ($sourceArchiveExists) {
     $id = "$today-$nextIndex"
 }
 else {

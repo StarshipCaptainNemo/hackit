@@ -23,36 +23,80 @@ DESCRIPTION
     If file is supplied, HACKIT opens it at startup.  Without an operand,
     HACKIT starts with an empty UTF-8 buffer.
 
+    HACKIT uses the Windows console and code page 437 by default.  On normal
+    exit it restores the previous console contents, cursor, input and output
+    modes, and code pages.  Printable single-byte CP437 characters can be
+    entered directly.
+
 
 OPTIONS
     --help, -h, -?, /h, /?
-        Open this manual in a read-only buffer inside HACKIT.
+        Open this manual in a read-only buffer inside HACKIT, alongside a new
+        empty writable buffer.
 
     --version
-        Print the HACKIT name, tagline, build ID, and short GPL license notice
-        without opening the editor interface.  The notice directs you to
-        --license for the complete license.
+        Print the HACKIT name, tagline, build ID, and short GPL
+        license notice without opening the editor interface.  The notice
+        directs you to --license for the complete license.
 
     --changelog
-        Open the installed project changelog in a read-only buffer titled
-        CHANGELOG inside HACKIT.
+        Open the installed project changelog in a read-only buffer inside
+        HACKIT, alongside a new empty writable buffer.
 
     --license
         Open the installed GNU General Public License in a read-only buffer
-        inside HACKIT.
+        inside HACKIT, alongside a new empty writable buffer.
 
 
 FILE COMMANDS
-    F1
-        Open the installed HACKIT manual in a read-only buffer titled HELP.
-        Repeated F1 presses reuse that buffer.  The read-only view hides the
-        cursor, pilcrow marks, and indentation marks, and disables editing and
-        manual selection.  Opening hackit-help.txt manually remains writable.
+    F1 / Shift+F1
+        Toggle the installed HACKIT manual in a read-only buffer.  Press F1
+        again from HELP to return to its originating writable buffer.  Shift+F1
+        similarly toggles LICENSE.  Command-line pages retain the empty writable
+        buffer created beside them as their F-key return target.
+        The read-only view hides the cursor, pilcrow marks, and indentation
+        marks, and disables editing and manual selection.  Opening
+        hackit-help.txt manually remains writable.
 
-    F10 - Log Page
-        Open the latest compiler output in a read-only buffer.  Compilation
-        creates or refreshes one shared Log Page; repeated F10 presses switch
-        to that existing buffer instead of opening duplicate buffers.
+        Built-in pages are always additional buffers and never replace writable
+        content.  If no writable buffer exists, HACKIT creates an empty one
+        before opening the requested page.  Built-in pages are excluded from the
+        buffer indicator, Ctrl+Tab navigation, and Ctrl+Q closing.
+
+    F2
+        Toggle the installed project changelog in a read-only buffer.
+        Press F2 again from CHANGE LOG to return to its originating buffer.
+
+    F10 - Execution Log
+        Open the latest compiler or captured runtime output in a read-only
+        buffer.  Compilation and LOG execution create or refresh one shared
+        EXECUTION LOG.  Press F10 again from that buffer to return to
+        its originating buffer.
+
+    F5 / Shift+F5
+        RUN saves the active buffer, asking for a filename when necessary,
+        compiles it with FreeBASIC into an .exe beside the source file, runs
+        it, and deletes the generated executable after it returns.  If the
+        compiler is not available through PATH or a remembered location,
+        HACKIT asks for the compiler executable.  Compiler output is retained
+        in the F10 Execution Log.
+
+        Any compiler output, including a single error or warning, opens in an
+        initially right-aligned scrollbox with up to 15 visible rows.  Navigate
+        it with Up, Down, PageUp, PageDown, Home, and End.  Left and Right move
+        it to the corresponding screen edge.  Enter on a parseable diagnostic
+        selects its source line without closing the scrollbox; Escape closes
+        it.
+
+        F5 executes RUN directly.  Shift+F5 executes LOG, which additionally
+        captures combined console output and opens the Execution Log after the
+        process has finished.  LOG is intended for applications that do not
+        require interactive console input or dynamic console display.
+
+    Hold Ctrl alone to preview F1, F3, F4, F5, Shift+F5, F10, and available
+    Ctrl commands in the status bar.  The preview intentionally omits the
+    Shift+F1 LICENSE and F2 CHANGE LOG toggles.  Normal status returns when
+    Ctrl is released or another key is pressed.
 
     Ctrl+N
         Create a new empty buffer without closing the current buffer.
@@ -60,11 +104,12 @@ FILE COMMANDS
     Ctrl+O
         Open a file in a new buffer using the status-bar file browser.
         Entering a missing filename creates only a named empty buffer; the
-        filesystem entry is not created until that buffer is saved.
+        filesystem entry is not created until that buffer is saved.  An active
+        read-only buffer is never replaced.
 
     Ctrl+Shift+O
         Open a file in the current buffer.  Unsaved changes require
-        confirmation.
+        confirmation.  From a read-only buffer, it opens a new buffer instead.
 
     Ctrl+S
         Save the current buffer.  An unnamed buffer prompts for a path.
@@ -72,27 +117,15 @@ FILE COMMANDS
     Ctrl+Shift+S
         Save every open buffer.  Each unnamed buffer prompts for a path.
 
-    Ctrl+E
-        Open the EXECUTE COMMAND prompt.  RUN saves the active buffer, asking
-        for a filename when necessary, compiles it with FreeBASIC into an .exe
-        beside the source file, runs it, and deletes the generated executable
-        after it returns.  If the compiler is not available through PATH or a
-        remembered location, HACKIT asks for the compiler executable.  Compiler
-        output is captured silently and retained in the F10 Log Page.
-
-        Multiline failure output opens in an initially right-aligned scrollbox
-        with up to 15 visible rows.  Navigate it with Up, Down, PageUp,
-        PageDown, Home, and End.  Left and Right move it to the corresponding
-        screen edge.  Enter on a parseable diagnostic selects its source line
-        without closing the scrollbox; Escape closes it.  A single diagnostic
-        selects its source line and remains in the status bar until Enter.
-
     Ctrl+Q
-        Close the current buffer.  Unsaved changes require confirmation.
-        Closing the final buffer exits HACKIT.
+        Close the current writable buffer.  From a built-in page, this closes
+        its originating writable buffer while leaving the page displayed.
+        Unsaved changes require confirmation.  Closing the final writable
+        buffer exits HACKIT even when built-in pages remain open.
 
     Ctrl+Shift+Q
-        Confirm once before closing all buffers and exiting HACKIT.
+        Confirm once before closing all writable buffers and exiting HACKIT.
+        Open built-in pages do not affect the confirmation or exit decision.
 
 
 EDITING COMMANDS
@@ -101,6 +134,8 @@ EDITING COMMANDS
 
     Ctrl+X / Ctrl+C / Ctrl+V
         Cut, copy, or paste the current selection.
+        Cutting a fully visible selection shorter than the viewport preserves
+        the current vertical view.
 
     Ctrl+A
         Select the entire buffer.
@@ -115,11 +150,9 @@ EDITING COMMANDS
         loaded only when included declarations are needed.
 
     Ctrl+Shift+I
-        Rebuild only the active buffer's section of
-        hackit-identifier-cache.txt from its direct and nested includes.
-        This local file is not part of the repository.  Use this command after
-        defining a new include; it creates the file when needed.  Escape
-        cancels rebuilding and retains the previous persistent cache.
+        Rebuild only the active buffer's persistent cache section from its
+        direct and nested includes.  Escape cancels rebuilding and retains the
+        previous cache.
 
     Tab / Shift+Tab
         Insert spaces to the next tab stop, or indent and dedent multiline
@@ -131,16 +164,40 @@ EDITING COMMANDS
         Other typed characters are inserted to the left of every selected row,
         allowing the same text to be entered repeatedly across consecutive rows.
 
-    With ICOMP enabled, pressing Space immediately after FOR, IF, WITH, TYPE,
-    UNION, ENUM, DO, WHILE, SELECT, SUB, FUNCTION, PROPERTY, CONSTRUCTOR,
-    DESTRUCTOR, OPERATOR, SCOPE, NAMESPACE, or EXTERN inserts the matching
-    closing statement before the next nonblank line at the same or a lower
-    indentation level.  The cursor remains after the typed Space.
-
     Enter
-        Insert a line break.  After an opening block statement, the next line
-        is indented one level further unless it is already indented that far.
-        Ordinary line-continuation rows retain their inherited indentation.
+        Insert a line break.  With ICOMP on, a syntactically complete FOR, WITH,
+        TYPE, UNION, ENUM, DO, WHILE, SELECT CASE, SUB, FUNCTION, PROPERTY,
+        CONSTRUCTOR, DESTRUCTOR, OPERATOR, SCOPE, NAMESPACE, or EXTERN opener
+        offers its matching closer below the potential insertion row.  The next
+        line is indented one level further unless already indented that far.
+        ELSE, ELSEIF, and CASE indent their following body without owning
+        another closer.  With ICOMP off, no extra block indentation is inserted.
+        Ordinary line-continuation rows retain inherited indentation.
+
+        After an IF ending in standalone THEN, END IF is suggested first;
+        Left or Right switches to ELSEIF.  ELSEIF replaces a following
+        same-indent multiline IF when present.  Up and Down move the insertion
+        row, including the provisional row directly below IF so END IF can be
+        placed before an enclosing NEXT or other boundary.  Movement cannot
+        pass above the opener or below its indentation scope.  Accept with a
+        completion key or cancel; cancellation leaves only the line break.
+
+        When a closer is moved below existing text, accepting it encloses that
+        text directly: the provisional indented body row moves below the closer
+        and receives the cursor.  Until acceptance, the buffer is unchanged
+        beyond the original Enter line break.
+
+        When the moved closer reaches NEXT, LOOP, ELSE, CASE, or an END
+        statement, that structural boundary is not enclosed.  The provisional
+        body row stays below the opener, the closer is inserted before the
+        boundary, and the cursor remains in the body row.
+
+        A matching closer at the same indentation suppresses a duplicate.
+        Matching closers at lower indentation belong to outer blocks, so nested
+        openers receive their own closer before the outer one.
+
+        At the end of the buffer, moving the closer down keeps the provisional
+        indented body row between opener and closer and appends the closer.
 
     Backspace / Delete
         Delete text.  Backspace removes spaces to the previous tab stop while
@@ -155,35 +212,62 @@ EDITING COMMANDS
     closes the list and clears the input.  With empty input, Tab opens the
     complete unfiltered list.
 
-    With identifier completion enabled, typing at least three identifier
-    characters opens matches from the language dictionary, declarations, and
-    the persistent include cache.  Typing . after a variable with a known
-    user-defined type immediately lists only members of that type.  Inside
-    WITH Variable ... END WITH, a leading . uses the innermost active WITH
-    variable, including correctly nested WITH blocks.  Up and Down select a
-    match, Tab completes it, and Backspace refilters the list.  An exact
-    identifier match is preferred before longer prefix matches.
-
 
 NAVIGATION
     Ctrl+Tab / Ctrl+Shift+Tab
-        Cycle forward or backward through open buffers.
+        Open the writable-buffer list and switch forward or backward while Ctrl
+        remains held.  Each Tab press selects and opens the corresponding list
+        entry; while still holding Ctrl, press Q to close the selected writable
+        buffer and update the list immediately.  Releasing Ctrl closes the list.
+        HELP, LICENSE, CHANGE LOG, and EXECUTION LOG never appear in this list.
 
-    Ctrl+B
-        Open a scrollable list above the lower-right buffer indicator and
-        switch to the selected entry.  HELP, CHANGELOG, and LOG PAGE appear
-        without filesystem paths.
+        The final status-bar element marks the active writable buffer with
+        character 254 between separated buffer positions.  Left and right
+        arrows indicate writable buffers outside the visible portion.  A
+        displayed built-in page hides the indicator until its F-key toggles back
+        to the originating writable buffer.  While a built-in page is displayed,
+        the centered current-row/total-row readout is the only status item.
 
     Arrow keys
         Move the cursor.  Hold Shift to extend the current selection.
         At the final document row, Down continues scrolling the viewport until
         that row reaches the top while the cursor remains clamped to it.
 
+    Shift+Alt
+        Pressing Alt while Shift is held primes BLK mode with a visible
+        one-column selection even before an arrow key moves the cursor.  Each
+        new Alt press toggles between LIN and BLK while Shift remains held.
+        Releasing Shift without extending the primed selection cancels it and
+        restores LIN.  Alt may also toggle an existing Shift selection during
+        Left/Right movement, Ctrl wordwise movement, viewport scrolling, and
+        Up/Down movement.  While Shift is held, Alt never performs row jumps.
+        Converting an equal-column multiline LIN selection to BLK keeps a
+        visible one-column selection, including full-line selections at column
+        zero.  Horizontal BLK movement crosses the anchor instead of collapsing
+        to zero width; Left is held at one column when the anchor is column
+        zero.  Alt+S is unassigned.
+
+    Alt+Up / Alt+Down
+        Without Shift, jump to the previous or next row containing a
+        non-whitespace character at the current zero-based column.  Short rows
+        and whitespace at that column are skipped.  From a line-end cursor
+        position, an equally long row ending in non-whitespace also qualifies.
+        Num Lock keypad digits remain available for Alt+numpad character entry
+        and do not trigger these row jumps.
+
+    Held navigation keys
+        Trigger once immediately, repeat after 0.25 seconds, then repeat every
+        0.05 seconds while held.
+
     Escape
         Cancel the current linear, block, or multiple selection.
 
     Ctrl+Left / Ctrl+Right
         Move by words, whitespace, and symbol groups.
+        While extending a BLK selection, word movement stops at the current
+        row's start instead of crossing into the previous row.  At and beyond
+        the row end, Ctrl+Right advances through unbounded virtual columns
+        while Ctrl+Left returns through them, preserving a true rectangle.
         With Scroll Lock active, scroll the viewport horizontally instead.
         A visible cursor stays at the same screen column while its row permits.
 
@@ -220,19 +304,44 @@ NAVIGATION
 
 
 SELECTION
-    Alt+S
-        Toggle between LIN linear selection and BLK rectangular selection.
-
     Hold Shift while navigating to create or extend a selection.  BLK
     selections retain virtual columns beyond the ends of short lines.
     Starting a BLK selection with Shift+Up or Shift+Down automatically creates
     a one-column-wide block so its vertical selection intent remains visible.
 
+    With an active BLK selection outside leading indentation, Alt+Left and
+    Alt+Right move the rectangle one column inside every selected row.  The
+    crossed column is rotated to the opposite side of the block so row lengths
+    and surrounding content are preserved.  Tab and Shift+Tab perform the same
+    movement to the next or previous tab stop.  Inside leading indentation,
+    the existing Tab indent and Shift+Tab dedent behavior remains active.
+
     Mouse dragging selects text.  A double click selects a word, a triple
     click selects a line, and a fourth consecutive click selects all text.
+    A vertical BLK drag at one column is widened to one column so the selection
+    remains visible, matching keyboard selection.
+
+    Pasting a copied BLK selection preserves its rectangle.  Without a
+    selection, each block row is inserted at the same column and existing
+    content moves right.  A BLK selection is replaced row by row; short target
+    rows are space-padded.  Surplus block rows inserted below a shorter
+    selection shift the following document rows down instead of changing them.
+    Block padding is trimmed at a target row end without removing spaces before
+    the insertion column.  Clipboard tab characters are expanded to spaces at
+    the correct tab stops for each target row before linear or BLK insertion.
+    After BLK paste, the cursor remains at the rectangle's upper-right edge so
+    another block can be pasted directly beside it without overlap.
 
 
 FIND AND REPLACE
+    F3 / Shift+F3
+        Open Find and move to the next or previous match.  Further F3 taps
+        navigate while the Find interface remains open.
+
+    F4 / Shift+F4
+        Open Replace and move to the next or previous match.  Further F4 taps
+        navigate while the Replace interface remains open.
+
     Ctrl+F
         Open Find-only mode.  Inside the dual Find and Replace interface,
         return to Find-only mode.
@@ -293,7 +402,7 @@ MOUSE
 FILE FORMAT
     Accepted extensions:
         .bas  .bi  .txt  .ps1  .ini  .md  .xml
-        .htm  .html  .css  .js  .php
+        .htm  .html  .css  .js  .php  .asset
 
     HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
     a recognized byte-order mark are treated as ASCII.  Tab characters are
@@ -306,7 +415,7 @@ SYNTAX HIGHLIGHTING
 
     Comments
         An apostrophe and all remaining text on its line are green.
-				
+
     Preprocessor commands
         Recognized directives such as #DEFINE, #IFDEF, #IFNDEF, and #INCLUDE
         are white when # is the first non-whitespace character.  The remaining
@@ -319,10 +428,14 @@ SYNTAX HIGHLIGHTING
         either bracket in a matched pair, both brackets are lime.
 
     Types
-        Built-in FreeBASIC types and identifiers declared with TYPE are cyan.
-        Names used as types after AS are learned across the complete buffer, so
-        included types such as DWORD, UINT, COORD, and CHAR_INFO are recognized.
-				
+        Built-in FreeBASIC types and identifiers declared with TYPE, ENUM, or
+        UNION are cyan after their matching END statement.  TYPE, ENUM, and
+        UNION declarations from recursively included .BAS and .BI files are
+        also recognized, including cyclic include graphs, independently of the
+        ICOMP setting.  A name merely used after AS is not treated as a type
+        declaration.  The name on a TYPE, ENUM, or UNION opening statement is
+        cyan immediately to show the declaration intent.
+
     Strings
         Text enclosed by double quotes is magenta.  Existing line, selection,
         Find, and range background colors remain visible.
@@ -345,17 +458,43 @@ SYNTAX HIGHLIGHTING
 
     Keywords
         Remaining recognized FreeBASIC keywords, including word operators such
-        as AND, OR, NOT, MOD, SHL, SHR, and PRINT, are white.  TYPE followed by
-        an opening parenthesis is recognized as a native identifier instead.
+        as AND, OR, NOT, MOD, SHL, SHR, and PRINT, are white.  A name that can
+        be either a statement keyword or a native function remains white unless
+        it is followed by an opening parenthesis introducing its parameter part.
 
     Native identifiers
-        Recognized FreeBASIC identifiers such as SIN, CHR, COMMAND, HIWORD,
-        and LOWORD are yellow, with or without parentheses.
+        Recognized FreeBASIC function calls such as SIN(...), CHR(...),
+        COMMAND(...), HIWORD(...), and LOWORD(...) are yellow.
 
     User identifiers
         Other identifiers, including user declarations and names supplied by
         included libraries, are light gray.  Member identifiers following the
         access operator use the same user-identifier color.
+
+    Identifier completion
+        When ICOMP is on, typing at least three identifier characters opens a
+        list from the built-in language dictionary and declared identifiers at
+        the word.  Active-buffer declarations become available only below
+        their completed definition.  Completed TYPE, ENUM, and UNION members
+        are included; arbitrary typed words are not remembered.  Exact matches
+        remain listed alongside longer matches.
+        An exact match is selected first when available, followed by longer
+        prefix matches.  Up and Down select another match, and Tab completes
+        the word using its declared
+        spelling, or uppercase when Caps Lock is on.  Backspace shortens and
+        refilters it; one more Backspace after the prefix is empty closes the
+        list.  Continued typing closes the list when no match remains.
+        Typing . after a variable with a known user-defined type immediately
+        lists only the members of that type and selects the first member.
+        Inside WITH Variable ... END WITH, a leading . uses the innermost
+        active WITH variable, including correctly nested WITH blocks.
+        ICOMP is stored independently for each open buffer.
+        Included declarations are loaded lazily from the persistent
+        hackit-identifier-cache.txt section matching the active buffer's direct
+        includes.  Parsed data is reused across compatible buffer switches.
+        Ctrl+Shift+I explicitly rebuilds only that section from direct and
+        nested includes.  The current file is shown while rebuilding, and
+        Escape cancels the operation without replacing the previous section.
 
 
 LICENSE
@@ -369,17 +508,4 @@ LICENSE
     beside the executable for the complete license terms.
 
 
-NOTES
-    HACKIT uses the Windows console and code page 437 by default.  It restores
-    the previous console contents, cursor, input mode, output mode, and code
-    pages when the editor exits normally.
-
-    The final status-bar element marks the active buffer with character 254.
-    Left and right arrows indicate additional open buffers outside the visible
-    portion of the buffer indicator.  Writable status may use up to one third;
-    unused width is released to stable mouse, cursor, and total readouts.
-    Read-only buffers show encoding only and center their row indicator.
-    Buffer navigation grows left from the right edge.
-
-
-HACKIT                            September 2026                       HACKIT(1)
+HACKIT                            December 2026                        HACKIT(1)
