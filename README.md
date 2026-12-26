@@ -8,8 +8,8 @@ The editor combines a deliberately traditional console interface with modern
 editing conveniences such as multiple buffers, undo and redo, block
 selections, live Find and Replace, clipboard support, file completion, and
 include-aware definition lookup and identifier completion. Source files can be
-compiled and executed directly from the editor, while compiler errors are
-retained in a reusable log and provide navigable links to reported source
+compiled and executed directly from the editor, while the live compiler output
+is retained in a reusable log and provides navigable links to reported source
 lines.
 
 ![HACKIT editor screenshot](demo_screenshot.png)
@@ -30,8 +30,8 @@ lines.
 - Bracket-pair validation with active-pair and missing-pair colors
 - Identifier and member completion, including nested `WITH` contexts
 - Automatic closing statements and indentation for block openers
-- Integrated compile-and-run command with navigable compiler diagnostics
-- Reusable read-only Log Page for the latest compiler output
+- Integrated RUN, LOG, LOGX, and BUILD commands with live verbose compiler output
+- Reusable read-only Execution Log with colored, clickable diagnostics and include tree
 - UTF-8, UTF-16, and UTF-32 byte-order-mark detection
 - Insert and overwrite modes
 - Configurable console colors and editor symbols
@@ -151,7 +151,7 @@ The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 | Keys | Action |
 | --- | --- |
 | `F1` | Open the built-in manual |
-| `F10` | Open the compiler Log Page |
+| `F10` | Toggle the Execution Log |
 | `Ctrl+N` | Create a new buffer |
 | `Ctrl+O` | Open a file in a new buffer |
 | `Ctrl+Shift+O` | Replace the current buffer with another file |
@@ -171,7 +171,8 @@ The help aliases `-h`, `-?`, `/h`, and `/?` are also accepted.
 | `Ctrl+I` | Toggle identifier completion for the active buffer |
 | `Ctrl+Shift+I` | Rebuild the active buffer's identifier cache |
 | `Shift+Alt` | Prime or toggle rectangular selection while Shift is held |
-| `F5` / `Shift+F5` | Execute RUN or LOG |
+| `F5` / `Shift+F5` | Execute RUN / LOG |
+| `Alt+F5` / `Ctrl+F5` | Execute LOGX / BUILD |
 | `Insert` | Toggle insert and overwrite mode |
 
 Hold `Shift` while navigating to create or extend a selection. Mouse dragging
@@ -212,27 +213,58 @@ pasted directly beside it.
 
 ## Run and compiler output
 
-`Ctrl+E` opens the **EXECUTE COMMAND** prompt. The case-insensitive `RUN`
-command saves the active buffer, asking for a filename when necessary, then
-compiles it with FreeBASIC beside the source file. HACKIT runs the temporary
-executable, restores its console state afterward, and deletes the executable.
-If no compiler is available through `PATH` or a remembered location, HACKIT
-asks for the compiler executable.
+`Ctrl+E` opens the **EXECUTE COMMAND** prompt. It accepts the case-insensitive
+commands `RUN`, `LOG`, `LOGX`, `BUILD`, and `CLS`; anything else is reported as
+an unknown command.
 
-`F5` executes RUN directly. `Shift+F5` executes LOG, which captures combined
-console output and opens the Execution Log after the process has finished.
+`RUN` saves the active buffer, asking for a filename when necessary, then
+compiles it verbosely (`-v`) with FreeBASIC beside the source file. HACKIT runs
+the temporary executable, restores its console state afterward, and deletes the
+executable. The compiler is looked up as `fbc64.exe`, `fbc.exe`, or `fbc32.exe`
+through `PATH` or a remembered location; if none is found, HACKIT asks for the
+compiler executable.
 
-Compiler output is captured without replacing the editor display. Multiline
-failure output appears in a scrollbox with up to 15 visible rows. Use `Up`,
-`Down`, `PageUp`, `PageDown`, `Home`, and `End` to navigate. `Left` and `Right`
-move the initially right-aligned scrollbox to the corresponding screen edge.
-`Enter` on a diagnostic with a valid line number selects that source line
-without closing the scrollbox; `Escape` closes it.
+| Command | Keys | Behavior |
+| --- | --- | --- |
+| `RUN` | `F5` | Compile, run, delete the executable |
+| `LOG` | `Shift+F5` | Like RUN, with the program's console output shown live in the log |
+| `LOGX` | `Alt+F5` | Like LOG, compiled with `-exx` (extended runtime checks) |
+| `BUILD` | `Ctrl+F5` | Compile with `-exx -showincludes`, keep the executable in an `output` folder beside the source, and append the include tree |
+| `CLS` | | Clear the Execution Log |
 
-The latest compiler output is also retained in one read-only **Log Page**.
-Press `F10` to open it; repeated presses reuse the existing buffer. The
-built-in manual and changelog similarly use read-only buffers titled **HELP**
-and **CHANGELOG**.
+LOG and LOGX are intended for applications that do not need interactive console
+input or dynamic console display.
+
+The **EXECUTION LOG** page is cleared at the start of every run, shown live
+while compiling, and retained after the run. RUN returns to the source buffer
+after a clean compile; errors and warnings keep the log open, as do LOG, LOGX,
+and BUILD. Press `F10` to open the log at any time and again to return to the
+originating buffer. Errors are colored red, warnings yellow, and success lines
+green. Titles are light yellow, file names light magenta, type names cyan, and
+arrows and brackets white. `Click` or `Enter` on a diagnostic line jumps to its
+file, line, and buffer; on the `BUILD OK` line it starts the built executable
+from its folder.
+
+Each run starts with an `EXECUTING COMMAND:` line showing the exact command and
+flags, so compile times can be traced back to them.
+
+While compiling, the log shows the compiler steps as a table that grows live:
+stage (`FBC`, `GCC`, `AS`, `LD`), tool, input, output, and elapsed time. While a
+step runs, its time column shows a spinner and the running seconds. The table
+and the include tree are each followed by a blank line, and the table is also
+preceded by one. The verbose command lines of the individual tools are not
+shown.
+
+The BUILD include tree lists each file with its line count and its types.
+`+--` marks inheritance, `<--` the use of a type from the same file, and `<..`
+the use of a type from another file. Repeated includes appear in brackets.
+Files with nested includes or types show `[+]` when collapsed and `[-]` when
+expanded; `Click` or `Enter` on such a line toggles it. The whole tree starts
+collapsed. The raw `-showincludes` output is not shown in the log.
+
+The built-in manual, license, and changelog similarly use read-only buffers
+titled **HELP**, **LICENSE**, and **CHANGE LOG**; they never replace writable
+content and never appear in the buffer list.
 
 ## Find and Replace
 

@@ -69,29 +69,58 @@ FILE COMMANDS
 
     F10 - Execution Log
         Open the latest compiler or captured runtime output in a read-only
-        buffer.  Compilation and LOG execution create or refresh one shared
-        EXECUTION LOG.  Press F10 again from that buffer to return to
-        its originating buffer.
+        buffer.  Every compilation shows its progress live in one shared
+        EXECUTION LOG, which is kept after the run.  Press F10 again from that
+        buffer to return to its originating buffer.
 
-    F5 / Shift+F5
+    F5 / Shift+F5 / Alt+F5 / Ctrl+F5
         RUN saves the active buffer, asking for a filename when necessary,
-        compiles it with FreeBASIC into an .exe beside the source file, runs
-        it, and deletes the generated executable after it returns.  If the
-        compiler is not available through PATH or a remembered location,
-        HACKIT asks for the compiler executable.  Compiler output is retained
-        in the F10 Execution Log.
+        compiles it with FreeBASIC (verbose, -v) into an .exe beside the source
+        file, runs it, and deletes the generated executable after it returns.
+        If the compiler is not available through PATH or a remembered location,
+        HACKIT asks for the compiler executable.
 
-        Any compiler output, including a single error or warning, opens in an
-        initially right-aligned scrollbox with up to 15 visible rows.  Navigate
-        it with Up, Down, PageUp, PageDown, Home, and End.  Left and Right move
-        it to the corresponding screen edge.  Enter on a parseable diagnostic
-        selects its source line without closing the scrollbox; Escape closes
-        it.
+        While compiling, the F10 Execution Log is shown and updated live.  If
+        the compilation fails, or succeeds with warnings, the log stays open.
+        Otherwise RUN returns to the source buffer.
 
-        F5 executes RUN directly.  Shift+F5 executes LOG, which additionally
-        captures combined console output and opens the Execution Log after the
-        process has finished.  LOG is intended for applications that do not
-        require interactive console input or dynamic console display.
+        F5 executes RUN.  Shift+F5 executes LOG, which additionally shows the
+        program's console output live in the log; the log stays open.  LOG is
+        intended for applications that do not require interactive console input
+        or dynamic console display.  Alt+F5 executes LOGX, which is LOG with the
+        compiler option -exx (extended runtime checks).  Ctrl+F5 executes BUILD:
+        it compiles with -exx and -showincludes without running, moves the
+        executable to an output folder beside the source file (created when
+        missing), and appends the include tree to the log.  Every run clears
+        the log first.
+
+        Execution Log colors: errors red, warnings yellow, success green, titles
+        light yellow, file names light magenta, type names cyan, arrows and
+        brackets white.  The compiler steps table is preceded
+        and followed by a blank line, as is the include tree.  While a step
+        runs, its time column shows a spinner and the running seconds.
+
+        The include tree lists each file with its line count, its types,
+        +-- for inheritance, <-- for use of a type from the same file, and <..
+        for use of a type from another file.  Repeated includes are shown in
+        brackets.  Files with nested includes or types show [+] when collapsed
+        and [-] when expanded; click or press Enter on such a line to toggle
+        it.  The whole tree starts collapsed.  The raw -showincludes
+        output is not shown in the log.
+
+        In the log, click or press Enter on a diagnostic line to jump to its
+        file, line, and buffer.  Click or press Enter on the BUILD OK line to
+        start the built executable from its folder.
+
+        Each run starts with an EXECUTING COMMAND line showing the exact
+        command and flags, so compile times can be traced back to them.
+
+        While compiling, the log shows the compiler steps (FBC, GCC, AS, LD)
+        as a table that grows live, with tool, input, output, and elapsed time
+        per step.  The verbose tool command lines are not shown.
+
+        Ctrl+E also accepts the commands RUN, LOG, LOGX, BUILD, and CLS.  CLS
+        clears the Execution Log.
 
     Hold Ctrl alone to preview F1, F3, F4, F5, Shift+F5, F10, and available
     Ctrl commands in the status bar.  The preview intentionally omits the
