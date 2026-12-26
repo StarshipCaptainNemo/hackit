@@ -301,7 +301,7 @@ The interactive file browser accepts:
 
 ```text
 .bas  .bi   .txt  .ps1  .ini  .md   .xml
-.htm  .html .css  .js   .php  .asset
+.htm  .html .css  .js   .php  .asset .gitignore
 ```
 
 Files without a recognized byte-order mark are treated as ASCII. Tab

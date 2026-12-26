@@ -431,7 +431,7 @@ MOUSE
 FILE FORMAT
     Accepted extensions:
         .bas  .bi  .txt  .ps1  .ini  .md  .xml
-        .htm  .html  .css  .js  .php  .asset
+        .htm  .html  .css  .js  .php  .asset  .gitignore
 
     HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
     a recognized byte-order mark are treated as ASCII.  Tab characters are

@@ -58,7 +58,8 @@ LOOP
 #DEFINE SCROLLWIDTH               3                         ' THE WIDTH OF A WHEEL SCROLL IN LINES
 #DEFINE SCROLLSPEEDH             20                         ' HORIZONTAL MOUSE SCROLL SPEED
 #DEFINE SCROLLSPEEDV             10                         ' VERTICAL MOUSE SCROLL SPEED
-#DEFINE VALIDFILEEXTENSIONS ".BAS;.BI;.TXT;.PS1;.INI;.MD;.XML;.HTM;.HTML;.CSS;.JS;.PHP;.ASSET"
+#DEFINE VALIDFILEEXTENSIONS ".BAS;.BI;.TXT;.PS1;.INI;.MD;.XML;.HTM;.HTML;.CSS;.JS;.PHP;.ASSET;"_
+                            ".GITIGNORE"
 #DEFINE CTRLHOTKEYPREVIEWENABLED FALSE
 
 '--------------------------------------------------------------------------------------------------
