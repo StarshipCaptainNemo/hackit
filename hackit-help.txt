@@ -6,7 +6,7 @@ NAME
 
 
 SYNOPSIS
-    hackit.exe [file]
+    hackit.exe [--readonly] [file]
     hackit.exe --help | -h | -? | /h | /?
     hackit.exe --version
     hackit.exe --changelog
@@ -30,6 +30,11 @@ DESCRIPTION
 
 
 OPTIONS
+    --readonly
+        Open the given files in read-only buffers, for use as a viewer, for
+        example as the VIEWER of Midnight Commander.  The option applies to
+        all file operands, wherever it appears.
+
     --help, -h, -?, /h, /?
         Open this manual in a read-only buffer inside HACKIT, alongside a new
         empty writable buffer.
@@ -121,6 +126,26 @@ FILE COMMANDS
 
         Ctrl+E also accepts the commands RUN, LOG, LOGX, BUILD, and CLS.  CLS
         clears the Execution Log.
+
+        LINT (experimental) normalizes comment headers and RETURN/EXIT
+        statements in the active buffer.  Run it with Ctrl+E and the command
+        LINT, or press F7 or Ctrl+L.  Bookmark rows starting with '= and ending
+        with ) are padded with = to 99 columns; '  --- LABEL rows (indented or
+        not) get their dashes from column 49 up to a label that ends in column
+        99; type header titles between two '= rows are right-aligned to column
+        95.  Rows ending in THEN RETURN, THEN EXIT SUB, : RETURN, or : EXIT SUB
+        get the RETURN or EXIT statement moved so that it starts in column 88,
+        with spaces in front of it, even if the row is currently longer than
+        99.  Nothing is changed if the statement would then end after column 99
+        (so FALSE is the longest RETURN value), if the text in front of it
+        reaches column 87, or if the RETURN value is a non-empty string
+        literal.  Every changed row is shown as a multi-selection first: Up,
+        Down, Page Up, and Page Down move between the changes, Tab switches the
+        active change between before and after, Enter accepts the active change
+        as shown, Shift+Enter accepts all remaining changes as shown (as one
+        undo step), and Escape discards all changes that are still selected and
+        leaves the cursor in the row of the active change.  Because the rules
+        may still change, review the result before saving.
 
     Hold Ctrl alone to preview F1, F3, F4, F5, Shift+F5, F10, and available
     Ctrl commands in the status bar.  The preview intentionally omits the
@@ -429,9 +454,9 @@ MOUSE
 
 
 FILE FORMAT
-    Accepted extensions:
-        .bas  .bi  .txt  .ps1  .ini  .md  .xml
-        .htm  .html  .css  .js  .php  .asset  .gitignore
+    Files of any type (*.*) can be opened.  A file with a NUL byte in its
+    first 8 KB is not a readable text file: the status bar shows an error that
+    any key acknowledges.  Startup paths accept \ and / as separators.
 
     HACKIT detects UTF-8, UTF-16, and UTF-32 byte-order marks.  Files without
     a recognized byte-order mark are treated as ASCII.  Tab characters are
@@ -457,13 +482,13 @@ SYNTAX HIGHLIGHTING
         either bracket in a matched pair, both brackets are lime.
 
     Types
-        Built-in FreeBASIC types and identifiers declared with TYPE, ENUM, or
-        UNION are cyan after their matching END statement.  TYPE, ENUM, and
-        UNION declarations from recursively included .BAS and .BI files are
-        also recognized, including cyclic include graphs, independently of the
-        ICOMP setting.  A name merely used after AS is not treated as a type
-        declaration.  The name on a TYPE, ENUM, or UNION opening statement is
-        cyan immediately to show the declaration intent.
+        Built-in FreeBASIC types are cyan.  Identifiers declared with TYPE,
+        ENUM, or UNION are teal after their matching END statement.  TYPE,
+        ENUM, and UNION declarations from recursively included .BAS and .BI
+        files are also recognized, including cyclic include graphs,
+        independently of the ICOMP setting.  A name merely used after AS is not
+        treated as a type declaration.  The name on a TYPE, ENUM, or UNION
+        opening statement is teal immediately to show the declaration intent.
 
     Strings
         Text enclosed by double quotes is magenta.  Existing line, selection,
@@ -494,6 +519,20 @@ SYNTAX HIGHLIGHTING
     Native identifiers
         Recognized FreeBASIC function calls such as SIN(...), CHR(...),
         COMMAND(...), HIWORD(...), and LOWORD(...) are yellow.
+
+    User functions
+        Names declared with SUB or FUNCTION in the buffer or in included
+        libraries are brown when followed by an opening parenthesis, and at
+        their own declaration.  A function is recognized below its
+        declaration, like types.  Arrays and undeclared names stay light gray.
+
+    Macros
+        Names defined with #DEFINE or #MACRO, with or without a parameter
+        list, such as #DEFINE LONIBBLE(expr) or #DEFINE DOSBLUE 9, in the
+        buffer or in included libraries are blue at their definition and
+        wherever they are used.  Member names after . keep the user identifier
+        color.  TRUE and FALSE keep the number color unless redefined with
+        #DEFINE.
 
     User identifiers
         Other identifiers, including user declarations and names supplied by

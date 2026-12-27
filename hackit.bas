@@ -58,8 +58,7 @@ LOOP
 #DEFINE SCROLLWIDTH               3                         ' THE WIDTH OF A WHEEL SCROLL IN LINES
 #DEFINE SCROLLSPEEDH             20                         ' HORIZONTAL MOUSE SCROLL SPEED
 #DEFINE SCROLLSPEEDV             10                         ' VERTICAL MOUSE SCROLL SPEED
-#DEFINE VALIDFILEEXTENSIONS ".BAS;.BI;.TXT;.PS1;.INI;.MD;.XML;.HTM;.HTML;.CSS;.JS;.PHP;.ASSET;"_
-                            ".GITIGNORE"
+#DEFINE VALIDFILEEXTENSIONS "*.*"                       ' LIST OF ".EXT;.EXT" OR "*.*" FOR ANY FILE
 #DEFINE CTRLHOTKEYPREVIEWENABLED FALSE
 
 '--------------------------------------------------------------------------------------------------
@@ -222,7 +221,10 @@ LOOP
 #DEFINE BRACKETHIGHLIGHTFG      DOSLIME                     ' ACTIVE BRACKET PAIR FOREGROUND
 #DEFINE BRACKETPAIRMISSINGFG    DOSRED                      ' UNMATCHED OPENING BRACKET FOREGROUND
 #DEFINE KEYWORDSFG              DOSWHITE                    ' LANGUAGE KEYWORD FOREGROUND
-#DEFINE NATIVEIDENTIFIERSFG     DOSYELLOW                   ' NATIVE IDENTIFIER FOREGROUND
+#DEFINE NATIVEFUNCTIONSFG       DOSYELLOW                   ' NATIVE FUNCTION FOREGROUND
+#DEFINE USERFUNCTIONSFG         DOSBROWN                    ' USER FUNCTION FOREGROUND
+#DEFINE USERTYPESFG             DOSTEAL                     ' USER TYPE FOREGROUND
+#DEFINE MACROSFG                DOSBLUE                     ' MACRO FOREGROUND
 #DEFINE USERIDENTIFIERSFG       DOSLIGHTGRAY                ' USER IDENTIFIER FOREGROUND
 
 '--------------------------------------------------------------------------------------------------
@@ -238,10 +240,13 @@ LOOP
 #DEFINE TOKENSTYLEOPERATOR                   6
 #DEFINE TOKENSTYLEPREPROCESSOR               7
 #DEFINE TOKENSTYLETYPE                       8
-#DEFINE TOKENSTYLENATIVEIDENTIFIER           9
+#DEFINE TOKENSTYLENATIVEFUNCTION             9
 #DEFINE TOKENSTYLEKEYWORD                   10
 #DEFINE TOKENSTYLEUSERIDENTIFIER            11
 #DEFINE TOKENSTYLESTRUCTURAL                12
+#DEFINE TOKENSTYLEUSERFUNCTION              13
+#DEFINE TOKENSTYLEUSERTYPE                  14
+#DEFINE TOKENSTYLEMACRO                     15
 
 #DEFINE CURRENTLINEFG           DOSWHITE                    ' CURRENT LINE FOREGROUND
 #DEFINE CURRENTLINEBG           DOSDARKGRAY                 ' CURRENT LINE BACKGROUND
@@ -267,6 +272,7 @@ LOOP
 #DEFINE SCTAB                   &H0F                        ' TAB
 #DEFINE SCQ                     &H10                        ' Q               (CTRL+Q QUIT)
 #DEFINE SCE                     &H12                        ' E               (CTRL+E EXECUTE)
+#DEFINE SCL                     &H26                        ' L               (CTRL+L LINT)
 #DEFINE SCR                     &H13                        ' R               (CTRL+R REPLACE)
 #DEFINE SCY                     &H15                        ' Y               (CTRL+Y REDO)
 #DEFINE SCI                     &H17                        ' I               (CTRL+I ICOMP)
@@ -291,6 +297,7 @@ LOOP
 #DEFINE SCF3                    &H3D                        ' F3              (FIND SHORTCUT)
 #DEFINE SCF4                    &H3E                        ' F4              (REPLACE SHORTCUT)
 #DEFINE SCF5                    &H3F                        ' F5              (EXEC RUN SHORTCUT)
+#DEFINE SCF7                    &H41                        ' F7              (EXEC LINT SHORTCUT)
 #DEFINE SCF10                   &H44                        ' F10             (OPEN EXECUTION LOG)
 #DEFINE SCHOME                  &H47                        ' HOME
 #DEFINE SCUP                    &H48                        ' UP
@@ -1955,6 +1962,28 @@ SUB APPENDDECLAREDIDENTIFIER(BYVAL IDENTIFIER AS STRING, BYVAL TYPEIDENTIFIER AS
 END SUB
 
 '--------------------------------------------------------------------------------------------------
+'                                                                    APPEND DECLARED FUNCTION
+'--------------------------------------------------------------------------------------------------
+SUB APPENDDECLAREDFUNCTION(BYVAL IDENTIFIER AS STRING, BYVAL FROMINCLUDE AS BOOLEAN, _
+                           BYREF TYPENAMES AS STRING, BYVAL SUPPRESSAPPEND AS BOOLEAN = FALSE)
+    IF IDENTIFIER = "" OR TOKENINNAMELIST(UCASE(IDENTIFIER), KEYWORDNAMES) THEN EXIT SUB
+    APPENDUNIQUENAME(TYPENAMES, UCASE(IDENTIFIER) & "()")                                          ' "()" SUFFIX KEEPS FUNCTIONS APART FROM TYPES
+    IF SUPPRESSAPPEND THEN EXIT SUB
+    IF FROMINCLUDE THEN APPENDINCLUDEDTYPENAME(IDENTIFIER & "()")
+END SUB
+
+'--------------------------------------------------------------------------------------------------
+'                                                                      APPEND DECLARED MACRO
+'--------------------------------------------------------------------------------------------------
+SUB APPENDDECLAREDMACRO(BYVAL IDENTIFIER AS STRING, BYVAL FROMINCLUDE AS BOOLEAN, _
+                        BYREF TYPENAMES AS STRING, BYVAL SUPPRESSAPPEND AS BOOLEAN = FALSE)
+    IF IDENTIFIER = "" THEN EXIT SUB
+    APPENDUNIQUENAME(TYPENAMES, UCASE(IDENTIFIER) & "(#)")                                         ' "(#)" SUFFIX KEEPS MACROS APART FROM FUNCTIONS
+    IF SUPPRESSAPPEND THEN EXIT SUB
+    IF FROMINCLUDE THEN APPENDINCLUDEDTYPENAME(IDENTIFIER & "(#)")
+END SUB
+
+'--------------------------------------------------------------------------------------------------
 '                                                                 COLLECT VARIABLE DECLARATIONS
 '--------------------------------------------------------------------------------------------------
 SUB COLLECTVARIABLEDECLARATIONS(BYREF DECLARATIONTEXT AS STRING, _
@@ -2023,9 +2052,11 @@ SUB COLLECTROWDECLAREDIDENTIFIERS(BYREF ROWTEXT AS STRING, BYREF TYPENAMES AS ST
         IF NEXTDECLARATIONTOKEN(TRIMMEDCODE, PREPROCESSPOSITION, PREPROCESSOR) THEN
             DIM PREPROCESSORKEY AS STRING = UCASE(PREPROCESSOR)
             IF PREPROCESSORKEY = "DEFINE" OR PREPROCESSORKEY = "MACRO" THEN
-                IF NEXTDECLARATIONTOKEN(TRIMMEDCODE, PREPROCESSPOSITION, IDENTIFIER) THEN _
+                IF NEXTDECLARATIONTOKEN(TRIMMEDCODE, PREPROCESSPOSITION, IDENTIFIER) THEN
                     APPENDDECLAREDIDENTIFIER(IDENTIFIER, FALSE, FROMINCLUDE, TYPENAMES, _
                                              SUPPRESSAPPEND)
+                    APPENDDECLAREDMACRO(IDENTIFIER, FROMINCLUDE, TYPENAMES, SUPPRESSAPPEND)
+                END IF
             END IF
         END IF
         EXIT SUB
@@ -2058,9 +2089,11 @@ SUB COLLECTROWDECLAREDIDENTIFIERS(BYREF ROWTEXT AS STRING, BYREF TYPENAMES AS ST
         CASE "SUB", "FUNCTION"
             IF INENUM THEN INENUM = FALSE
             DIM IDENTIFIER AS STRING
-            IF NEXTDECLARATIONTOKEN(TRIMMEDCODE, POSITION, IDENTIFIER) THEN _
+            IF NEXTDECLARATIONTOKEN(TRIMMEDCODE, POSITION, IDENTIFIER) THEN
                 APPENDDECLAREDIDENTIFIER(IDENTIFIER, FALSE, FROMINCLUDE, TYPENAMES, _
                                          SUPPRESSAPPEND)
+                APPENDDECLAREDFUNCTION(IDENTIFIER, FROMINCLUDE, TYPENAMES, SUPPRESSAPPEND)
+            END IF
         CASE "DIM", "REDIM", "CONST"
             IF INENUM THEN INENUM = FALSE
             COLLECTVARIABLEDECLARATIONS(MID(TRIMMEDCODE, POSITION + 1), _
@@ -3576,7 +3609,7 @@ SUB BUILDSYNTAXSTYLEROW(BYVAL ROW AS INTEGER, BYREF STRUCTUREKIND AS STRING)
             ELSEIF AFTERACCESSOPERATOR THEN
                 TOKENSTYLE = TOKENSTYLEUSERIDENTIFIER
             ELSEIF INTENTACTION = 1 ANDALSO TOKEN = UCASE(INTENTTYPENAME) THEN
-                TOKENSTYLE = TOKENSTYLETYPE
+                TOKENSTYLE = TOKENSTYLEUSERTYPE
                 INTENTACTION = 0
             ELSEIF STRUCTUREMEMBER THEN
                 TOKENSTYLE = TOKENSTYLEUSERIDENTIFIER
@@ -3584,13 +3617,43 @@ SUB BUILDSYNTAXSTYLEROW(BYVAL ROW AS INTEGER, BYREF STRUCTUREKIND AS STRING)
                 TOKENSTYLE = TOKENSTYLENUMBER
             ELSEIF NATIVEIDENTIFIER ANDALSO _
                    (HASOPENPAREN OR (NOT BUILTINTYPE ANDALSO NOT LANGUAGEKEYWORD)) THEN
-                TOKENSTYLE = TOKENSTYLENATIVEIDENTIFIER
+                TOKENSTYLE = TOKENSTYLENATIVEFUNCTION
             ELSEIF BUILTINTYPE THEN
-                TOKENSTYLE = TOKENSTYLETYPE
+                IF TOKENINNAMELIST(TOKEN, BUILTINTYPENAMES) THEN
+                    TOKENSTYLE = TOKENSTYLETYPE
+                ELSE
+                    TOKENSTYLE = TOKENSTYLEUSERTYPE
+                END IF
             ELSEIF LANGUAGEKEYWORD THEN
                 TOKENSTYLE = TOKENSTYLEKEYWORD
             ELSE
                 TOKENSTYLE = TOKENSTYLEUSERIDENTIFIER
+            END IF
+            DIM MACROCANDIDATE AS BOOLEAN = (TOKENSTYLE = TOKENSTYLEUSERIDENTIFIER)
+            IF TOKENSTYLE = TOKENSTYLENUMBER THEN MACROCANDIDATE = TRUE                            ' TRUE AND FALSE CAN BE REDEFINED BY #DEFINE
+            IF MACROCANDIDATE ANDALSO NOT AFTERACCESSOPERATOR THEN
+                DIM DECLAREDMACRO AS BOOLEAN = DECLAREDTYPENAMEEXISTS(TOKEN & "(#)")
+                DIM DECLAREDFUNCTION AS BOOLEAN
+                IF HASOPENPAREN THEN DECLAREDFUNCTION = DECLAREDTYPENAMEEXISTS(TOKEN & "()")
+                IF NOT DECLAREDMACRO ANDALSO NOT DECLAREDFUNCTION THEN                             ' NAME OF THE MACRO, SUB OR FUNCTION BEING DECLARED
+                    DIM PRECEDINGSTART AS INTEGER = PREVIOUSTEXTCOL - 8
+                    IF PRECEDINGSTART < 1 THEN PRECEDINGSTART = 1
+                    DIM PRECEDINGTEXT AS STRING = " " & UCASE(MID(BUFFERTEXT(ROW), PRECEDINGSTART, _
+                                                              PREVIOUSTEXTCOL + 2 - PRECEDINGSTART))
+                    IF PREPROCESSROW THEN
+                        DECLAREDMACRO = RIGHT(PRECEDINGTEXT, 7) = "#DEFINE" ORELSE _
+                                        RIGHT(PRECEDINGTEXT, 6) = "#MACRO"
+                    END IF
+                    IF HASOPENPAREN THEN
+                        DECLAREDFUNCTION = RIGHT(PRECEDINGTEXT, 4) = " SUB" ORELSE _
+                                           RIGHT(PRECEDINGTEXT, 9) = " FUNCTION"
+                    END IF
+                END IF
+                IF DECLAREDMACRO THEN
+                    TOKENSTYLE = TOKENSTYLEMACRO
+                ELSEIF DECLAREDFUNCTION THEN
+                    TOKENSTYLE = TOKENSTYLEUSERFUNCTION
+                END IF
             END IF
             FOR TOKENCOL AS INTEGER = TOKENSTART TO COL - 1
                 STYLEPTR[TOKENCOL] = TOKENSTYLE
@@ -3802,7 +3865,10 @@ FUNCTION SYNTAXFOREGROUND(BYVAL ROW AS INTEGER, BYVAL COL AS INTEGER, _
             IF SYNTAXSTYLE = TOKENSTYLEOPERATOR THEN RESULTFG = OPERATORSFG
             IF SYNTAXSTYLE = TOKENSTYLEPREPROCESSOR THEN RESULTFG = PREPROCESSFG
             IF SYNTAXSTYLE = TOKENSTYLETYPE THEN RESULTFG = TYPESFG
-            IF SYNTAXSTYLE = TOKENSTYLENATIVEIDENTIFIER THEN RESULTFG = NATIVEIDENTIFIERSFG
+            IF SYNTAXSTYLE = TOKENSTYLEUSERTYPE THEN RESULTFG = USERTYPESFG
+            IF SYNTAXSTYLE = TOKENSTYLEMACRO THEN RESULTFG = MACROSFG
+            IF SYNTAXSTYLE = TOKENSTYLENATIVEFUNCTION THEN RESULTFG = NATIVEFUNCTIONSFG
+            IF SYNTAXSTYLE = TOKENSTYLEUSERFUNCTION THEN RESULTFG = USERFUNCTIONSFG
             IF SYNTAXSTYLE = TOKENSTYLEKEYWORD THEN RESULTFG = KEYWORDSFG
             IF SYNTAXSTYLE = TOKENSTYLEUSERIDENTIFIER THEN RESULTFG = USERIDENTIFIERSFG
             IF SYNTAXSTYLE = TOKENSTYLESTRUCTURAL THEN RESULTFG = STRUCTURALSFG
@@ -8377,6 +8443,7 @@ END FUNCTION
 '                                                                    CHECK VALID FILE EXTENSION
 '--------------------------------------------------------------------------------------------------
 FUNCTION ISVALIDFILETYPE(PATHNAME AS STRING) AS BOOLEAN
+    IF INSTR(";" & UCASE(VALIDFILEEXTENSIONS) & ";", ";*.*;") > 0 THEN RETURN TRUE                 ' WILDCARD LIST ALLOWS ANY FILE
     DIM LASTBACKSLASH AS INTEGER = INSTRREV(PATHNAME, "\")
     DIM FILENAMEPART AS STRING = MID(PATHNAME, LASTBACKSLASH + 1)
     DIM LASTDOT AS INTEGER = INSTRREV(FILENAMEPART, ".")
@@ -10140,17 +10207,32 @@ FUNCTION CONFIRMYESNO(BYVAL MESSAGE AS STRING) AS BOOLEAN
 END FUNCTION
 
 '--------------------------------------------------------------------------------------------------
+'                                                                               SHOW FILE ERROR
+'--------------------------------------------------------------------------------------------------
+SUB SHOWFILEERROR(BYVAL MESSAGE AS STRING)                                                         ' STATUS BAR ERROR, KEY ACKNOWLEDGES
+    MESSAGEBEEP(MB_ICONEXCLAMATION)
+    DRAWWAITSTATUS(LEFT(MESSAGE, SCREENCOLS - 22) & "  (PRESS ANY KEY)")
+    FLUSHCONSOLEINPUTBUFFER(CONSOLEINPUTHANDLE)
+    DO WHILE LEN(INKEY) > 0 : LOOP
+    DO
+        SLEEP 10
+    LOOP UNTIL LEN(INKEY) > 0
+    FLUSHCONSOLEINPUTBUFFER(CONSOLEINPUTHANDLE)
+END SUB
+
+'--------------------------------------------------------------------------------------------------
 '                                                                             GET FILE ENCODING
 '--------------------------------------------------------------------------------------------------
 FUNCTION GETFILEENCODING(ABSPATH AS STRING) AS STRING
     IF ABSPATH = "" THEN RETURN FILEENCODING                ' NO FILENAME PROVIDED, RETURN DEFAULT
     DIM FILEHANDLE AS INTEGER = FREEFILE
     IF OPEN(ABSPATH FOR BINARY ACCESS READ AS #FILEHANDLE) <> 0 THEN RETURN ""
-    DIM BOMLENGTH AS INTEGER = LOF(FILEHANDLE)
-    IF BOMLENGTH > 4 THEN BOMLENGTH = 4
-    DIM BOM AS STRING = SPACE(BOMLENGTH)
-    IF BOMLENGTH > 0 THEN GET #FILEHANDLE, , BOM
+    DIM SAMPLELENGTH AS INTEGER = LOF(FILEHANDLE)                                                  ' SAMPLE FOR BOM AND BINARY CHECK
+    IF SAMPLELENGTH > 8192 THEN SAMPLELENGTH = 8192
+    DIM SAMPLE AS STRING = SPACE(SAMPLELENGTH)
+    IF SAMPLELENGTH > 0 THEN GET #FILEHANDLE, , SAMPLE
     CLOSE #FILEHANDLE
+    DIM BOM AS STRING = LEFT(SAMPLE, 4)                                                            ' BOM IS AT MOST 4 BYTES
     DIM DETECTEDENCODING AS STRING
     IF LEN(BOM) >= 3 ANDALSO _
        BOM[0] = UTF8BOMBYTE1 AND BOM[1] = UTF8BOMBYTE2 AND BOM[2] = UTF8BOMBYTE3 THEN
@@ -10165,6 +10247,7 @@ FUNCTION GETFILEENCODING(ABSPATH AS STRING) AS STRING
            BOM[0] = UTF16LEBOMBYTE1 AND BOM[1] = UTF16LEBOMBYTE2 THEN
         DETECTEDENCODING = "UTF-16"                         ' FOUND UTF-16, UPDATE FOR STATUS BAR
     ELSE
+        IF INSTR(SAMPLE, CHR(ASCNUL)) > 0 THEN RETURN ""                                           ' NUL BYTE MEANS NO READABLE TEXT
         DETECTEDENCODING = "ASCII"                          ' FOUND ASCII,  UPDATE FOR STATUS BAR
     END IF
     RETURN DETECTEDENCODING
@@ -10555,7 +10638,8 @@ FUNCTION LOADFILE(PATHNAME AS STRING = "", _
     IF FILEEXISTS THEN
         DRAWWAITSTATUS("LOADING FILE...")
         IF NOT READFILEBUFFER(ABSPATH, LOADEDENCODING, LOADEDTEXT()) THEN
-            MESSAGEBEEP(MB_ICONEXCLAMATION)
+            DIM ERRORNAME AS STRING = MID(ABSPATH, INSTRREV(ABSPATH, "\") + 1)
+            SHOWFILEERROR("CANNOT OPEN " & ERRORNAME & ": NOT A READABLE TEXT FILE")
             IF ACTIVEBUFFERISVALID() THEN REDRAWALL()
             RETURN FALSE
         END IF
@@ -12578,6 +12662,229 @@ FUNCTION COMPILEANDRUNACTIVEBUFFER(BYVAL RUNTIMELOGGING AS BOOLEAN = FALSE, _
 END FUNCTION
 
 '--------------------------------------------------------------------------------------------------
+'                                                                                  LINT ONE ROW
+'--------------------------------------------------------------------------------------------------
+FUNCTION LINTCOMMENTROW(BYVAL ROWTEXT AS STRING, BYVAL ABOVETEXT AS STRING, _                      ' NEW LINT HELPER FOR ONE ROW
+                        BYVAL BELOWTEXT AS STRING) AS STRING
+    DIM INDENT AS INTEGER = LEN(ROWTEXT) - LEN(LTRIM(ROWTEXT))                                     ' INDENT IN SPACES BEFORE THE TRIM
+    DIM TRIMMEDTEXT AS STRING = TRIM(ROWTEXT)                                                      ' TRIMMED ROW
+    IF LEFT(TRIMMEDTEXT, 1) <> "'" THEN RETURN ROWTEXT                                             ' ONLY COMMENT ROWS ARE LINTED
+    DIM COMMENTTEXT AS STRING = MID(TRIMMEDTEXT, 2)                                                ' COMMENT WITHOUT THE LEADING APOSTROPHE
+    DIM STRIPPEDTEXT AS STRING = LTRIM(COMMENTTEXT)                                                ' COMMENT WITHOUT LEADING SPACES
+    IF LEFT(COMMENTTEXT, 1) = "=" ANDALSO RIGHT(COMMENTTEXT, 1) = ")" ANDALSO INDENT = 0 THEN      ' RULE 1: '= ... ) BOOKMARK ROW
+        IF LEN(COMMENTTEXT) > 98 THEN COMMENTTEXT = RIGHT(COMMENTTEXT, 98)                         ' CUT TO 98 CHARACTERS
+        RETURN "'" & STRING(98 - LEN(COMMENTTEXT), "=") & COMMENTTEXT                              ' FILL LEFT WITH = TO 99 CHARACTERS
+    END IF
+    IF LEFT(COMMENTTEXT, 2) = "  " ANDALSO LEFT(STRIPPEDTEXT, 3) = "---" ANDALSO INDENT <= 47 THEN ' RULE 2: '  --- LABEL BOOKMARK ROW
+        IF LEN(STRIPPEDTEXT) > 51 THEN STRIPPEDTEXT = RIGHT(STRIPPEDTEXT, 51)                      ' CUT TO 51 CHARACTERS
+        RETURN SPACE(INDENT) & "'" & SPACE(47 - INDENT) & _                                        ' DASHES START IN COLUMN 49
+               STRING(51 - LEN(STRIPPEDTEXT), "-") & STRIPPEDTEXT                                  ' LABEL ENDS IN COLUMN 99
+    END IF
+    IF LEFT(COMMENTTEXT, 2) = "  " ANDALSO INSTR(TRIMMEDTEXT, "---") = 0 ANDALSO _                 ' RULE 3: TYPE HEADER TITLE
+       INDENT = 0 ANDALSO LEFT(TRIM(ABOVETEXT), 2) = "'=" ANDALSO _                                ' ONLY BETWEEN TWO '= ROWS
+       LEFT(TRIM(BELOWTEXT), 2) = "'=" ANDALSO LEN(STRIPPEDTEXT) <= 94 THEN
+        RETURN "'" & SPACE(94 - LEN(STRIPPEDTEXT)) & STRIPPEDTEXT                                  ' TITLE ENDS 4 COLUMNS BEFORE THE = ROWS
+    END IF
+    RETURN ROWTEXT
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                         LINT THEN RETURN ROW
+'--------------------------------------------------------------------------------------------------
+FUNCTION LINTRETURNROW(BYVAL ROWTEXT AS STRING) AS STRING                                          ' NEW LINT RULE 4 FOR ONE ROW
+    DIM CODETEXT AS STRING = RTRIM(ROWTEXT)                                                        ' ROW WITHOUT TRAILING SPACES, INDENT KEPT
+    IF LEFT(LTRIM(CODETEXT), 1) = "'" THEN RETURN ROWTEXT                                          ' COMMENT ROWS ARE NOT TOUCHED
+    DIM THENPOS AS INTEGER = INSTRREV(UCASE(CODETEXT), " THEN ")                                   ' LAST THEN WITH A SPACE IN FRONT
+    IF THENPOS = 0 THEN RETURN ROWTEXT
+    DIM LEFTPART AS STRING = RTRIM(LEFT(CODETEXT, THENPOS - 1))                                    ' EXPRESSION BEFORE THEN
+    IF LEN(TRIM(LEFTPART)) = 0 THEN RETURN ROWTEXT                                                 ' THEN MUST FOLLOW AN EXPRESSION
+    DIM RIGHTPART AS STRING = LTRIM(MID(CODETEXT, THENPOS + 6))                                    ' STATEMENT AFTER THEN
+    DIM UPPERRIGHT AS STRING = UCASE(RIGHTPART)
+    IF INSTR(RIGHTPART, "'") > 0 THEN RETURN ROWTEXT                                               ' NO TRAILING COMMENT OR STRING TRICKS
+    IF UPPERRIGHT <> "EXIT SUB" ANDALSO LEFT(UPPERRIGHT, 7) <> "RETURN " THEN RETURN ROWTEXT       ' ONLY EXIT SUB OR RETURN
+    IF 87 + LEN(RIGHTPART) > 99 THEN RETURN ROWTEXT                                                ' THE STATEMENT STARTS IN COLUMN 88 AND MUST END BY 99
+    DIM RETURNVALUE AS STRING = TRIM(MID(RIGHTPART, 8))                                            ' VALUE AFTER RETURN
+    IF LEN(RETURNVALUE) > 2 ANDALSO LEFT(RETURNVALUE, 1) = CHR(34) ANDALSO _                       ' NON-EMPTY STRING LITERALS ARE NOT LINTED
+       RIGHT(RETURNVALUE, 1) = CHR(34) THEN RETURN ROWTEXT
+    LEFTPART &= " " & MID(CODETEXT, THENPOS + 1, 4)                                                ' THEN WITH ONE SPACE BEFORE IT
+    IF LEN(LEFTPART) > 86 THEN RETURN ROWTEXT                                                      ' NO ROOM FOR A SPACE BEFORE COLUMN 88
+    RETURN LEFTPART & SPACE(87 - LEN(LEFTPART)) & RIGHTPART                                        ' THE STATEMENT STARTS IN COLUMN 88
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                         LINT COLON RETURN ROW
+'--------------------------------------------------------------------------------------------------
+FUNCTION LINTCOLONROW(BYVAL ROWTEXT AS STRING) AS STRING                                           ' NEW LINT RULE 5 FOR ONE ROW
+    DIM CODETEXT AS STRING = RTRIM(ROWTEXT)                                                        ' ROW WITHOUT TRAILING SPACES, INDENT KEPT
+    IF LEFT(LTRIM(CODETEXT), 1) = "'" THEN RETURN ROWTEXT                                          ' COMMENT ROWS ARE NOT TOUCHED
+    DIM COLONPOS AS INTEGER = INSTRREV(CODETEXT, ":")                                              ' LAST COLON OF THE ROW
+    IF COLONPOS < 2 THEN RETURN ROWTEXT
+    DIM LEFTPART AS STRING = LEFT(CODETEXT, COLONPOS)                                              ' EVERYTHING UP TO AND INCLUDING THE COLON
+    IF LEN(TRIM(LEFT(LEFTPART, COLONPOS - 1))) = 0 THEN RETURN ROWTEXT                             ' THE COLON MUST FOLLOW A STATEMENT
+    DIM INSTRING AS BOOLEAN
+    FOR CHARPOS AS INTEGER = 1 TO LEN(LEFTPART)
+        IF MID(LEFTPART, CHARPOS, 1) = CHR(34) THEN
+            INSTRING = NOT INSTRING
+        ELSEIF MID(LEFTPART, CHARPOS, 1) = "'" ANDALSO NOT INSTRING THEN
+            RETURN ROWTEXT                                                                         ' THE COLON IS PART OF A COMMENT
+        END IF
+    NEXT CHARPOS
+    DIM RIGHTPART AS STRING = LTRIM(MID(CODETEXT, COLONPOS + 1))                                   ' STATEMENT AFTER THE COLON
+    DIM UPPERRIGHT AS STRING = UCASE(RIGHTPART)
+    IF INSTR(RIGHTPART, "'") > 0 THEN RETURN ROWTEXT                                               ' NO TRAILING COMMENT
+    IF UPPERRIGHT <> "EXIT SUB" ANDALSO LEFT(UPPERRIGHT, 7) <> "RETURN " THEN RETURN ROWTEXT       ' ONLY EXIT SUB OR RETURN
+    IF 87 + LEN(RIGHTPART) > 99 THEN RETURN ROWTEXT                                                ' THE STATEMENT STARTS IN COLUMN 88 AND MUST END BY 99
+    DIM RETURNVALUE AS STRING = TRIM(MID(RIGHTPART, 8))                                            ' VALUE AFTER RETURN
+    IF LEN(RETURNVALUE) > 2 ANDALSO LEFT(RETURNVALUE, 1) = CHR(34) ANDALSO _                       ' NON-EMPTY STRING LITERALS ARE NOT LINTED
+       RIGHT(RETURNVALUE, 1) = CHR(34) THEN RETURN ROWTEXT
+    DIM GAPSIZE AS INTEGER = 87 - LEN(LEFTPART)                                                    ' SPACES BETWEEN THE COLON AND COLUMN 88
+    IF GAPSIZE < 1 THEN RETURN ROWTEXT                                                             ' NO ROOM FOR A SPACE BEFORE COLUMN 88
+    RETURN LEFTPART & SPACE(GAPSIZE) & RIGHTPART                                                   ' THE STATEMENT STARTS IN COLUMN 88
+END FUNCTION
+
+'--------------------------------------------------------------------------------------------------
+'                                                                              LINT ACTIVE BUFFER
+'--------------------------------------------------------------------------------------------------
+SUB LINTACTIVEBUFFER()                                                                             ' NEW LINT COMMAND
+    IF BUFFERREADONLY THEN                                                                         ' NO LINT FOR READ-ONLY PAGES
+        MESSAGEBEEP(MB_ICONEXCLAMATION)
+        EXIT SUB
+    END IF
+    DIM ROWCOUNT AS INTEGER = UBOUND(BUFFERTEXT) + 1
+    DIM ORIGINALTEXT() AS STRING                                                                   ' ROWS BEFORE LINT, USED BY ESCAPE
+    DIM ORIGINALFILECHANGED AS BOOLEAN
+    DIM LINTEDROWS(UBOUND(BUFFERTEXT)) AS STRING                                                   ' LINTED TEXT OF EACH PENDING CHANGE
+    DIM SHOWORIGINAL(UBOUND(BUFFERTEXT)) AS BOOLEAN                                                ' TRUE WHILE A CHANGE SHOWS ITS ORIGINAL ROW
+    CAPTUREFINDSOURCETEXT(ORIGINALTEXT(), ORIGINALFILECHANGED)
+    DIM OLDROW AS INTEGER = BUFFERROW                                                              ' CURSOR BEFORE LINT
+    DIM OLDCOL AS INTEGER = BUFFERCOL
+    CLEARMULTISELECTIONS()
+    REDIM MULTISELECTIONS(ROWCOUNT - 1)                                                            ' ONE POSSIBLE SELECTION PER ROW
+    BEGINBUFFEREDIT(0, ROWCOUNT, ROWCOUNT)                                                         ' ONE UNDO STEP FOR THE WHOLE BUFFER
+    FOR ROW AS INTEGER = 0 TO ROWCOUNT - 1
+        DIM LINTEDTEXT AS STRING = LINTCOLONROW(LINTRETURNROW(LINTCOMMENTROW(BUFFERTEXT(ROW), _    ' ALSO ALIGNS THEN RETURN AND : RETURN
+                                   IIF(ROW > 0, BUFFERTEXT(ROW - 1), ""), _
+                                   IIF(ROW < ROWCOUNT - 1, BUFFERTEXT(ROW + 1), ""))))
+        IF LINTEDTEXT <> BUFFERTEXT(ROW) THEN
+            BUFFERTEXT(ROW) = LINTEDTEXT                                                           ' THE CHANGE IS PREVIEWED IN THE BUFFER
+            LINTEDROWS(MULTISELECTIONCOUNT) = LINTEDTEXT                                           ' KEEPS THE LINTED TEXT FOR TAB
+            SHOWORIGINAL(MULTISELECTIONCOUNT) = FALSE
+            MULTISELECTIONS(MULTISELECTIONCOUNT).BUFFERROW = ROW                                   ' EVERY CHANGED ROW BECOMES A SELECTION
+            MULTISELECTIONS(MULTISELECTIONCOUNT).LEFTCOL = 0
+            MULTISELECTIONS(MULTISELECTIONCOUNT).RIGHTCOL = LEN(LINTEDTEXT)
+            MULTISELECTIONCOUNT += 1
+        END IF
+    NEXT ROW
+    IF MULTISELECTIONCOUNT = 0 THEN
+        MESSAGEBEEP(MB_ICONEXCLAMATION)                                                            ' NOTHING TO LINT
+        EXIT SUB
+    END IF
+    REDIM PRESERVE MULTISELECTIONS(MULTISELECTIONCOUNT - 1)
+    ACTIVEMULTISELECTION = 0                                                                       ' THE FIRST CHANGE AT OR BELOW THE CURSOR IS ACTIVE
+    FOR CHANGEINDEX AS INTEGER = 0 TO MULTISELECTIONCOUNT - 1
+        IF MULTISELECTIONS(CHANGEINDEX).BUFFERROW >= OLDROW THEN
+            ACTIVEMULTISELECTION = CHANGEINDEX
+            EXIT FOR
+        END IF
+    NEXT CHANGEINDEX
+    SELECTMODE = "MUL"
+    SELECTING = TRUE
+    INVALIDATESYNTAXCACHE()
+    CENTERACTIVEMULTISELECTION()
+    DO WHILE LEN(INKEY) > 0 : LOOP                                                                 ' DROPS KEYS PRESSED BEFORE THE PREVIEW
+    DIM REDRAWLINT AS BOOLEAN = TRUE
+    DIM FINISHED AS BOOLEAN
+    DIM UNUSEDCHANGE AS BOOLEAN
+    DO
+        IF REDRAWLINT THEN
+            DRAWGUTTER()
+            DRAWEDITOR()
+            DIM LINTPROMPT AS STRING = "LINT " & (ACTIVEMULTISELECTION + 1) & " OF " & _           ' STATUS BAR SHOWS THE KEYS
+                MULTISELECTIONCOUNT & "  UP/DOWN/PGUP/PGDN BROWSE  TAB BEFORE/AFTER" & _
+                "  ENTER ACCEPT ONE  SHIFT+ENTER ACCEPT ALL  ESC DISCARD"
+            SETCURSORTOSTATUSBAR()
+            COLOR STATUSBARFG, STATUSBARBG
+            PRINT LEFT(SPACE(1) & LINTPROMPT & SPACE(SCREENCOLS), SCREENCOLS);
+            COLOR NORMALFG, NORMALBG
+            PLACECURSOR(1)
+            REDRAWLINT = FALSE
+        END IF
+        DIM LINTKEY AS STRING = INKEY
+        IF LEN(LINTKEY) = 0 THEN
+            SLEEP 10
+        ELSEIF LEN(LINTKEY) = 1 ANDALSO ASC(LINTKEY) = ASCENTER THEN
+            IF MULTIKEY(SCLSHIFT) <> 0 OR MULTIKEY(SCRSHIFT) <> 0 THEN                             ' SHIFT+ENTER ACCEPTS ALL AS SHOWN
+                FINISHED = TRUE
+            ELSE
+                FOR CHANGEINDEX AS INTEGER = ACTIVEMULTISELECTION TO MULTISELECTIONCOUNT - 2       ' ENTER ACCEPTS THE ACTIVE CHANGE AS SHOWN
+                    LINTEDROWS(CHANGEINDEX) = LINTEDROWS(CHANGEINDEX + 1)
+                    SHOWORIGINAL(CHANGEINDEX) = SHOWORIGINAL(CHANGEINDEX + 1)
+                    MULTISELECTIONS(CHANGEINDEX) = MULTISELECTIONS(CHANGEINDEX + 1)
+                NEXT CHANGEINDEX
+                MULTISELECTIONCOUNT -= 1
+                IF MULTISELECTIONCOUNT = 0 THEN
+                    FINISHED = TRUE
+                ELSE
+                    IF ACTIVEMULTISELECTION >= MULTISELECTIONCOUNT THEN _
+                        ACTIVEMULTISELECTION = MULTISELECTIONCOUNT - 1
+                    CENTERACTIVEMULTISELECTION()
+                    REDRAWLINT = TRUE
+                END IF
+            END IF
+        ELSEIF LEN(LINTKEY) = 1 ANDALSO ASC(LINTKEY) = ASCTAB THEN                                 ' TAB TOGGLES BEFORE / AFTER
+            SHOWORIGINAL(ACTIVEMULTISELECTION) = NOT SHOWORIGINAL(ACTIVEMULTISELECTION)
+            DIM TOGGLEROW AS INTEGER = MULTISELECTIONS(ACTIVEMULTISELECTION).BUFFERROW
+            BUFFERTEXT(TOGGLEROW) = IIF(SHOWORIGINAL(ACTIVEMULTISELECTION), ORIGINALTEXT(TOGGLEROW), _
+                                        LINTEDROWS(ACTIVEMULTISELECTION))
+            MULTISELECTIONS(ACTIVEMULTISELECTION).RIGHTCOL = LEN(BUFFERTEXT(TOGGLEROW))
+            INVALIDATESYNTAXCACHE()
+            REDRAWLINT = TRUE
+        ELSEIF LEN(LINTKEY) = 1 ANDALSO ASC(LINTKEY) = ASCESCAPE THEN
+            BUFFERROW = MULTISELECTIONS(ACTIVEMULTISELECTION).BUFFERROW                           ' CURSOR AND VIEW STAY AT THE ACTIVE CHANGE
+            FOR CHANGEINDEX AS INTEGER = 0 TO MULTISELECTIONCOUNT - 1                              ' ESCAPE RESTORES ALL STILL PENDING ROWS
+                DIM DISCARDROW AS INTEGER = MULTISELECTIONS(CHANGEINDEX).BUFFERROW
+                BUFFERTEXT(DISCARDROW) = ORIGINALTEXT(DISCARDROW)
+            NEXT CHANGEINDEX
+            BUFFERCOL = OLDCOL
+            FINISHED = TRUE
+        ELSEIF LEN(LINTKEY) = 2 THEN
+            DIM TARGETMATCH AS INTEGER = -1                                                        ' NEW TARGET OF THE NAVIGATION KEY
+            SELECT CASE ASC(RIGHT(LINTKEY, 1))
+                CASE SCUP
+                    IF ACTIVEMULTISELECTION > 0 THEN TARGETMATCH = ACTIVEMULTISELECTION - 1
+                CASE SCDOWN
+                    IF ACTIVEMULTISELECTION < MULTISELECTIONCOUNT - 1 THEN _
+                        TARGETMATCH = ACTIVEMULTISELECTION + 1
+                CASE SCPAGEUP                                                                      ' SAME PAGE NAVIGATION AS FIND/REPLACE
+                    FOR CHANGEINDEX AS INTEGER = MULTISELECTIONCOUNT - 1 TO 0 STEP -1
+                        IF MULTISELECTIONS(CHANGEINDEX).BUFFERROW < BUFFERTOP THEN
+                            TARGETMATCH = CHANGEINDEX
+                            EXIT FOR
+                        END IF
+                    NEXT CHANGEINDEX
+                CASE SCPAGEDOWN
+                    FOR CHANGEINDEX AS INTEGER = 0 TO MULTISELECTIONCOUNT - 1
+                        IF MULTISELECTIONS(CHANGEINDEX).BUFFERROW >= BUFFERTOP + VISIBLEROWS THEN
+                            TARGETMATCH = CHANGEINDEX
+                            EXIT FOR
+                        END IF
+                    NEXT CHANGEINDEX
+            END SELECT
+            IF TARGETMATCH >= 0 THEN _
+                ACTIVATEFINDMATCH(TARGETMATCH, FALSE, UNUSEDCHANGE, REDRAWLINT)
+        END IF
+    LOOP UNTIL FINISHED
+    IF BUFFERCOL > LEN(BUFFERTEXT(BUFFERROW)) THEN BUFFERCOL = LEN(BUFFERTEXT(BUFFERROW))          ' KEEP THE CURSOR INSIDE ITS ROW
+    TARGETCOL = BUFFERCOL
+    CLEARSELECTION()                                                                               ' DROPS THE REMAINING SELECTIONS
+    INVALIDATESYNTAXCACHE()
+    IF COMMITBUFFEREDIT("REPLACE") THEN                                                            ' RECORDS THE UNDO STEP, FALSE IF NOTHING STAYED CHANGED
+        IF IDENTIFIERCOMPLETIONENABLED THEN IDENTIFIERCACHESYNCPENDING = TRUE
+    END IF
+    REDRAWALL()
+END SUB
+
+'--------------------------------------------------------------------------------------------------
 '                                                                    EXECUTE PREDEFINED COMMAND
 '--------------------------------------------------------------------------------------------------
 SUB EXECUTEPREDEFINEDCOMMAND()
@@ -12594,6 +12901,8 @@ SUB EXECUTEPREDEFINEDCOMMAND()
             OPENCOMPILERLOG(TRUE)
         CASE "BUILD"
             COMPILEANDRUNACTIVEBUFFER(FALSE, FALSE, TRUE)                                           ' BUILD WITHOUT -EXX
+        CASE "LINT"                                                                                 ' EXECUTE LINT FIXES COMMENT HEADERS
+            LINTACTIVEBUFFER()
         CASE "CLS"
             LASTLOGOUTPUT = ""                                                                      ' EXECUTE CLS CLEARS THE LOG
             REFRESHLOGPAGE()
@@ -12799,6 +13108,7 @@ DIM SHARED HELPCOMMANDHANDLED       AS BOOLEAN
 DIM SHARED CHANGELOGCOMMANDHANDLED  AS BOOLEAN
 DIM SHARED SEARCHCOMMANDHANDLED     AS BOOLEAN
 DIM SHARED RUNCOMMANDHANDLED        AS BOOLEAN
+DIM SHARED LINTCOMMANDHANDLED       AS BOOLEAN                                                      ' DEBOUNCES F7 AND CTRL+L
 DIM SHARED LOGPAGECOMMANDHANDLED    AS BOOLEAN
 FUNCTION HANDLEMAINCOMMANDKEYS() AS BOOLEAN
     '----------------------------------------------------------------------------------------------
@@ -12922,6 +13232,18 @@ FUNCTION HANDLEMAINCOMMANDKEYS() AS BOOLEAN
         IF NOT RUNCOMMANDHANDLED THEN
             COMPILEANDRUNACTIVEBUFFER(FALSE, FALSE, TRUE)                                           ' CTRL+F5 BUILD WITHOUT -EXX
             RUNCOMMANDHANDLED = TRUE
+        END IF
+    END IF
+    
+    '----------------------------------------------------------------------------------------------
+    '                                                                  F7 / CTRL+L (EXECUTE LINT)
+    '----------------------------------------------------------------------------------------------
+    IF (MULTIKEY(SCF7) AND NOT MULTIKEY(SCCONTROL) AND NOT MULTIKEY(SCALT)) OR _                    ' F7 OR CTRL+L RUNS LINT
+       (MULTIKEY(SCCONTROL) AND NOT MULTIKEY(SCALT) AND MULTIKEY(SCL)) THEN
+        IF NOT LINTCOMMANDHANDLED THEN
+            DISCARDCURRENTINPUTKEY = TRUE
+            LINTACTIVEBUFFER()
+            LINTCOMMANDHANDLED = TRUE
         END IF
     END IF
     
@@ -14316,13 +14638,14 @@ END SUB
 CLS
 DIM STARTUPBUFFEROPENED AS BOOLEAN
 DIM BUILTINPAGEARGUMENT AS BOOLEAN
+DIM STARTUPREADONLY AS BOOLEAN
 FOR ARG AS INTEGER = 1 TO ARGCOUNT
     DIM PAGEARGUMENT AS STRING = UCASE(COMMAND(ARG))
+    IF PAGEARGUMENT = "--READONLY" THEN STARTUPREADONLY = TRUE                                     ' OPEN FILE ARGUMENTS AS VIEWER
     IF PAGEARGUMENT = "--HELP" OR PAGEARGUMENT = "-H" OR PAGEARGUMENT = "-?" OR _
        PAGEARGUMENT = "/H" OR PAGEARGUMENT = "/?" OR _
        PAGEARGUMENT = "--CHANGELOG" OR PAGEARGUMENT = "--LICENSE" THEN
         BUILTINPAGEARGUMENT = TRUE
-        EXIT FOR
     END IF
 NEXT ARG
 IF BUILTINPAGEARGUMENT THEN STARTUPBUFFEROPENED = NEWFILE()
@@ -14351,8 +14674,15 @@ FOR ARG AS INTEGER = 1 TO ARGCOUNT
         ARGUMENTOPENED = OPENLICENSE()
     ELSEIF UPPERSTARTUPARGUMENT = "--VERSION" THEN
         ARGUMENTOPENED = FALSE
+    ELSEIF UPPERSTARTUPARGUMENT = "--READONLY" THEN
+        ARGUMENTOPENED = FALSE
     ELSEIF ISVALIDFILETYPE(STARTUPARGUMENT) THEN
-        ARGUMENTOPENED = LOADFILE(STARTUPARGUMENT, ACTIVEBUFFERISVALID())
+        FOR CHARACTERINDEX AS INTEGER = 0 TO LEN(STARTUPARGUMENT) - 1                              ' ACCEPT / AS PATH SEPARATOR
+            IF STARTUPARGUMENT[CHARACTERINDEX] = ASCSLASH THEN _
+                STARTUPARGUMENT[CHARACTERINDEX] = ASCBACKSLASH
+        NEXT CHARACTERINDEX
+        ARGUMENTOPENED = LOADFILE(STARTUPARGUMENT, ACTIVEBUFFERISVALID(), _
+                                  FALSE, STARTUPREADONLY)
     ELSE
         MESSAGEBEEP(MB_ICONEXCLAMATION)
     END IF
@@ -14445,6 +14775,8 @@ DO
     IF NOT MULTIKEY(SCF2) THEN CHANGELOGCOMMANDHANDLED = FALSE
     IF NOT MULTIKEY(SCF3) AND NOT MULTIKEY(SCF4) THEN SEARCHCOMMANDHANDLED = FALSE
     IF NOT MULTIKEY(SCF5) THEN RUNCOMMANDHANDLED = FALSE
+    IF NOT (MULTIKEY(SCF7) OR (MULTIKEY(SCCONTROL) AND MULTIKEY(SCL))) THEN _                       ' RE-ARMS F7 AND CTRL+L
+        LINTCOMMANDHANDLED = FALSE
     IF NOT MULTIKEY(SCF10) THEN LOGPAGECOMMANDHANDLED = FALSE
     IF LEN(KEY) > 0 THEN
         DIM ENDTYPINGWITHKEY AS BOOLEAN = NOT (TEXTKEY ANDALSO ASC(KEY) >= ASCSPACE)

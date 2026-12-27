@@ -83,7 +83,9 @@ Open one or more files directly:
 .\hackit.exe example.bas windows.bi notes.txt
 ```
 
-The startup files are opened as separate buffers. Use `Ctrl+Tab` to cycle
+The startup files are opened as separate buffers. Startup paths may use `\` or
+`/` as separator. A file that is not a readable text file shows an error in the
+status bar that any key acknowledges. Use `Ctrl+Tab` to cycle
 through them or `Ctrl+B` to select one from the buffer list.
 
 ### Building from source
@@ -139,6 +141,7 @@ with an identifiable author name so modifications remain attributable.
 | Command | Description |
 | --- | --- |
 | `hackit.exe [file ...]` | Open one or more files, or start with an empty UTF-8 buffer |
+| `hackit.exe --readonly file ...` | Open the files in read-only buffers (viewer mode, e.g. Midnight Commander `VIEWER`) |
 | `hackit.exe --help` | Open the complete manual inside HACKIT |
 | `hackit.exe --version` | Print the program and build identifier |
 | `hackit.exe --changelog` | Open the installed changelog inside HACKIT |
@@ -297,19 +300,21 @@ entry is created until the buffer is deliberately saved.
 
 ## Supported file types
 
-The interactive file browser accepts:
-
-```text
-.bas  .bi   .txt  .ps1  .ini  .md   .xml
-.htm  .html .css  .js   .php  .asset .gitignore
-```
+HACKIT opens files of any type (`*.*`), including files without an extension.
+A file whose first 8 KB contain a NUL byte (and that has no UTF-16 or UTF-32
+byte-order mark) is rejected as not a readable text file, with an error in the
+status bar that any key acknowledges.
 
 Files without a recognized byte-order mark are treated as ASCII. Tab
 characters are expanded to configured tab stops while loading.
 
 Syntax highlighting is enabled only for nonempty, named `.bas` and `.bi`
 buffers. It distinguishes comments, preprocessor commands, types, strings,
-numbers, operators, structural characters, keywords, native identifiers, and
+numbers, operators, structural characters, keywords, native identifiers, user
+types (declared `TYPE`, `ENUM`, and `UNION` names, teal), user functions
+(declared `SUB` and `FUNCTION` names followed by an opening parenthesis,
+brown), macros (`#DEFINE` and `#MACRO` names, with or without parameter list,
+blue; `TRUE` and `FALSE` only when redefined), and
 user identifiers. Bracket pairs are checked outside strings and comments.
 Completed `TYPE`, `ENUM`, and `UNION` declarations from recursively included
 `.bas` and `.bi` files are recognized even when identifier completion is off;
