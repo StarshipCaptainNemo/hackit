@@ -102,11 +102,14 @@ FILE COMMANDS
         Execution Log colors: errors red, warnings yellow, success green, titles
         light yellow, file names light magenta, type names cyan, arrows and
         brackets white.  The compiler steps table is preceded
-        and followed by a blank line, as is the include tree.  While a step
-        runs, its time column shows a spinner and the running seconds.
+        and followed by a blank line; the HACKIT title and copyright lines
+        follow the table, then a blank line, then the include tree.  While a
+        step runs, its time column shows a spinner and the running seconds.
 
         The include tree lists each file with its line count, its types,
-        +-- for inheritance, <-- for use of a type from the same file, and <..
+        +-- for inheritance, <== for a type that extends a type from the same
+        file, <:: for a type that extends a type from another file (named in
+        parentheses), <-- for use of a type from the same file, and <..
         for use of a type from another file.  Repeated includes are shown in
         brackets.  Files with nested includes or types show [+] when collapsed
         and [-] when expanded; click or press Enter on such a line to toggle
@@ -117,8 +120,10 @@ FILE COMMANDS
         file, line, and buffer.  Click or press Enter on the BUILD OK line to
         start the built executable from its folder.
 
-        Each run starts with an EXECUTING COMMAND line showing the exact
-        command and flags, so compile times can be traced back to them.
+        Each run starts with PROJECT ROOT and COMPILER LOCATION lines, then an
+        EXECUTING COMMAND line showing the compiler by file name only, with the
+        exact flags, so compile times can be traced back to them.  Paths in
+        the log are shown in their on-disk spelling.
 
         While compiling, the log shows the compiler steps (FBC, GCC, AS, LD)
         as a table that grows live, with tool, input, output, and elapsed time
@@ -467,6 +472,11 @@ SYNTAX HIGHLIGHTING
     FreeBASIC syntax colors are applied only to named .BAS and .BI buffers.
     Other file types and empty buffers retain their normal colors.
 
+    While you type, delete, or undo and redo single-row changes, only the edited
+    row is recolored.  Changes that affect other rows, such as brackets and TYPE,
+    ENUM, or UNION declarations, are applied to the whole buffer once, when the
+    cursor leaves the row or Enter is pressed.
+
     Comments
         An apostrophe and all remaining text on its line are green.
 
@@ -523,7 +533,9 @@ SYNTAX HIGHLIGHTING
     User functions
         Names declared with SUB or FUNCTION in the buffer or in included
         libraries are brown when followed by an opening parenthesis, and at
-        their own declaration.  A function is recognized below its
+        their own declaration.  The method name in a member
+        implementation such as SUB MYTYPE.MYSUB( or FUNCTION MYTYPE.MYFUNC( is
+        brown as well.  A function is recognized below its
         declaration, like types.  Arrays and undeclared names stay light gray.
 
     Macros
@@ -556,6 +568,9 @@ SYNTAX HIGHLIGHTING
         lists only the members of that type and selects the first member.
         Inside WITH Variable ... END WITH, a leading . uses the innermost
         active WITH variable, including correctly nested WITH blocks.
+        Typing . after the type name in SUB, FUNCTION, or PROPERTY
+        TypeName. lists the members declared in that type, so member
+        implementations can be completed.
         ICOMP is stored independently for each open buffer.
         Included declarations are loaded lazily from the persistent
         hackit-identifier-cache.txt section matching the active buffer's direct

@@ -248,18 +248,22 @@ arrows and brackets white. `Click` or `Enter` on a diagnostic line jumps to its
 file, line, and buffer; on the `BUILD OK` line it starts the built executable
 from its folder.
 
-Each run starts with an `EXECUTING COMMAND:` line showing the exact command and
-flags, so compile times can be traced back to them.
+Each run starts with `PROJECT ROOT:` and `COMPILER LOCATION:` lines, then an
+`EXECUTING COMMAND:` line showing the compiler by file name only, with the exact
+flags, so compile times can be traced back to them. Paths in the log are shown
+in their on-disk spelling.
 
 While compiling, the log shows the compiler steps as a table that grows live:
 stage (`FBC`, `GCC`, `AS`, `LD`), tool, input, output, and elapsed time. While a
 step runs, its time column shows a spinner and the running seconds. The table
-and the include tree are each followed by a blank line, and the table is also
-preceded by one. The verbose command lines of the individual tools are not
-shown.
+is preceded and followed by a blank line; the HACKIT title and copyright lines
+follow the table, then a blank line, then the include tree. The verbose command
+lines of the individual tools are not shown.
 
 The BUILD include tree lists each file with its line count and its types.
-`+--` marks inheritance, `<--` the use of a type from the same file, and `<..`
+`+--` marks inheritance, `<==` a type that extends a type from the same file,
+`<::` a type that extends a type from another file (named in parentheses),
+`<--` the use of a type from the same file, and `<..`
 the use of a type from another file. Repeated includes appear in brackets.
 Files with nested includes or types show `[+]` when collapsed and `[-]` when
 expanded; `Click` or `Enter` on such a line toggles it. The whole tree starts
@@ -313,9 +317,14 @@ buffers. It distinguishes comments, preprocessor commands, types, strings,
 numbers, operators, structural characters, keywords, native identifiers, user
 types (declared `TYPE`, `ENUM`, and `UNION` names, teal), user functions
 (declared `SUB` and `FUNCTION` names followed by an opening parenthesis,
-brown), macros (`#DEFINE` and `#MACRO` names, with or without parameter list,
+brown; also the method name in `SUB TYPENAME.METHOD(` and
+`FUNCTION TYPENAME.METHOD(`), macros (`#DEFINE` and `#MACRO` names, with or without parameter list,
 blue; `TRUE` and `FALSE` only when redefined), and
 user identifiers. Bracket pairs are checked outside strings and comments.
+While you type, delete, or undo and redo single-row changes, only the edited row
+is recolored; changes that affect other rows, such as brackets and `TYPE`,
+`ENUM`, or `UNION` declarations, are applied to the whole buffer once, when the
+cursor leaves the row or `Enter` is pressed.
 Completed `TYPE`, `ENUM`, and `UNION` declarations from recursively included
 `.bas` and `.bi` files are recognized even when identifier completion is off;
 cyclic include graphs are handled without repeatedly collecting the same type.
@@ -324,7 +333,9 @@ Identifier completion is toggled per buffer with `Ctrl+I`. Built-in and
 declared identifiers are matched after three characters, while typing `.` after
 a variable with a known user-defined type lists that type's members immediately.
 Inside `WITH Variable ... END WITH`, a leading `.` uses the innermost active
-`WITH` variable, including correctly nested blocks. Exact matches are preferred
+`WITH` variable, including correctly nested blocks. In member implementations
+(`SUB`, `FUNCTION`, or `PROPERTY` followed by `TypeName.`) the type's declared
+members are listed. Exact matches are preferred
 before longer prefix matches. Included declarations are loaded lazily from the
 matching section of `hackit-identifier-cache.txt` beside the executable. Cache
 sections are scoped to the active buffer's direct includes and reused across
